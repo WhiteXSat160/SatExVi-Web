@@ -54,7 +54,7 @@ jobs:
           import re
           from pathlib import Path
           html = Path("SatExVi.html").read_text(encoding="utf-8")
-          scripts = re.findall(r"<script>([\\s\\S]*?)</script>", html, re.I)
+          scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
           Path("/tmp/satexvi-standalone.js").write_text(scripts[0], encoding="utf-8")
           PY
           node --check /tmp/satexvi-standalone.js
