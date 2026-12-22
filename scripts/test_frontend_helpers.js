@@ -61,6 +61,35 @@ assert.ok(html.includes("visibleTPsCache=new WeakMap()"), "Filtered transponders
 assert.ok(html.includes("const cached=visibleTPsCache.get(s)"), "Repeated satellite filter passes must reuse visible transponders");
 assert.ok(html.includes("visibleTPsCache=new WeakMap();filtered=visibleSatellites()"), "Transponder cache must be reset for every render");
 assert.ok(html.includes("serviceCountCache=new WeakMap()") && html.includes("serviceCountCache.set(s,cached)"), "Total service counts must be cached for sorting and cards");
+
+const serviceHelpers = extract("function services(s)", "const typeClass");
+const serviceContext = { serviceCountCache: new WeakMap() };
+vm.runInNewContext(serviceHelpers + "\\nglobalThis.countServices = services;", serviceContext);
+const serviceRecord = { transponders: [{ channels: [{}, {}] }, { channels: [{}] }] };
+assert.equal(serviceContext.countServices(serviceRecord), 3, "Service totals must be correct");
+serviceRecord.transponders.push({ channels: [{}, {}, {}] });
+assert.equal(serviceContext.countServices(serviceRecord), 3, "Cached totals must avoid repeated full-catalog counting");
+
+const filterSource = extract("function visibleTPs(s)", "function visibleSatellites()");
+let channelPasses = 0;
+const filterContext = {
+  visibleTPsCache: new WeakMap(),
+  advanced: [],
+  activeQuery: "",
+  passLevel: () => true,
+  num: Number,
+  visibleChannels: (s, t) => { channelPasses++; return t.channels; },
+  queryMatch: () => false,
+  $: () => ({ value: "", checked: false }),
+};
+vm.runInNewContext(filterSource + "\\nglobalThis.filterTPs = visibleTPs;", filterContext);
+const filterRecord = { transponders: [{ frequency: "11000", channels: [{}] }, { frequency: "12000", channels: [{}] }] };
+const firstFiltered = filterContext.filterTPs(filterRecord);
+const secondFiltered = filterContext.filterTPs(filterRecord);
+assert.equal(firstFiltered.length, 2, "Transponder filtering must preserve matching records");
+assert.equal(secondFiltered, firstFiltered, "Repeated filtering in one render must reuse the cached array");
+assert.equal(channelPasses, 2, "Service filters must run only once per transponder in a render");
+
 assert.ok(html.includes(".satname>div:last-child{min-width:0}") && html.includes("overflow-wrap:anywhere"), "Mobile satellite names must wrap without forcing horizontal overflow");
 
 const localization = extract("function localizeTree(", "function chartBar(");
