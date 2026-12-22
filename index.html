@@ -182,7 +182,7 @@ function visibleTPs(s){if(!passLevel("satellite",s,null,null))return [];const q=
  if(!passLevel("transponder",s,t,null))return false;
  const ch=visibleChannels(s,t);
  if($("withServices").checked&&!ch.length)return false;if($("hideEmpty").checked&&!ch.length)return false;
- if(advanced.some(f=>f.level==="service")&&!ch.length)return false;
+ const serviceFilterActive=!!($("type").value||$("language").value||$("provider").value||$("encryption").value||$("fta").checked||advanced.some(f=>f.level==="service"));if(serviceFilterActive&&!ch.length)return false;
  if(q&&!queryMatch(s,t,null)&&!ch.length)return false;
  return true;
 });}
