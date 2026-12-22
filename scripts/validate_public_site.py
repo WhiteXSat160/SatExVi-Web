@@ -15,7 +15,7 @@ if not re.search(r'fetch\(["\']\./data/satellites\.json["\']', html):
 scripts = re.findall(r"<script>([\s\S]*?)</script>", html, re.I)
 if len(scripts) != 1:
     raise SystemExit(f"FAIL: expected one inline application script, found {len(scripts)}")
-for marker in ("Advanced field filters", "Custom output", "buildRegistry", "exportCustom", "fieldKey", "access_status", "Search & workspace profiles", "captureWorkspace", "applyWorkspace", "saveWorkspaceProfile", "importWorkspaceProfiles", "downloadWorkspaceProfiles", "satexvi-workspace-profiles-v1", "Transponder comparison", "buildTPIndex", "tpKeyByObject", "compareSelected.length>=4", "renderCompare", "exportCompare", "COMPARE_FIELDS", "data-compare-key", "data-compare-remove"):
+for marker in ("Advanced field filters", "Custom output", "buildRegistry", "exportCustom", "fieldKey", "access_status", "Search & workspace profiles", "captureWorkspace", "applyWorkspace", "saveWorkspaceProfile", "importWorkspaceProfiles", "downloadWorkspaceProfiles", "satexvi-workspace-profiles-v1", "Transponder comparison", "buildTPIndex", "tpKeyByObject", "compareSelected.length>=4", "renderCompare", "exportCompare", "COMPARE_FIELDS", "data-compare-key", "data-compare-remove", "Catalog integrity", "updateQualityPanel", "qualityCounts", "qualityExceptions", "Unknown records are retained as unknown"):
     if marker not in html:
         raise SystemExit(f"FAIL: field explorer feature missing: {marker}")
 (root / ".inline-app-check.js").write_text(scripts[0], encoding="utf-8")
