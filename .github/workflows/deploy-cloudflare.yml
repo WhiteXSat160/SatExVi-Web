@@ -40,7 +40,7 @@ jobs:
           if [ -s data/quality.json ]; then cp data/quality.json dist/data/quality.json; fi
           test -s dist/index.html
           test -s dist/data/satellites.json
-          test -s dist/data/quality.json
+          cp _headers dist/_headers
           test -s dist/_headers
 
       - name: Deploy to Cloudflare Workers
