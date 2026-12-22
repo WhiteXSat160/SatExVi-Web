@@ -70,7 +70,7 @@ function stats(){const tp=catalog.reduce((n,s)=>n+(s.transponders||[]).length,0)
 function matches(s){const q=$("q").value.trim().toLowerCase(),ty=$("type").value,pos=$("position").value,band=$("band").value,system=$("system").value,fta=$("fta").checked,withSv=$("withServices").checked,hideEmpty=$("hideEmpty").checked;
 if(pos&&posLabel(s)!==pos)return false;
 const tps=(s.transponders||[]).filter(t=>(!band||t.band===band)&&(!system||t.system===system)&&(!withSv||allChannels(t).length>0)&&(!hideEmpty||allChannels(t).length>0));
-if(!tps.length)return false;
+if(!tps.length||!filteredTransponders(s).length)return false;
 if(!q)return true;
 const hay=[s.name,posLabel(s),...tps.flatMap(t=>[t.frequency,t.tp,t.polarization,t.band,t.beam,t.system,t.modulation,t.symbol_rate,t.fec,t.provider_name,...allChannels(t).flatMap(c=>[c.name,c.type,c.provider_name,c.format,c.compression,c.encryption,c.sid])])].join(" ").toLowerCase();
 return hay.includes(q);
@@ -80,7 +80,7 @@ if(band&&t.band!==band)return false;if(system&&t.system!==system)return false;
 let ch=allChannels(t);if(ty)ch=ch.filter(c=>ty==="Other"?(!["TV","Radio","Feed","Data"].includes(c.type)):c.type===ty);
 if(fta)ch=ch.filter(c=>!c.encryption);
 if($("withServices").checked&&!ch.length)return false;if($("hideEmpty").checked&&!ch.length)return false;
-if(fta&&!ch.length)return false;
+if((ty||fta||withSv||hideEmpty)&&!ch.length)return false;
 if(q&&!(s.name||"").toLowerCase().includes(q)){const hay=[t.frequency,t.tp,t.polarization,t.band,t.beam,t.system,t.modulation,t.symbol_rate,t.fec,t.provider_name,...ch.flatMap(c=>[c.name,c.type,c.provider_name,c.format,c.compression,c.encryption,c.sid])].join(" ").toLowerCase();if(!hay.includes(q))return false;}
 return true;});}
 function card(s){const tps=filteredTransponders(s),chCount=tps.reduce((n,t)=>n+allChannels(t).filter(c=>{const ty=$("type").value;return (!ty||(ty==="Other"?!["TV","Radio","Feed","Data"].includes(c.type):c.type===ty))&&(!$("fta").checked||!c.encryption)}).length,0);
