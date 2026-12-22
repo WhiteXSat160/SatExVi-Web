@@ -118,6 +118,7 @@ const typeLabel=t=>t==="Feed"?"FEED":t==="Other"?"OTHER":String(t||"DATA").toUpp
 const linkFor=u=>{if(!u)return "";if(/^https:\/\/(www\.)?lyngsat\.com\//i.test(u))return u;if(/^\/(tvchannels|radiochannels|feeds|data)\//.test(u))return "https://www.lyngsat.com"+u;return "";};
 const human=k=>k.replace(/_/g," ").replace(/\b[a-z]/g,x=>x.toUpperCase());
 const scalar=v=>Array.isArray(v)?v.join(", "):v&&typeof v==="object"?JSON.stringify(v):v==null?"":String(v);
+const getKey=(o,k)=>k.split(".").reduce((v,p)=>v==null?undefined:v[p],o);
 function buildRegistry(){
  const defs=[
  ["satellite","name"],["satellite","position"],["satellite","position_deg"],["satellite","url"],["satellite","source_regions"],["satellite","page_status"],
@@ -125,12 +126,12 @@ function buildRegistry(){
  ["service","access_status"],["service","sid"],["service","name"],["service","provider_name"],["service","type"],["service","url"],["service","onid_tid"],["service","compression"],["service","format"],["service","video_raw"],["service","vpid"],["service","cn"],["service","audio"],["service","cn_audio_raw"],["service","encryption"],["service","extra"],["service","contributor"],["service","raw_cells"]
  ];
  const seen=new Set(defs.map(x=>x.join(".")));
- const add=(level,obj)=>Object.keys(obj||{}).filter(k=>k!=="transponders"&&k!=="channels"&&k!=="source_provenance"&&k!=="source_files"&&k!=="page_error"&&k!=="page_note").forEach(k=>{const id=level+"."+k;if(!seen.has(id)){seen.add(id);defs.push([level,k]);}});
+ const add=(level,obj)=>Object.keys(obj||{}).filter(k=>k!=="transponders"&&k!=="channels"&&k!=="source_provenance"&&k!=="source_files"&&k!=="page_error"&&k!=="page_note").forEach(k=>{const id=level+"."+k;if(!seen.has(id)){seen.add(id);defs.push([level,k]);}const nested=obj[k];if(nested&&typeof nested==="object"&&!Array.isArray(nested))Object.keys(nested).forEach(sub=>{const nk=k+"."+sub,ni=level+"."+nk;if(!seen.has(ni)){seen.add(ni);defs.push([level,nk]);}});});
  catalog.forEach(s=>{add("satellite",s);(s.transponders||[]).forEach(t=>{add("transponder",t);(t.channels||[]).forEach(c=>add("service",c));});});
  const rank={satellite:0,transponder:1,service:2};
  registry=defs.map(([level,key])=>({id:level+"."+key,level,key,label:human(key),values:[]}));
  const valueSets=new Map(registry.map(f=>[f.id,new Set()]));
- catalog.forEach(s=>{registry.forEach(f=>{if(f.level==="satellite"){const v=scalar(s[f.key]);if(v)valueSets.get(f.id).add(v);}});(s.transponders||[]).forEach(t=>{registry.forEach(f=>{if(f.level==="transponder"){const v=scalar(t[f.key]);if(v)valueSets.get(f.id).add(v);}});(t.channels||[]).forEach(c=>registry.forEach(f=>{if(f.level==="service"){const v=scalar(c[f.key]);if(v)valueSets.get(f.id).add(v);}}));});});
+ catalog.forEach(s=>{registry.forEach(f=>{if(f.level==="satellite"){const v=scalar(getKey(s,f.key));if(v)valueSets.get(f.id).add(v);}});(s.transponders||[]).forEach(t=>{registry.forEach(f=>{if(f.level==="transponder"){const v=scalar(getKey(t,f.key));if(v)valueSets.get(f.id).add(v);}});(t.channels||[]).forEach(c=>registry.forEach(f=>{if(f.level==="service"){const v=scalar(getKey(c,f.key));if(v)valueSets.get(f.id).add(v);}}));});});
  registry.forEach(f=>f.values=[...valueSets.get(f.id)].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})));
  registry.sort((a,b)=>rank[a.level]-rank[b.level]||a.label.localeCompare(b.label));
  $("fieldKey").innerHTML=registry.map(f=>'<option value="'+esc(f.id)+'">'+esc(f.level.toUpperCase()+" · "+f.label+" ("+f.values.length+")")+'</option>').join("");
@@ -138,7 +139,7 @@ function buildRegistry(){
  refreshFieldValues();
 }
 function fieldObject(f,s,t,c){return f.level==="satellite"?s:f.level==="transponder"?t:c;}
-function valueOf(f,s,t,c){const o=fieldObject(f,s,t,c);return o?scalar(o[f.key]):"";}
+function valueOf(f,s,t,c){const o=fieldObject(f,s,t,c);return o?scalar(getKey(o,f.key)):"";}
 function compareFilter(f,v){const x=scalar(v),q=f.value;const nx=num(x),nq=num(q);switch(f.op){case"contains":return x.toLowerCase().includes(q.toLowerCase());case"equals":return x.toLowerCase()===q.toLowerCase();case"not_equals":return x.toLowerCase()!==q.toLowerCase();case"gt":return Number.isFinite(nx)&&Number.isFinite(nq)&&nx>nq;case"gte":return Number.isFinite(nx)&&Number.isFinite(nq)&&nx>=nq;case"lt":return Number.isFinite(nx)&&Number.isFinite(nq)&&nx<nq;case"lte":return Number.isFinite(nx)&&Number.isFinite(nq)&&nx<=nq;case"empty":return !x.trim();case"not_empty":return !!x.trim();default:return true;}}
 function passLevel(level,s,t,c){return advanced.filter(f=>f.level===level).every(f=>compareFilter(f,valueOf(f,s,t,c)));}
 function searchText(s,t,c){return [s,t,c].filter(Boolean).map(o=>JSON.stringify(o)).join(" ").toLowerCase();}
