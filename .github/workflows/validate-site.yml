@@ -1,0 +1,34 @@
+name: Validate SatExVi public site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate public catalog and HTML
+        run: |
+          python scripts/validate_public_site.py
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script>([\s\S]*?)</script>", html, re.I)
+          Path("/tmp/satexvi-inline.js").write_text(scripts[0], encoding="utf-8")
+          PY
+          node --check /tmp/satexvi-inline.js
