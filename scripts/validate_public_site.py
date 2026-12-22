@@ -10,12 +10,30 @@ html = (root / "index.html").read_text(encoding="utf-8")
 data = json.loads((root / "data/satellites.json").read_text(encoding="utf-8"))
 if not isinstance(data, list) or not data:
     raise SystemExit("FAIL: catalog must be a non-empty array")
+quality_path = root / "data/quality.json"
+if quality_path.exists():
+    quality = json.loads(quality_path.read_text(encoding="utf-8"))
+    if not isinstance(quality, dict) or quality.get("schema_version") != 1:
+        raise SystemExit("FAIL: invalid public quality report schema")
+    if quality.get("status") not in {"ok", "warning", "error", "unknown"}:
+        raise SystemExit("FAIL: invalid public quality status")
+    summary = quality.get("summary")
+    counts = quality.get("counts")
+    if not isinstance(summary, dict) or not isinstance(counts, dict):
+        raise SystemExit("FAIL: invalid public quality report structure")
+    for key in ("satellites", "transponders", "services", "unknown_services", "missing_service_urls"):
+        if not isinstance(summary.get(key), int) or summary[key] < 0:
+            raise SystemExit("FAIL: invalid public quality summary count: " + key)
+    for group in ("page_status", "service_types", "access_statuses", "bands", "systems"):
+        values = counts.get(group)
+        if not isinstance(values, dict) or any(not isinstance(k, str) or not isinstance(v, int) or v < 0 for k, v in values.items()):
+            raise SystemExit("FAIL: invalid public quality count group: " + group)
 if not re.search(r'fetch\(["\']\./data/satellites\.json["\']', html):
     raise SystemExit("FAIL: frontend dataset URL missing")
 scripts = re.findall(r"<script>([\s\S]*?)</script>", html, re.I)
 if len(scripts) != 1:
     raise SystemExit(f"FAIL: expected one inline application script, found {len(scripts)}")
-for marker in ("Advanced field filters", "Custom output", "buildRegistry", "exportCustom", "fieldKey", "access_status", "Search & workspace profiles", "captureWorkspace", "applyWorkspace", "saveWorkspaceProfile", "importWorkspaceProfiles", "downloadWorkspaceProfiles", "satexvi-workspace-profiles-v1", "Transponder comparison", "buildTPIndex", "tpKeyByObject", "compareSelected.length>=4", "renderCompare", "exportCompare", "COMPARE_FIELDS", "data-compare-key", "data-compare-remove", "Catalog integrity", "updateQualityPanel", "qualityCounts", "qualityExceptions", "Unknown records are retained as unknown"):
+for marker in ("Advanced field filters", "Custom output", "buildRegistry", "exportCustom", "fieldKey", "access_status", "Search & workspace profiles", "captureWorkspace", "applyWorkspace", "saveWorkspaceProfile", "importWorkspaceProfiles", "downloadWorkspaceProfiles", "satexvi-workspace-profiles-v1", "Transponder comparison", "buildTPIndex", "tpKeyByObject", "compareSelected.length>=4", "renderCompare", "exportCompare", "COMPARE_FIELDS", "data-compare-key", "data-compare-remove", "Catalog integrity", "updateQualityPanel", "qualityCounts", "qualityExceptions", "Unknown records are retained as unknown", "Latest saved audit", "renderSavedQualityReport", "data/quality.json"):
     if marker not in html:
         raise SystemExit(f"FAIL: field explorer feature missing: {marker}")
 (root / ".inline-app-check.js").write_text(scripts[0], encoding="utf-8")
