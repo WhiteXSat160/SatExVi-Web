@@ -32,3 +32,4 @@ jobs:
           Path("/tmp/satexvi-inline.js").write_text(scripts[0], encoding="utf-8")
           PY
           node --check /tmp/satexvi-inline.js
+          node scripts/test_frontend_helpers.js
