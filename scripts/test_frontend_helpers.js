@@ -70,6 +70,21 @@ assert.equal(serviceContext.countServices(serviceRecord), 3, "Service totals mus
 serviceRecord.transponders.push({ channels: [{}, {}, {}] });
 assert.equal(serviceContext.countServices(serviceRecord), 3, "Cached totals must avoid repeated full-catalog counting");
 
+const passLevelSource = extract("function passLevel(", "function flattenSearchValues");
+const passLevelContext = {
+  advanced: [
+    { level: "satellite", key: "name", expected: "Orbit-7" },
+    { level: "service", key: "type", expected: "TV" },
+  ],
+  valueOf: (f, s, t, c) => ({ satellite: s, transponder: t, service: c }[f.level]?.[f.key]),
+  compareFilter: (f, value) => value === f.expected,
+};
+vm.runInNewContext(passLevelSource + "\\nglobalThis.passLevel = passLevel;", passLevelContext);
+assert.equal(passLevelContext.passLevel("satellite", { name: "Orbit-7" }, null, null), true, "Satellite-level filters must ignore other levels");
+assert.equal(passLevelContext.passLevel("service", null, null, { type: "TV" }), true, "Service-level filters must match service fields");
+assert.equal(passLevelContext.passLevel("service", null, null, { type: "Radio" }), false, "Service-level filters must reject non-matching records");
+assert.ok(!passLevelSource.includes("advanced.filter"), "Advanced filtering must avoid allocating a filtered array for every record");
+
 const filterSource = extract("function visibleTPs(s)", "function visibleSatellites()");
 let channelPasses = 0;
 const filterContext = {
