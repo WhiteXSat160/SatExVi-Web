@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""Validate the public SatExVi dataset and inline browser JavaScript."""
+import json
+import re
+import sys
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[1]
+html = (root / "index.html").read_text(encoding="utf-8")
+data = json.loads((root / "data/satellites.json").read_text(encoding="utf-8"))
+if not isinstance(data, list) or not data:
+    raise SystemExit("FAIL: catalog must be a non-empty array")
+if not re.search(r'fetch\(["\']\./data/satellites\.json["\']', html):
+    raise SystemExit("FAIL: frontend dataset URL missing")
+scripts = re.findall(r"<script>([\s\S]*?)</script>", html, re.I)
+if len(scripts) != 1:
+    raise SystemExit(f"FAIL: expected one inline application script, found {len(scripts)}")
+(root / ".inline-app-check.js").write_text(scripts[0], encoding="utf-8")
+seen_positions = set()
+tp_count = service_count = 0
+for sat in data:
+    if not isinstance(sat, dict) or not sat.get("name"):
+        raise SystemExit("FAIL: invalid satellite record")
+    if not isinstance(sat.get("position_deg"), (int, float)):
+        raise SystemExit(f"FAIL: missing numeric position_deg for {sat.get('name')}")
+    seen_positions.add(sat["position_deg"])
+    if not isinstance(sat.get("transponders"), list):
+        raise SystemExit(f"FAIL: invalid transponders for {sat['name']}")
+    for tp in sat["transponders"]:
+        tp_count += 1
+        if not isinstance(tp.get("channels"), list):
+            raise SystemExit("FAIL: invalid channels array")
+        service_count += len(tp["channels"])
+        for ch in tp["channels"]:
+            if not ch.get("name"):
+                raise SystemExit("FAIL: service without name")
+            url = ch.get("url", "")
+            if url and not (url.startswith(("/tvchannels/", "/radiochannels/", "/feeds/", "/data/")) or url.startswith(("https://www.lyngsat.com/", "https://lyngsat.com/"))):
+                raise SystemExit(f"FAIL: unapproved service URL: {url}")
+(root / ".inline-app-check.js").unlink()
+print(f"PUBLIC_SITE_VALID satellites={len(data)} positions={len(seen_positions)} transponders={tp_count} services={service_count}")
