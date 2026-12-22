@@ -48,6 +48,9 @@ jobs:
           catalog = json.loads(data)
           assert catalog, "Embedded catalog is empty"
           assert "fetch(\"./data/satellites.json\"" not in html, "Standalone still depends on external catalog JSON"
+          assert "fetch(\"./data/quality.json\"" not in html, "Standalone still depends on external quality JSON"
+          assert "<script src=" not in html.lower(), "Standalone includes an external script dependency"
+          assert '<link rel="stylesheet"' not in html.lower(), "Standalone includes an external stylesheet dependency"
           print(f"Standalone validation passed: {len(catalog)} satellites; {Path('SatExVi.html').stat().st_size:,} bytes")
           PY
           python - <<'PY'
