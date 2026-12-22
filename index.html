@@ -266,7 +266,10 @@ function buildRegistry(){
  const rank={satellite:0,transponder:1,service:2};
  registry=defs.map(([level,key])=>({id:level+"."+key,level,key,label:human(key),values:[]}));
  const valueSets=new Map(registry.map(f=>[f.id,new Set()]));
- catalog.forEach(s=>{registry.forEach(f=>{if(f.level==="satellite"){const v=scalar(getKey(s,f.key));if(v)valueSets.get(f.id).add(v);}});(s.transponders||[]).forEach(t=>{registry.forEach(f=>{if(f.level==="transponder"){const v=scalar(getKey(t,f.key));if(v)valueSets.get(f.id).add(v);}});(t.channels||[]).forEach(c=>registry.forEach(f=>{if(f.level==="service"){const v=scalar(getKey(c,f.key));if(v)valueSets.get(f.id).add(v);}}));});});
+ const fieldsByLevel={satellite:[],transponder:[],service:[]};
+ registry.forEach(f=>fieldsByLevel[f.level].push(f));
+ const collect=(obj,fields)=>fields.forEach(f=>{const v=scalar(getKey(obj,f.key));if(v)valueSets.get(f.id).add(v);});
+ catalog.forEach(s=>{collect(s,fieldsByLevel.satellite);(s.transponders||[]).forEach(t=>{collect(t,fieldsByLevel.transponder);(t.channels||[]).forEach(c=>collect(c,fieldsByLevel.service));});});
  registry.forEach(f=>f.values=[...valueSets.get(f.id)].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})));
  registry.sort((a,b)=>rank[a.level]-rank[b.level]||a.label.localeCompare(b.label));
  $("fieldKey").innerHTML=registry.map(f=>'<option value="'+esc(f.id)+'">'+esc(f.level.toUpperCase()+" · "+f.label+" ("+f.values.length+")")+'</option>').join("");
