@@ -59,11 +59,11 @@ async function loadEmbeddedJSON(id){
 
     data_tags = payload_tag("satexvi-catalog", catalog)
     if quality is not None:
-        data_tags += "\\n" + payload_tag("satexvi-quality", quality)
-    insertion = "<script>\\n(function(){"
+        data_tags += chr(10) + payload_tag("satexvi-quality", quality)
+    insertion = "<script>" + chr(10) + "(function(){"
     if html.count(insertion) != 1:
         raise SystemExit("Could not locate the application script tag.")
-    html = html.replace(insertion, data_tags + "\\n" + insertion, 1)
+    html = html.replace(insertion, data_tags + chr(10) + insertion, 1)
 
     html = html.replace('<span id="loadedAt">Public dataset · <a href="./data/satellites.json">JSON data ↗</a></span>',
                         '<span id="loadedAt">Standalone offline catalog</span>')
