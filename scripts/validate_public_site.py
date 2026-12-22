@@ -33,11 +33,17 @@ for sat in data:
     if not isinstance(sat.get("transponders"), list):
         raise SystemExit(f"FAIL: invalid transponders for {sat['name']}")
     for tp in sat["transponders"]:
+        required_tp_fields = {"system_raw", "tp_label_type", "row_data", "raw_cells"}
+        if not required_tp_fields.issubset(tp):
+            raise SystemExit("FAIL: transponder is missing extended searchable fields")
         tp_count += 1
         if not isinstance(tp.get("channels"), list):
             raise SystemExit("FAIL: invalid channels array")
         service_count += len(tp["channels"])
         for ch in tp["channels"]:
+            required_service_fields = {"access_status", "onid_tid", "video_raw", "vpid", "cn", "audio", "cn_audio_raw", "extra", "contributor", "raw_cells"}
+            if not required_service_fields.issubset(ch):
+                raise SystemExit("FAIL: service is missing extended searchable fields")
             if not ch.get("name"):
                 raise SystemExit("FAIL: service without name")
             url = ch.get("url", "")
