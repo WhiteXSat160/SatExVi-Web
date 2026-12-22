@@ -20,6 +20,24 @@ footer{border-top:1px solid #ffffff12;padding:22px 0 32px;color:var(--muted);fon
 .loading{padding:35px;text-align:center;color:var(--muted)}.error{color:var(--red)}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.heroaside{max-width:520px}.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.filters .field:first-child{grid-column:span 3}}
 @media(max-width:620px){.wrap{width:min(100% - 22px,1440px)}.topbar{height:58px}.hero{padding:30px 0 18px;gap:17px}.hero h1{font-size:37px}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat{padding:12px}.toolbar{padding:12px}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .field:first-child{grid-column:span 2}.satmain{padding:13px;align-items:flex-start}.satright{gap:9px}.mini{display:none}.satname{gap:9px}.orbiticon{width:36px;height:36px;flex-basis:36px}.satname h3{font-size:14px}.satdetails{padding:9px}.resultsbar{align-items:flex-start;flex-direction:column}.sortrow{width:100%;justify-content:space-between}.statuspill{display:none}}
+
+.fieldpanel{margin-top:12px;border-top:1px solid #ffffff10;padding-top:10px}
+.fieldpanel>summary{cursor:pointer;color:var(--teal);font-weight:750;font-size:12px;padding:5px 2px}
+.fieldtools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:12px 0}
+.fieldtools .fieldwide{grid-column:1/-1}
+.fieldtools .control{height:39px}
+.fieldaction{border:1px solid #34796f;background:#12352f;color:#c5fff2;border-radius:9px;padding:8px 12px;font-weight:700}
+.activefilters{display:flex;flex-wrap:wrap;gap:7px;padding:0 0 10px}
+.filtertag{display:flex;gap:7px;align-items:center;background:#172d47;border:1px solid #35516d;border-radius:8px;padding:5px 8px;font-size:11px;color:#d7e3f1}
+.filtertag button{border:0;background:none;color:#ffaaaa;font-size:14px;padding:0}
+.outputgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px 0}
+.outputfields{max-height:290px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;grid-template-columns:1fr;gap:6px}
+.outputgroup{font-size:11px;color:var(--teal);font-weight:800;margin:8px 0 3px}
+.outputitem{display:flex;align-items:flex-start;gap:7px;color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+.outputitem input{accent-color:var(--teal);margin-top:3px}
+.outputitem small{color:#66809b}
+.fieldhint{font-size:11px;color:var(--muted)}
+@media(max-width:700px){.fieldtools{grid-template-columns:repeat(2,minmax(0,1fr))}.outputgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -51,6 +69,35 @@ footer{border-top:1px solid #ffffff12;padding:22px 0 32px;color:var(--muted);fon
 <label class="check"><input id="hideEmpty" type="checkbox"> Hide empty service lists</label>
 <button class="textbtn" id="reset">Reset all filters ↺</button>
 </div>
+
+<details class="fieldpanel" id="advancedPanel">
+<summary>＋ Advanced field filters · search by any extracted field</summary>
+<div class="fieldtools">
+<div class="field"><label for="fieldKey">Field</label><select class="control" id="fieldKey"></select></div>
+<div class="field"><label for="fieldOp">Condition</label><select class="control" id="fieldOp"><option value="contains">Contains</option><option value="equals">Equals</option><option value="not_equals">Does not equal</option><option value="gt">Greater than</option><option value="gte">At least</option><option value="lt">Less than</option><option value="lte">At most</option><option value="empty">Is empty / unknown</option><option value="not_empty">Is not empty</option></select></div>
+<div class="field"><label for="fieldValue">Value</label><input class="control" id="fieldValue" list="fieldValueOptions" placeholder="Choose or type a value"><datalist id="fieldValueOptions"></datalist></div>
+<div class="field" style="display:flex;align-items:end"><button class="fieldaction" id="addFieldFilter" type="button">＋ Add condition</button></div>
+<div class="fieldwide"><div class="activefilters" id="activeFieldFilters"></div><div class="fieldhint" id="fieldHint">Values and available fields are discovered from the current catalog. Conditions are combined with AND.</div></div>
+</div>
+</details>
+<details class="fieldpanel" id="outputPanel">
+<summary>⚙ Custom output · choose fields, order and format</summary>
+<div class="outputgrid">
+<div>
+<div class="field"><label for="outputLevel">Output row level</label><select class="control" id="outputLevel"><option value="service">One row per service</option><option value="transponder">One row per transponder</option><option value="satellite">One row per satellite</option></select></div>
+<div class="field" style="margin-top:9px"><label for="outputFormat">File format</label><select class="control" id="outputFormat"><option value="txt">TXT · tab-separated</option><option value="csv">CSV · spreadsheet</option><option value="json">JSON · structured rows</option></select></div>
+<div class="field" style="margin-top:9px"><label for="presetName">Preset name</label><input class="control" id="presetName" placeholder="e.g. Ku-band TV list"></div>
+<div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:9px"><button class="fieldaction" id="savePreset" type="button">Save preset</button><select class="control" id="loadPreset" style="flex:1;min-width:130px"><option value="">Load preset…</option></select></div>
+<div class="fieldhint" style="margin-top:9px">Exports every matching result, including records on other pages. Fields from parent levels are repeated in child-level rows.</div>
+</div>
+<div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px"><strong style="font-size:12px">Included fields</strong><span class="fieldhint" id="selectedFieldCount">0 selected</span></div>
+<div class="outputfields" id="outputFields"></div>
+<div style="display:flex;gap:7px;margin-top:9px;flex-wrap:wrap"><button class="fieldaction" id="selectAllFields" type="button">Select all</button><button class="fieldaction" id="clearFields" type="button">Clear</button><button class="exportbtn" id="customExport" type="button">↓ Export selected fields</button></div>
+</div>
+</div>
+</details>
+
 </section>
 <div class="resultsbar"><div><strong id="resultTitle">Satellite catalog</strong><br><span id="resultMeta">Loading catalog data…</span></div><div class="sortrow"><button class="exportbtn" id="exportTxt" type="button" disabled>↓ Export TXT</button><span class="muted">Sort</span><select class="control" id="sort"><option value="position">Orbital position</option><option value="name">Satellite name</option><option value="services">Most services</option><option value="transponders">Most transponders</option></select></div></div>
 <section class="catalog" id="catalog" aria-live="polite"><div class="loading">Loading satellite catalog…</div></section>
@@ -61,101 +108,99 @@ footer{border-top:1px solid #ffffff12;padding:22px 0 32px;color:var(--muted);fon
 (function(){
 "use strict";
 const $=id=>document.getElementById(id),PAGE_SIZE=12;
-let catalog=[],filtered=[],page=1;
+let catalog=[],filtered=[],page=1,advanced=[],registry=[],selectedFields=[];
 const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const num=v=>Number.isFinite(Number(v))?Number(v):0;
-const posLabel=s=>{const d=num(s.position_deg);return d===0?"0°":Math.abs(d)+"°"+(d<0?"W":"E")};
+const num=v=>{const n=Number(v);return v!==""&&v!=null&&Number.isFinite(n)?n:NaN};
+const posLabel=s=>{const d=num(s.position_deg)||0;return d===0?"0°":Math.abs(d)+"°"+(d<0?"W":"E")};
 const services=s=>(s.transponders||[]).reduce((n,t)=>n+(t.channels||[]).length,0);
-const allChannels=t=>t.channels||[];
 const typeClass=t=>t==="TV"?"tv":t==="Radio"?"radio":t==="Feed"?"feed":"data";
 const typeLabel=t=>t==="Feed"?"FEED":t==="Other"?"OTHER":String(t||"DATA").toUpperCase();
-const linkFor=u=>{if(!u)return "";if(/^https:\/\/(www\.)?lyngsat\.com\//i.test(u))return u;if(/^\/(tvchannels|radiochannels|feeds|data)\//.test(u))return "https://www.lyngsat.com"+u;return ""};
-function stats(){const tp=catalog.reduce((n,s)=>n+(s.transponders||[]).length,0),sv=catalog.reduce((n,s)=>n+services(s),0);$("satCount").textContent=catalog.length.toLocaleString();$("tpCount").textContent=tp.toLocaleString();$("serviceCount").textContent=sv.toLocaleString();const bands=[...new Set(catalog.flatMap(s=>(s.transponders||[]).map(t=>t.band).filter(Boolean)))].sort();bands.forEach(b=>{const o=document.createElement("option");o.value=b;o.textContent=b+" band";$("band").append(o)});
-const polarizations=[...new Set(catalog.flatMap(s=>(s.transponders||[]).map(t=>t.polarization).filter(Boolean)))].sort();polarizations.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;$("polarization").append(o)});
-const mods=[...new Set(catalog.flatMap(s=>(s.transponders||[]).map(t=>t.modulation).filter(Boolean)))].sort();mods.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;$("modulation").append(o)});const positions=[...new Set(catalog.map(posLabel))].sort((a,b)=>{const x=parseFloat(a)*(a.endsWith("W")?-1:1),y=parseFloat(b)*(b.endsWith("W")?-1:1);return x-y});positions.forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;$("position").append(o)});}
-function matches(s){const q=$("q").value.trim().toLowerCase(),ty=$("type").value,pos=$("position").value,band=$("band").value,system=$("system").value,pol=$("polarization").value,mod=$("modulation").value,min=num($("minFreq").value),max=num($("maxFreq").value),fta=$("fta").checked,withSv=$("withServices").checked,hideEmpty=$("hideEmpty").checked;
-if(pos&&posLabel(s)!==pos)return false;
-const tps=(s.transponders||[]).filter(t=>(!band||t.band===band)&&(!system||t.system===system)&&(!pol||t.polarization===pol)&&(!mod||t.modulation===mod)&&(!min||num(t.frequency)>=min)&&(!max||num(t.frequency)<=max)&&(!withSv||allChannels(t).length>0)&&(!hideEmpty||allChannels(t).length>0));
-if(!tps.length||!filteredTransponders(s).length)return false;
-if(!q)return true;
-const hay=[s.name,posLabel(s),...tps.flatMap(t=>[t.frequency,t.tp,t.polarization,t.band,t.beam,t.system,t.modulation,t.symbol_rate,t.fec,t.provider_name,...allChannels(t).flatMap(c=>[c.name,c.type,c.provider_name,c.format,c.compression,c.encryption,c.sid])])].join(" ").toLowerCase();
-return hay.includes(q);
+const linkFor=u=>{if(!u)return "";if(/^https:\/\/(www\.)?lyngsat\.com\//i.test(u))return u;if(/^\/(tvchannels|radiochannels|feeds|data)\//.test(u))return "https://www.lyngsat.com"+u;return "";};
+const human=k=>k.replace(/_/g," ").replace(/\b[a-z]/g,x=>x.toUpperCase());
+const scalar=v=>Array.isArray(v)?v.join(", "):v&&typeof v==="object"?JSON.stringify(v):v==null?"":String(v);
+function buildRegistry(){
+ const defs=[
+ ["satellite","name"],["satellite","position"],["satellite","position_deg"],["satellite","url"],["satellite","source_regions"],["satellite","page_status"],
+ ["transponder","tp"],["transponder","frequency"],["transponder","polarization"],["transponder","band"],["transponder","beam"],["transponder","system"],["transponder","modulation"],["transponder","symbol_rate"],["transponder","fec"],["transponder","system_raw"],["transponder","tp_label"],["transponder","tp_label_type"],["transponder","provider_name"],["transponder","service_count"],["transponder","row_data"],["transponder","raw_cells"],
+ ["service","access_status"],["service","sid"],["service","name"],["service","provider_name"],["service","type"],["service","url"],["service","onid_tid"],["service","compression"],["service","format"],["service","video_raw"],["service","vpid"],["service","cn"],["service","audio"],["service","cn_audio_raw"],["service","encryption"],["service","extra"],["service","contributor"],["service","raw_cells"]
+ ];
+ const seen=new Set(defs.map(x=>x.join(".")));
+ const add=(level,obj)=>Object.keys(obj||{}).filter(k=>k!=="transponders"&&k!=="channels"&&k!=="source_provenance"&&k!=="source_files"&&k!=="page_error"&&k!=="page_note").forEach(k=>{const id=level+"."+k;if(!seen.has(id)){seen.add(id);defs.push([level,k]);}});
+ catalog.forEach(s=>{add("satellite",s);(s.transponders||[]).forEach(t=>{add("transponder",t);(t.channels||[]).forEach(c=>add("service",c));});});
+ const rank={satellite:0,transponder:1,service:2};
+ registry=defs.map(([level,key])=>({id:level+"."+key,level,key,label:human(key),values:[]}));
+ const valueSets=new Map(registry.map(f=>[f.id,new Set()]));
+ catalog.forEach(s=>{registry.forEach(f=>{if(f.level==="satellite"){const v=scalar(s[f.key]);if(v)valueSets.get(f.id).add(v);}});(s.transponders||[]).forEach(t=>{registry.forEach(f=>{if(f.level==="transponder"){const v=scalar(t[f.key]);if(v)valueSets.get(f.id).add(v);}});(t.channels||[]).forEach(c=>registry.forEach(f=>{if(f.level==="service"){const v=scalar(c[f.key]);if(v)valueSets.get(f.id).add(v);}}));});});
+ registry.forEach(f=>f.values=[...valueSets.get(f.id)].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})));
+ registry.sort((a,b)=>rank[a.level]-rank[b.level]||a.label.localeCompare(b.label));
+ $("fieldKey").innerHTML=registry.map(f=>'<option value="'+esc(f.id)+'">'+esc(f.level.toUpperCase()+" · "+f.label+" ("+f.values.length+")")+'</option>').join("");
+ renderOutputFields();
+ refreshFieldValues();
 }
-function filteredTransponders(s){const ty=$("type").value,band=$("band").value,system=$("system").value,pol=$("polarization").value,mod=$("modulation").value,min=num($("minFreq").value),max=num($("maxFreq").value),fta=$("fta").checked,q=$("q").value.trim().toLowerCase(),withSv=$("withServices").checked,hideEmpty=$("hideEmpty").checked;return (s.transponders||[]).filter(t=>{
-if(band&&t.band!==band)return false;if(system&&t.system!==system)return false;if(pol&&t.polarization!==pol)return false;if(mod&&t.modulation!==mod)return false;if(min&&num(t.frequency)<min)return false;if(max&&num(t.frequency)>max)return false;
-let ch=allChannels(t);if(ty)ch=ch.filter(c=>ty==="Other"?(!["TV","Radio","Feed","Data"].includes(c.type)):c.type===ty);
-if(fta)ch=ch.filter(c=>!c.encryption);
-if($("withServices").checked&&!ch.length)return false;if($("hideEmpty").checked&&!ch.length)return false;
-if((ty||fta||withSv||hideEmpty)&&!ch.length)return false;
-if(q&&!(s.name||"").toLowerCase().includes(q)){const hay=[t.frequency,t.tp,t.polarization,t.band,t.beam,t.system,t.modulation,t.symbol_rate,t.fec,t.provider_name,...ch.flatMap(c=>[c.name,c.type,c.provider_name,c.format,c.compression,c.encryption,c.sid])].join(" ").toLowerCase();if(!hay.includes(q))return false;}
-return true;});}
-function displayChannels(tp){const ty=$("type").value;return allChannels(tp).filter(c=>(!ty||(ty==="Other"?(!["TV","Radio","Feed","Data"].includes(c.type)):c.type===ty))&&(!$("fta").checked||!c.encryption));}
-function card(s){const tps=filteredTransponders(s),chCount=tps.reduce((n,t)=>n+allChannels(t).filter(c=>{const ty=$("type").value;return (!ty||(ty==="Other"?!["TV","Radio","Feed","Data"].includes(c.type):c.type===ty))&&(!$("fta").checked||!c.encryption)}).length,0);
-const id="sat-"+catalog.indexOf(s),p=posLabel(s);
-return '<article class="satcard"><div class="satmain"><div class="satname"><div class="orbiticon">◉</div><div><h3>'+esc(s.name)+'</h3><div class="satmeta"><span class="pos">'+esc(p)+'</span><span>·</span><span>'+tps.length+' transponders</span><span>·</span><span>'+chCount+' matching services</span></div></div></div><div class="satright"><div class="mini"><b>'+services(s).toLocaleString()+'</b><small>Total services</small></div><button class="expand" type="button" data-open="'+id+'">Explore ↓</button></div></div><div class="satdetails" id="'+id+'" hidden>'+tps.map(tp=>{
-let ch=allChannels(tp).filter(c=>{const ty=$("type").value;return (!ty||(ty==="Other"?!["TV","Radio","Feed","Data"].includes(c.type):c.type===ty))&&(!$("fta").checked||!c.encryption)});
-const typeCounts={};ch.forEach(c=>{const k=c.type||"Other";typeCounts[k]=(typeCounts[k]||0)+1});
-return '<details class="tpgroup"><summary><span class="tpname"><span class="freq">'+esc(tp.frequency||"—")+' MHz</span><span class="chip">'+esc(tp.polarization||"—")+'</span><span class="chip">'+esc(tp.band||"—")+'</span><span class="chip">'+esc(tp.system||"—")+(tp.modulation?" · "+esc(tp.modulation):"")+'</span><span class="chip">SR '+esc(tp.symbol_rate||"—")+'</span></span><span class="tpcount">'+ch.length+' services　＋</span></summary><div class="tablewrap"><table><thead><tr><th>Service</th><th>Type</th><th>Provider</th><th>Format</th><th>Codec</th><th>Encryption</th><th>SID</th></tr></thead><tbody>'+ (ch.length?ch.map(c=>{const u=linkFor(c.url);return '<tr><td>'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(c.name)+'</a>':esc(c.name))+'</td><td><span class="chip '+typeClass(c.type)+'">'+esc(typeLabel(c.type))+'</span></td><td>'+esc(c.provider_name||"—")+'</td><td>'+esc(c.format||"—")+'</td><td>'+esc(c.compression||"—")+'</td><td>'+esc(c.encryption||"FTA / unspecified")+'</td><td>'+esc(c.sid||"—")+'</td></tr>'}).join(""):'<tr><td colspan="7" class="muted">No matching service records for this transponder.</td></tr>')+'</tbody></table></div></details>';
-}).join("")+'</div></article>';
+function fieldObject(f,s,t,c){return f.level==="satellite"?s:f.level==="transponder"?t:c;}
+function valueOf(f,s,t,c){const o=fieldObject(f,s,t,c);return o?scalar(o[f.key]):"";}
+function compareFilter(f,v){const x=scalar(v),q=f.value;const nx=num(x),nq=num(q);switch(f.op){case"contains":return x.toLowerCase().includes(q.toLowerCase());case"equals":return x.toLowerCase()===q.toLowerCase();case"not_equals":return x.toLowerCase()!==q.toLowerCase();case"gt":return Number.isFinite(nx)&&Number.isFinite(nq)&&nx>nq;case"gte":return Number.isFinite(nx)&&Number.isFinite(nq)&&nx>=nq;case"lt":return Number.isFinite(nx)&&Number.isFinite(nq)&&nx<nq;case"lte":return Number.isFinite(nx)&&Number.isFinite(nq)&&nx<=nq;case"empty":return !x.trim();case"not_empty":return !!x.trim();default:return true;}}
+function passLevel(level,s,t,c){return advanced.filter(f=>f.level===level).every(f=>compareFilter(f,valueOf(f,s,t,c)));}
+function searchText(s,t,c){return [s,t,c].filter(Boolean).map(o=>JSON.stringify(o)).join(" ").toLowerCase();}
+function queryMatch(s,t,c){const q=$("q").value.trim().toLowerCase();return !q||searchText(s,t,c).includes(q);}
+function baseChannel(c){const ty=$("type").value;return (!ty||(ty==="Other"?(!["TV","Radio","Feed","Data"].includes(c.type)):c.type===ty))&&(!$("fta").checked||c.access_status==="CLEAR_HD"||c.access_status==="CLEAR_SD"||(!c.encryption&&c.access_status!=="ENCRYPTED_SUBSCRIBABLE"&&c.access_status!=="ENCRYPTED_NON_SUBSCRIBABLE"));}
+function visibleChannels(s,t){return (t.channels||[]).filter(c=>baseChannel(c)&&passLevel("service",s,t,c)&&queryMatch(s,t,c));}
+function visibleTPs(s){if(!passLevel("satellite",s,null,null))return [];const q=$("q").value.trim();const min=$("minFreq").value===""?NaN:Number($("minFreq").value),max=$("maxFreq").value===""?NaN:Number($("maxFreq").value);return (s.transponders||[]).filter(t=>{
+ if($("band").value&&t.band!==$("band").value)return false;if($("system").value&&t.system!==$("system").value)return false;if($("polarization").value&&t.polarization!==$("polarization").value)return false;if($("modulation").value&&t.modulation!==$("modulation").value)return false;
+ const freq=num(t.frequency);if(Number.isFinite(min)&&(!Number.isFinite(freq)||freq<min))return false;if(Number.isFinite(max)&&(!Number.isFinite(freq)||freq>max))return false;
+ if(!passLevel("transponder",s,t,null))return false;
+ const ch=visibleChannels(s,t);
+ if($("withServices").checked&&!ch.length)return false;if($("hideEmpty").checked&&!ch.length)return false;
+ if(advanced.some(f=>f.level==="service")&&!ch.length)return false;
+ if(q&&!queryMatch(s,t,null)&&!ch.length)return false;
+ return true;
+});}
+function visibleSatellites(){const pos=$("position").value;return catalog.filter(s=>(!pos||posLabel(s)===pos)&&visibleTPs(s).length>0);}
+function activeFilters(){const a=[];if($("q").value.trim())a.push("Search");["type","position","band","system","polarization","modulation"].forEach(id=>{if($(id).value)a.push($(id).selectedOptions[0].text)});if($("minFreq").value||$("maxFreq").value)a.push("Frequency range");if($("fta").checked)a.push("FTA");if($("withServices").checked)a.push("With services");if($("hideEmpty").checked)a.push("Hide empty");if(advanced.length)a.push(advanced.length+" field conditions");return a.join(" · ");}
+function stats(){
+ const tp=catalog.reduce((n,s)=>n+(s.transponders||[]).length,0),sv=catalog.reduce((n,s)=>n+services(s),0);
+ $("satCount").textContent=catalog.length.toLocaleString();$("tpCount").textContent=tp.toLocaleString();$("serviceCount").textContent=sv.toLocaleString();
+ const fill=(id,values,label)=>{const el=$(id);[...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=label?label(v):v;el.append(o);});};
+ fill("band",catalog.flatMap(s=>(s.transponders||[]).map(t=>t.band)) ,v=>v+" band");
+ fill("polarization",catalog.flatMap(s=>(s.transponders||[]).map(t=>t.polarization)));
+ fill("modulation",catalog.flatMap(s=>(s.transponders||[]).map(t=>t.modulation)));
+ const positions=[...new Set(catalog.map(posLabel))].sort((a,b)=>{const x=parseFloat(a)*(a.endsWith("W")?-1:1),y=parseFloat(b)*(b.endsWith("W")?-1:1);return x-y;});
+ positions.forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;$("position").append(o);});
 }
-function render(){const ty=$("type").value;filtered=catalog.filter(matches);const sort=$("sort").value;filtered.sort((a,b)=>sort==="name"?a.name.localeCompare(b.name):sort==="services"?services(b)-services(a):sort==="transponders"?(b.transponders||[]).length-(a.transponders||[]).length:num(a.position_deg)-num(b.position_deg));const total=filtered.length,pages=Math.max(1,Math.ceil(total/PAGE_SIZE));page=Math.min(page,pages);const start=(page-1)*PAGE_SIZE,subset=filtered.slice(start,start+PAGE_SIZE);
-$("catalog").innerHTML=subset.length?subset.map(card).join(""):'<div class="empty"><strong>No matching entries</strong>Try a broader search or reset one or more filters.</div>';
-$("resultTitle").textContent=total.toLocaleString()+" satellites found";$("resultMeta").textContent=(total?("Showing "+(start+1)+"–"+Math.min(start+PAGE_SIZE,total)+" of "+total):"No results")+" · "+(ty||"All service types");
-$("filterSummary").textContent=activeFilters()||"All catalog entries";
-$("exportTxt").disabled=total===0;
-$("pagination").hidden=total<=PAGE_SIZE;$("pageInfo").textContent="Page "+page+" of "+pages;$("prev").disabled=page<=1;$("next").disabled=page>=pages;
+function card(s){const tps=visibleTPs(s),chCount=tps.reduce((n,t)=>n+visibleChannels(s,t).length,0),id="sat-"+catalog.indexOf(s),p=posLabel(s);
+ return '<article class="satcard"><div class="satmain"><div class="satname"><div class="orbiticon">◉</div><div><h3>'+esc(s.name)+'</h3><div class="satmeta"><span class="pos">'+esc(p)+'</span><span>·</span><span>'+tps.length+' transponders</span><span>·</span><span>'+chCount+' matching services</span></div></div></div><div class="satright"><div class="mini"><b>'+services(s).toLocaleString()+'</b><small>Total services</small></div><button class="expand" type="button" data-open="'+id+'">Explore ↓</button></div></div><div class="satdetails" id="'+id+'" hidden>'+tps.map(tp=>{
+ const ch=visibleChannels(s,tp);
+ return '<details class="tpgroup"><summary><span class="tpname"><span class="freq">'+esc(tp.frequency||"—")+' MHz</span><span class="chip">'+esc(tp.polarization||"—")+'</span><span class="chip">'+esc(tp.band||"—")+'</span><span class="chip">'+esc(tp.system||"—")+(tp.modulation?" · "+esc(tp.modulation):"")+'</span><span class="chip">SR '+esc(tp.symbol_rate||"—")+'</span></span><span class="tpcount">'+ch.length+' services　＋</span></summary><div class="tablewrap"><table><thead><tr><th>Service</th><th>Type</th><th>Provider</th><th>Format</th><th>Codec</th><th>Access status</th><th>Encryption</th><th>SID</th></tr></thead><tbody>'+(ch.length?ch.map(c=>{const u=linkFor(c.url);return '<tr><td>'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(c.name)+'</a>':esc(c.name))+'</td><td><span class="chip '+typeClass(c.type)+'">'+esc(typeLabel(c.type))+'</span></td><td>'+esc(c.provider_name||"—")+'</td><td>'+esc(c.format||"—")+'</td><td>'+esc(c.compression||"—")+'</td><td>'+esc(c.access_status||"UNKNOWN")+'</td><td>'+esc(c.encryption||"—")+'</td><td>'+esc(c.sid||"—")+'</td></tr>';}).join(""):'<tr><td colspan="8" class="muted">No matching service records.</td></tr>')+'</tbody></table></div></details>';
+ }).join("")+'</div></article>';
 }
-function downloadTxt(){
-const rows=filtered;
-if(!rows.length)return;
-const lines=[];
-const stamp=new Date();
-const fmt=v=>String(v==null||v===""?"—":v).replace(/[\r\n\t]+/g," ").trim();
-const totalTp=rows.reduce((n,s)=>n+filteredTransponders(s).length,0);
-const totalSv=rows.reduce((n,s)=>n+filteredTransponders(s).reduce((m,tp)=>m+displayChannels(tp).length,0),0);
-lines.push("SatExVi — Satellite Catalog Export");
-lines.push("Generated: "+stamp.toLocaleString());
-lines.push("Scope: ALL FILTERED RESULTS (all pages)");
-lines.push("Satellites: "+rows.length+" | Transponders: "+totalTp+" | Services: "+totalSv);
-lines.push("Filters: "+(activeFilters()||"None"));
-lines.push("=".repeat(78),"");
-rows.forEach((sat,idx)=>{
-const tps=filteredTransponders(sat);
-const svc=tps.reduce((n,tp)=>n+displayChannels(tp).length,0);
-lines.push((idx+1)+". "+fmt(sat.name)+" — "+posLabel(sat));
-lines.push("-".repeat(78));
-lines.push("Transponders: "+tps.length+" | Matching services: "+svc);
-tps.forEach((tp,j)=>{
-const ch=displayChannels(tp);
-lines.push("");
-lines.push("  TP "+(j+1)+" | "+fmt(tp.frequency)+" MHz | "+fmt(tp.polarization)+" | "+fmt(tp.band));
-lines.push("  System: "+fmt(tp.system)+" | Modulation: "+fmt(tp.modulation)+" | SR: "+fmt(tp.symbol_rate)+" | FEC: "+fmt(tp.fec));
-if(tp.beam)lines.push("  Beam: "+fmt(tp.beam));
-lines.push("  Services ("+ch.length+"):");
-if(!ch.length){lines.push("    (No matching services)");return;}
-ch.forEach((c,k)=>{
-lines.push("    "+(k+1)+") "+fmt(c.name)+" ["+fmt(c.type||"Other")+"]");
-lines.push("       Provider: "+fmt(c.provider_name)+" | Format: "+fmt(c.format)+" | Codec: "+fmt(c.compression));
-lines.push("       Encryption: "+fmt(c.encryption||"FTA / unspecified")+" | SID: "+fmt(c.sid));
-if(c.url)lines.push("       Reference: "+fmt(linkFor(c.url)||c.url));
-});
-});
-lines.push("",""); 
-});
-lines.push("=".repeat(78));
-lines.push("Data source: LyngSat (https://www.lyngsat.com/)");
-lines.push("SatExVi is an independent catalog interface. Verify current parameters with the source before tuning.");
-const blob=new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/plain;charset=utf-8"});
-const url=URL.createObjectURL(blob),a=document.createElement("a");
-a.href=url;a.download="satexvi-catalog-"+stamp.toISOString().slice(0,10)+".txt";
-document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+function render(){filtered=visibleSatellites();const sort=$("sort").value;filtered.sort((a,b)=>sort==="name"?a.name.localeCompare(b.name):sort==="services"?services(b)-services(a):sort==="transponders"?(b.transponders||[]).length-(a.transponders||[]).length:num(a.position_deg)-num(b.position_deg));const total=filtered.length,pages=Math.max(1,Math.ceil(total/PAGE_SIZE));page=Math.min(page,pages);const start=(page-1)*PAGE_SIZE,subset=filtered.slice(start,start+PAGE_SIZE);
+ $("catalog").innerHTML=subset.length?subset.map(card).join(""):'<div class="empty"><strong>No matching entries</strong>Try a broader search or reset one or more filters.</div>';
+ $("resultTitle").textContent=total.toLocaleString()+" satellites found";$("resultMeta").textContent=(total?("Showing "+(start+1)+"–"+Math.min(start+PAGE_SIZE,total)+" of "+total):"No results")+" · "+($("type").value||"All service types");
+ $("filterSummary").textContent=activeFilters()||"All catalog entries";$("exportTxt").disabled=total===0;$("pagination").hidden=total<=PAGE_SIZE;$("pageInfo").textContent="Page "+page+" of "+pages;$("prev").disabled=page<=1;$("next").disabled=page>=pages;
 }
-function activeFilters(){const a=[];if($("q").value.trim())a.push("Search");if($("type").value)a.push($("type").selectedOptions[0].text);if($("position").value)a.push($("position").value);if($("band").value)a.push($("band").value);if($("system").value)a.push($("system").value);if($("polarization").value)a.push($("polarization").value);if($("modulation").value)a.push($("modulation").value);if($("minFreq").value||$("maxFreq").value)a.push("Frequency range");if($("fta").checked)a.push("FTA");if($("withServices").checked)a.push("With services");if($("hideEmpty").checked)a.push("Hide empty");return a.join(" · ");}
-function reset(){["q","type","position","band","system","polarization","modulation","minFreq","maxFreq","fta","withServices","hideEmpty"].forEach(id=>{const e=$(id);if(e.type==="checkbox")e.checked=false;else e.value=""});page=1;render();}
-["q","type","position","band","system","polarization","modulation","minFreq","maxFreq","fta","withServices","hideEmpty","sort"].forEach(id=>$(id).addEventListener(id==="q"?"input":"change",()=>{page=1;render()}));
-$("reset").addEventListener("click",reset);$("exportTxt").addEventListener("click",downloadTxt);$("prev").addEventListener("click",()=>{page--;render();window.scrollTo({top:document.querySelector(".resultsbar").offsetTop-75,behavior:"smooth"})});$("next").addEventListener("click",()=>{page++;render();window.scrollTo({top:document.querySelector(".resultsbar").offsetTop-75,behavior:"smooth"})});
-$("catalog").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;const panel=$(b.dataset.open);panel.hidden=!panel.hidden;b.textContent=panel.hidden?"Explore ↓":"Close ↑";});
-async function init(){try{const r=await fetch("./data/satellites.json",{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);const d=await r.json();if(!Array.isArray(d)||!d.length)throw new Error("Dataset is empty or has an invalid format");catalog=d.filter(s=>s&&Array.isArray(s.transponders));stats();$("loadedAt").textContent="Dataset loaded "+new Date().toLocaleString()+" · ";render();}catch(e){$("catalog").innerHTML='<div class="empty error"><strong>Catalog could not be loaded</strong>'+esc(e.message)+'<br>Refresh the page or open the public dataset directly.</div>';$("resultMeta").textContent="Data loading failed";}}
+function refreshFieldValues(){const f=registry.find(x=>x.id===$("fieldKey").value);$("fieldValueOptions").innerHTML=(f?f.values:[]).slice(0,500).map(v=>'<option value="'+esc(v)+'"></option>').join("");$("fieldHint").textContent=f?f.values.length.toLocaleString()+" distinct non-empty values for "+f.level+"."+f.key+". Use contains for text or numeric comparisons for ranges.":"Select a field.";}
+function renderAdvanced(){ $("activeFieldFilters").innerHTML=advanced.map((f,i)=>'<span class="filtertag">'+esc(f.level+" · "+f.label+" "+f.op+" "+(f.value||"∅"))+' <button type="button" data-remove-filter="'+i+'" aria-label="Remove filter">×</button></span>').join("");}
+function renderOutputFields(){const groups=["satellite","transponder","service"];let out="";groups.forEach(g=>{const fs=registry.filter(f=>f.level===g);if(!fs.length)return;out+='<div class="outputgroup">'+g.toUpperCase()+'</div>'+fs.map(f=>'<label class="outputitem"><input type="checkbox" data-output-field="'+esc(f.id)+'" '+(selectedFields.includes(f.id)?"checked":"")+'><span>'+esc(f.label)+' <small>('+f.values.length+')</small></span></label>').join("");});$("outputFields").innerHTML=out;$("selectedFieldCount").textContent=selectedFields.length+" selected";}
+function updatePresetList(){let p={};try{p=JSON.parse(localStorage.getItem("satexvi-field-presets-v1")||"{}");}catch(e){}$("loadPreset").innerHTML='<option value="">Load preset…</option>'+Object.keys(p).sort().map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join("");}
+function selectedRows(){const level=$("outputLevel").value,rows=[];filtered.forEach(s=>{const tps=visibleTPs(s);if(level==="satellite"){if(!tps.length)return;rows.push({s,t:null,c:null});return;}tps.forEach(t=>{if(level==="transponder"){rows.push({s,t,c:null});return;}const ch=visibleChannels(s,t);if(ch.length)ch.forEach(c=>rows.push({s,t,c}));else if(!t.channels?.length)rows.push({s,t,c:null});});});return rows;}
+function exportCustom(){if(!selectedFields.length){alert("Select at least one output field.");return;}const fields=selectedFields.map(id=>registry.find(f=>f.id===id)).filter(Boolean),rows=selectedRows().map(r=>Object.fromEntries(fields.map(f=>[f.id,valueOf(f,r.s,r.t,r.c)]))),format=$("outputFormat").value,stamp=new Date().toISOString().slice(0,10);let content="",mime="text/plain;charset=utf-8",ext=format;
+ if(format==="json"){content=JSON.stringify(rows,null,2);mime="application/json;charset=utf-8";}
+ else if(format==="csv"){const quote=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';content=[fields.map(f=>quote(f.id)).join(","),...rows.map(r=>fields.map(f=>quote(r[f.id])).join(","))].join("\r\n");mime="text/csv;charset=utf-8";}
+ else {const cols=fields.map(f=>f.id);content=[cols.join("\t"),...rows.map(r=>cols.map(k=>String(r[k]??"").replace(/[\t\r\n]+/g," ")).join("\t"))].join("\r\n");}
+ const blob=new Blob(["\ufeff"+content],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="satexvi-custom-"+stamp+"."+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
+}
+function reset(){["q","type","position","band","system","polarization","modulation","minFreq","maxFreq","fta","withServices","hideEmpty"].forEach(id=>{const e=$(id);if(e.type==="checkbox")e.checked=false;else e.value="";});advanced=[];renderAdvanced();page=1;render();}
+function bind(){["q","type","position","band","system","polarization","modulation","minFreq","maxFreq","fta","withServices","hideEmpty","sort"].forEach(id=>$(id).addEventListener(id==="q"?"input":"change",()=>{page=1;render();}));$("reset").addEventListener("click",reset);$("exportTxt").addEventListener("click",exportCustom);$("customExport").addEventListener("click",exportCustom);
+ $("fieldKey").addEventListener("change",refreshFieldValues);$("addFieldFilter").addEventListener("click",()=>{const f=registry.find(x=>x.id===$("fieldKey").value);if(!f)return;const op=$("fieldOp").value,value=$("fieldValue").value.trim();if(!["empty","not_empty"].includes(op)&&!value){alert("Enter a value for this condition.");return;}advanced.push({...f,op,value});$("fieldValue").value="";renderAdvanced();page=1;render();});
+ $("activeFieldFilters").addEventListener("click",e=>{const b=e.target.closest("[data-remove-filter]");if(!b)return;advanced.splice(Number(b.dataset.removeFilter),1);renderAdvanced();render();});
+ $("outputFields").addEventListener("change",e=>{const id=e.target.dataset.outputField;if(!id)return;selectedFields=e.target.checked?[...selectedFields,id]:selectedFields.filter(x=>x!==id);$("selectedFieldCount").textContent=selectedFields.length+" selected";});
+ $("selectAllFields").addEventListener("click",()=>{selectedFields=registry.map(f=>f.id);renderOutputFields();});$("clearFields").addEventListener("click",()=>{selectedFields=[];renderOutputFields();});
+ $("savePreset").addEventListener("click",()=>{const n=$("presetName").value.trim();if(!n){alert("Enter a preset name.");return;}let p={};try{p=JSON.parse(localStorage.getItem("satexvi-field-presets-v1")||"{}");}catch(e){}p[n]={fields:selectedFields,level:$("outputLevel").value,format:$("outputFormat").value};localStorage.setItem("satexvi-field-presets-v1",JSON.stringify(p));updatePresetList();$("loadPreset").value=n;});
+ $("loadPreset").addEventListener("change",()=>{let p={};try{p=JSON.parse(localStorage.getItem("satexvi-field-presets-v1")||"{}");}catch(e){}const x=p[$("loadPreset").value];if(!x)return;selectedFields=x.fields.filter(id=>registry.some(f=>f.id===id));$("outputLevel").value=x.level;$("outputFormat").value=x.format;renderOutputFields();});
+ $("prev").addEventListener("click",()=>{page--;render();window.scrollTo({top:document.querySelector(".resultsbar").offsetTop-75,behavior:"smooth"});});$("next").addEventListener("click",()=>{page++;render();window.scrollTo({top:document.querySelector(".resultsbar").offsetTop-75,behavior:"smooth"});});
+ $("catalog").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;const panel=$(b.dataset.open);panel.hidden=!panel.hidden;b.textContent=panel.hidden?"Explore ↓":"Close ↑";});
+}
+async function init(){try{const r=await fetch("./data/satellites.json",{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);const d=await r.json();if(!Array.isArray(d)||!d.length)throw new Error("Dataset is empty or invalid");catalog=d.filter(s=>s&&Array.isArray(s.transponders));stats();buildRegistry();selectedFields=registry.filter(f=>["satellite.name","satellite.position","transponder.frequency","transponder.polarization","transponder.band","transponder.system","transponder.modulation","service.name","service.type","service.provider_name","service.format","service.compression","service.access_status","service.encryption","service.sid","service.url"].includes(f.id)).map(f=>f.id);renderOutputFields();updatePresetList();bind();$("loadedAt").textContent="Dataset loaded "+new Date().toLocaleString()+" · ";render();}catch(e){$("catalog").innerHTML='<div class="empty error"><strong>Catalog could not be loaded</strong>'+esc(e.message)+'</div>';$("resultMeta").textContent="Data loading failed";}}
 init();
 })();
 </script>
