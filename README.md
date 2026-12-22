@@ -20,6 +20,7 @@ that source and the current public dataset; do not edit the generated file manua
 ## Explorer features
 
 - Search and filter satellites, transponders, TV, Radio, Feeds, Data and other services.
+- Dedicated filters for audio language, provider, encryption, band, frequency, DVB system, modulation, symbol rate, FEC and polarization.
 - Advanced field filters and saved workspace profiles.
 - Transponder comparison.
 - Custom output fields, ordering and TXT/CSV/JSON export.
