@@ -1,0 +1,47 @@
+name: Deploy SatExVi to Cloudflare Workers
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "data/**"
+      - "wrangler.jsonc"
+      - ".github/workflows/deploy-cloudflare.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: satexvi-cloudflare-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Deploy static site
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout public site
+        uses: actions/checkout@v4
+
+      - name: Prepare public asset directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s index.html
+          test -s data/satellites.json
+          mkdir -p dist/data
+          cp index.html dist/index.html
+          cp data/satellites.json dist/data/satellites.json
+          test -s dist/index.html
+          test -s dist/data/satellites.json
+
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4"
+          command: deploy
