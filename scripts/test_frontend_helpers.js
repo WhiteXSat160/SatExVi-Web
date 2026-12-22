@@ -57,6 +57,11 @@ assert.ok(html.includes("const pos=posLabel(s);"), "Orbital chart labels must us
 assert.ok(html.includes("esc(label)"), "Chart labels must be HTML-escaped");
 assert.ok(html.includes("const fieldsByLevel={satellite:[],transponder:[],service:[]}"), "Registry fields must be grouped by object level");
 assert.ok(html.includes("collect(t,fieldsByLevel.transponder)") && html.includes("collect(c,fieldsByLevel.service)"), "Registry values must be collected only from matching object-level fields");
+assert.ok(html.includes("visibleTPsCache=new WeakMap()"), "Filtered transponders must have a per-render cache");
+assert.ok(html.includes("const cached=visibleTPsCache.get(s)"), "Repeated satellite filter passes must reuse visible transponders");
+assert.ok(html.includes("visibleTPsCache=new WeakMap();filtered=visibleSatellites()"), "Transponder cache must be reset for every render");
+assert.ok(html.includes("serviceCountCache=new WeakMap()") && html.includes("serviceCountCache.set(s,cached)"), "Total service counts must be cached for sorting and cards");
+assert.ok(html.includes(".satname>div:last-child{min-width:0}") && html.includes("overflow-wrap:anywhere"), "Mobile satellite names must wrap without forcing horizontal overflow");
 
 const localization = extract("function localizeTree(", "function chartBar(");
 assert.ok(localization.includes("document.createTreeWalker"), "Localization must traverse text nodes");
