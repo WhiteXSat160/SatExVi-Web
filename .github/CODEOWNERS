@@ -1,0 +1,6 @@
+# Changes here affect the public site and production deployment.
+/.github/workflows/ @WhiteXSat160
+/index.html @WhiteXSat160
+/_headers @WhiteXSat160
+/wrangler.jsonc @WhiteXSat160
+/data/ @WhiteXSat160
