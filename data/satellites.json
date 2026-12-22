@@ -6974,7 +6974,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:13:37Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Hispasat 30W-6",
@@ -9631,7 +9635,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:13:40Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Alcomsat 1",
@@ -11941,7 +11949,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:13:44Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "SES 4",
@@ -19639,7 +19651,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:13:47Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Intelsat 37e",
@@ -21737,7 +21753,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:13:51Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Telstar 12 Vantage",
@@ -24844,7 +24864,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:13:54Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Express AM8",
@@ -26371,7 +26395,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:13:58Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Eutelsat 8 West B",
@@ -42726,7 +42754,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:14:02Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Eutelsat 7 West A",
@@ -54508,7 +54540,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:14:06Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Nilesat 201",
@@ -63335,7 +63371,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:14:10Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Nilesat 301",
@@ -64416,7 +64456,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:14:13Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Eutelsat 5 West B",
@@ -76547,7 +76591,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:14:17Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Dror 1",
@@ -76804,7 +76852,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:14:20Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "ABS 3A",
@@ -79081,7 +79133,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:14:24Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "30.",
@@ -88703,7 +88759,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:14:28Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Intelsat 10-02 (Thor 10-02)",
@@ -91608,7 +91668,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:14:31Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Thor 5",
@@ -94176,7 +94240,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:14:34Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Thor 6",
@@ -101220,7 +101288,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:14:38Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Thor 7",
@@ -104847,7 +104919,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:14:42Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "BulgariaSat 1",
@@ -106779,7 +106855,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:14:45Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Eutelsat 3B",
@@ -113249,7 +113329,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:14:49Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Rascom QAF 1R",
@@ -116010,7 +116094,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:14:52Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Astra 4A",
@@ -119124,7 +119212,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:14:55Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "SES 5",
@@ -124424,7 +124516,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:14:59Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Eutelsat 7C",
@@ -133499,7 +133595,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:15:03Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Eutelsat 9B",
@@ -148506,7 +148606,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:15:07Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Eutelsat Ka-Sat 9A",
@@ -149022,7 +149126,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:15:10Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Eutelsat 10B",
@@ -154699,7 +154807,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:15:14Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Hotbird 13F",
@@ -166891,7 +167003,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:15:17Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Hotbird 13G",
@@ -177603,7 +177719,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:15:22Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Eutelsat 16D",
@@ -196124,7 +196244,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:15:26Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Amos 17",
@@ -203732,7 +203856,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:15:29Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Astra 1N",
@@ -208621,7 +208749,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:15:33Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Astra 1P",
@@ -220521,7 +220653,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:15:37Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Arabsat 5C",
@@ -222438,7 +222574,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:15:40Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Eutelsat 21B",
@@ -228231,7 +228371,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:15:44Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Astra 3C",
@@ -237231,7 +237375,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:15:47Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Es'hail 1",
@@ -240478,7 +240626,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:15:51Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Badr 7",
@@ -241848,7 +242000,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:15:54Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Badr 8",
@@ -263243,7 +263399,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:15:58Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Es'hail 2",
@@ -266154,7 +266314,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:16:02Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Astra 2E (Eutelsat 28E)",
@@ -268946,7 +269110,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:16:05Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Astra 2F (Eutelsat 28F)",
@@ -279682,7 +279850,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:16:09Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Astra 2G (Eutelsat 28G)",
@@ -284038,7 +284210,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:16:12Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Badr 5",
@@ -284049,7 +284225,11 @@
       "europe"
     ],
     "page_status": "parsed",
-    "transponders": []
+    "transponders": [],
+    "source_fetched_at": "2026-12-22T04:16:16Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Arabsat 5A",
@@ -285183,7 +285363,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:16:19Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Arabsat 6A",
@@ -289782,7 +289966,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:16:23Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Türksat 5A",
@@ -290184,7 +290372,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:16:26Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Eutelsat 33F",
@@ -290195,7 +290387,11 @@
       "europe"
     ],
     "page_status": "parsed",
-    "transponders": []
+    "transponders": [],
+    "source_fetched_at": "2026-12-22T04:16:29Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Jam-e-Jam 1",
@@ -290206,7 +290402,9 @@
       "europe"
     ],
     "page_status": "parsed",
-    "transponders": []
+    "transponders": [],
+    "source_validation_status": "validated",
+    "source_manifest_status": "unavailable"
   },
   {
     "name": "Eutelsat 36D",
@@ -294383,7 +294581,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:16:36Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Express AMU1 (Eutelsat 36C)",
@@ -297232,7 +297434,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:16:40Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Paksat MM1",
@@ -303031,7 +303237,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:16:43Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Hellas Sat 3",
@@ -306896,7 +307106,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:16:47Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Hellas Sat 4",
@@ -308348,7 +308562,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:16:50Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Express AM7",
@@ -317369,7 +317587,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:16:54Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Türksat 3A",
@@ -321240,7 +321462,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:16:57Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Türksat 4A",
@@ -331629,7 +331855,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:17:01Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Türksat 5B",
@@ -332750,7 +332980,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:17:04Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Türksat 6A",
@@ -335119,7 +335353,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:17:08Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "NigComSat 1R",
@@ -338957,7 +339195,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:17:11Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Cosmos 2520",
@@ -338968,7 +339210,11 @@
       "europe"
     ],
     "page_status": "parsed",
-    "transponders": []
+    "transponders": [],
+    "source_fetched_at": "2026-12-22T04:17:14Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Azerspace 2/Intelsat 38",
@@ -340268,7 +340514,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:17:18Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Azerspace 1",
@@ -345867,7 +346117,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:17:21Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Yamal 601",
@@ -351088,7 +351342,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:17:25Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Türksat 4B",
@@ -351178,7 +351436,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:17:28Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Belintersat 1 (ChinaSat 15)",
@@ -352955,7 +353217,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:17:31Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "TurkmenÄlem/MonacoSat",
@@ -360889,7 +361155,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:17:35Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Al Yah 1",
@@ -368856,7 +369126,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:17:39Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Express AM6 (Eutelsat 53A)",
@@ -373819,7 +374093,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:17:42Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "G-Sat 16",
@@ -374036,7 +374314,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:17:46Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Yamal 402",
@@ -376154,7 +376436,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:17:49Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Express AT2",
@@ -378120,7 +378406,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:17:52Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "NSS 12",
@@ -383736,7 +384026,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:17:56Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "KazSat 3",
@@ -384189,7 +384483,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:17:59Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Intelsat 39",
@@ -386749,7 +387047,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:18:03Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Amos 4",
@@ -387045,7 +387347,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:18:06Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Intelsat 17",
@@ -392537,7 +392843,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:18:10Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Intelsat 36",
@@ -392978,7 +393288,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:18:13Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Intelsat 20",
@@ -408339,7 +408653,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:18:17Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Eutelsat 70B",
@@ -411029,7 +411347,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:18:21Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "34.",
@@ -411040,7 +411362,11 @@
       "europe"
     ],
     "page_status": "parsed",
-    "transponders": []
+    "transponders": [],
+    "source_fetched_at": "2026-12-22T04:18:24Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Intelsat 22",
@@ -412410,7 +412736,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:18:27Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "G-Sat 18",
@@ -412421,7 +412751,11 @@
       "asia"
     ],
     "page_status": "parsed",
-    "transponders": []
+    "transponders": [],
+    "source_fetched_at": "2026-12-22T04:18:31Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "G-Sat 7R",
@@ -412432,7 +412766,11 @@
       "asia"
     ],
     "page_status": "parsed",
-    "transponders": []
+    "transponders": [],
+    "source_fetched_at": "2026-12-22T04:18:35Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "ABS 2",
@@ -415171,7 +415509,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:18:38Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "ABS 2A",
@@ -420174,7 +420516,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:18:41Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Apstar 7",
@@ -424161,7 +424507,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:18:45Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Amos 3",
@@ -424172,7 +424522,11 @@
       "asia"
     ],
     "page_status": "parsed",
-    "transponders": []
+    "transponders": [],
+    "source_fetched_at": "2026-12-22T04:18:48Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Thaicom 6",
@@ -432062,7 +432416,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:18:52Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Thaicom 8",
@@ -439159,7 +439517,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:18:56Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Express 80",
@@ -441898,7 +442260,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:18:59Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "G-Sat 10",
@@ -444611,7 +444977,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:19:02Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "G-Sat 24",
@@ -445520,7 +445890,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:19:06Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "G-Sat 30",
@@ -455112,7 +455486,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:19:09Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Intelsat 16",
@@ -455123,7 +455501,11 @@
       "asia"
     ],
     "page_status": "parsed",
-    "transponders": []
+    "transponders": [],
+    "source_fetched_at": "2026-12-22T04:19:13Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "KazSat 2",
@@ -456048,7 +456430,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:19:16Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "ChinaSat 12",
@@ -456245,7 +456631,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:19:20Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Express AT1",
@@ -456256,7 +456646,11 @@
       "asia"
     ],
     "page_status": "parsed",
-    "transponders": []
+    "transponders": [],
+    "source_fetched_at": "2026-12-22T04:19:23Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "ST 2",
@@ -458633,7 +459027,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:19:26Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Yamal 401",
@@ -466706,7 +467104,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:19:30Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Measat 3b",
@@ -468124,7 +468526,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:19:34Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Measat 3d",
@@ -474448,7 +474854,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:19:37Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "ChinaSat 9C",
@@ -480117,7 +480527,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:19:41Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "G-Sat 15",
@@ -496422,7 +496836,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:19:44Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "G-Sat 17",
@@ -504625,7 +505043,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:19:48Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "SES 12",
@@ -505354,7 +505776,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:19:52Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "SES 8",
@@ -505865,7 +506291,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:19:55Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Express 103",
@@ -506297,7 +506727,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:19:59Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "G-Sat 9",
@@ -508480,7 +508914,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:20:02Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "ChinaSat 11",
@@ -508600,7 +509038,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:20:06Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "AsiaSat 5",
@@ -511843,7 +512285,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:20:09Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "ChinaSat 9B",
@@ -513494,7 +513940,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:20:12Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "ChinaSat 3A",
@@ -513505,7 +513955,11 @@
       "asia"
     ],
     "page_status": "no_detail_page",
-    "transponders": []
+    "transponders": [],
+    "source_fetched_at": "2026-12-22T04:20:16Z",
+    "source_http_status": "404",
+    "source_validation_status": "no_detail_page",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Express AMU3",
@@ -516299,7 +516753,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:20:19Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "AsiaSat 8",
@@ -516310,7 +516768,11 @@
       "asia"
     ],
     "page_status": "parsed",
-    "transponders": []
+    "transponders": [],
+    "source_fetched_at": "2026-12-22T04:20:23Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "AsiaSat 7",
@@ -519577,7 +520039,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:20:26Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Merah Putih",
@@ -525619,7 +526085,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:20:30Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "SES 7",
@@ -526801,7 +527271,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:20:33Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "SES 9",
@@ -529655,7 +530129,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:20:37Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "BSAT 3C/JCSAT 110R",
@@ -530077,7 +530555,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:20:40Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "BSAT 4A",
@@ -530784,7 +531266,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:20:43Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "BSAT 4B",
@@ -530795,7 +531281,11 @@
       "asia"
     ],
     "page_status": "parsed",
-    "transponders": []
+    "transponders": [],
+    "source_fetched_at": "2026-12-22T04:20:47Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "JCSAT 110A",
@@ -531530,7 +532020,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:20:50Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "ChinaSat 10R",
@@ -531541,7 +532035,11 @@
       "asia"
     ],
     "page_status": "parsed",
-    "transponders": []
+    "transponders": [],
+    "source_fetched_at": "2026-12-22T04:20:53Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Koreasat 5A",
@@ -532599,7 +533097,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:20:57Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Merah Putih 2",
@@ -532610,7 +533112,11 @@
       "asia"
     ],
     "page_status": "parsed",
-    "transponders": []
+    "transponders": [],
+    "source_fetched_at": "2026-12-22T04:21:00Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "ChinaSat 6E",
@@ -541741,7 +542247,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:21:04Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Koreasat 6A",
@@ -543314,7 +543824,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:21:07Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Koreasat 7",
@@ -543629,7 +544143,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:21:11Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Telkom 3S",
@@ -543952,7 +544470,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:21:14Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Bangladesh 1",
@@ -546599,7 +547121,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:21:17Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "AsiaSat 6/Thaicom 7",
@@ -547226,7 +547752,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:21:21Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "AsiaSat 9",
@@ -552572,7 +553102,11 @@
           }
         ]
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:21:24Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "JCSAT 4B",
@@ -553268,7 +553802,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:21:28Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "ChinaSat 6D",
@@ -560310,7 +560848,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:21:32Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "Cosmos 2526",
@@ -560321,7 +560863,11 @@
       "asia"
     ],
     "page_status": "parsed",
-    "transponders": []
+    "transponders": [],
+    "source_fetched_at": "2026-12-22T04:21:35Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "JCSAT 3A",
@@ -560822,7 +561368,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:21:38Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "LaoSat 1",
@@ -562730,7 +563280,11 @@
         ],
         "channels": []
       }
-    ]
+    ],
+    "source_fetched_at": "2026-12-22T04:21:42Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   },
   {
     "name": "ChinaSat 2D",
@@ -562741,6 +563295,10 @@
       "asia"
     ],
     "page_status": "parsed",
-    "transponders": []
+    "transponders": [],
+    "source_fetched_at": "2026-12-22T04:21:45Z",
+    "source_http_status": "200",
+    "source_validation_status": "validated",
+    "source_manifest_status": "matched"
   }
 ]
