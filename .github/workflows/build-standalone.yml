@@ -1,0 +1,59 @@
+name: Build standalone SatExVi HTML
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "data/satellites.json"
+      - "data/quality.json"
+      - "scripts/build_standalone.py"
+      - ".github/workflows/build-standalone.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: "22"
+      - name: Build standalone HTML
+        run: |
+          python scripts/build_standalone.py
+          python - <<'PY'
+          import base64, gzip, re
+          from pathlib import Path
+          html = Path("SatExVi.html").read_text(encoding="utf-8")
+          match = re.search(r'<script id="satexvi-catalog" type="application/gzip-base64">([A-Za-z0-9+/=]+)</script>', html)
+          assert match, "Embedded catalog payload is missing"
+          data = gzip.decompress(base64.b64decode(match.group(1)))
+          assert data.startswith(b"[") and data.endswith(b"]"), "Embedded catalog is not a JSON array"
+          import json
+          catalog = json.loads(data)
+          assert catalog, "Embedded catalog is empty"
+          assert "fetch(\"./data/satellites.json\"" not in html, "Standalone still depends on external catalog JSON"
+          print(f"Standalone validation passed: {len(catalog)} satellites; {Path('SatExVi.html').stat().st_size:,} bytes")
+          PY
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("SatExVi.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script>([\\s\\S]*?)</script>", html, re.I)
+          Path("/tmp/satexvi-standalone.js").write_text(scripts[0], encoding="utf-8")
+          PY
+          node --check /tmp/satexvi-standalone.js
+      - name: Upload standalone HTML
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: SatExVi-Standalone-HTML
+          path: SatExVi.html
+          if-no-files-found: error
+          retention-days: 30
