@@ -10,14 +10,14 @@ Base64 data. It does not fetch JSON, require a server, or depend on Cloudflare. 
 locally in a modern browser (Chrome, Edge, Firefox or Safari). Internet is only needed
 for opening external LyngSat reference links.
 
-On every successful build from `main`, GitHub Actions publishes or updates a stable
-GitHub Release. Download the latest standalone file here:
+GitHub Actions publishes the self-contained application through **GitHub Pages** after a successful push to `main` or a manual workflow run. The same file is available at the Pages root and at `/SatExVi.html`. Pull requests run build and validation checks but do not deploy.
 
+Before the first deployment, enable Pages once in **Settings → Pages → Build and deployment → Source → GitHub Actions**. No Cloudflare account, Worker, token, or deployment is part of this workflow.
+
+A permanent downloadable copy is also published as a GitHub Release:
 **[Download SatExVi.html](https://github.com/WhiteXSat160/SatExVi-Web/releases/download/standalone-latest/SatExVi.html)**
 
-A 30-day Actions artifact is also retained for build diagnostics. The normal `index.html`
-remains the editable development source; the standalone file is generated and must not
-be edited manually.
+The normal `index.html` remains the editable development source; the standalone file is generated and must not be edited manually.
 
 ## Explorer features
 
