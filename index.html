@@ -80,7 +80,8 @@ if(band&&t.band!==band)return false;if(system&&t.system!==system)return false;
 let ch=allChannels(t);if(ty)ch=ch.filter(c=>ty==="Other"?(!["TV","Radio","Feed","Data"].includes(c.type)):c.type===ty);
 if(fta)ch=ch.filter(c=>!c.encryption);
 if($("withServices").checked&&!ch.length)return false;if($("hideEmpty").checked&&!ch.length)return false;
-if(q){const hay=[t.frequency,t.tp,t.polarization,t.band,t.beam,t.system,t.modulation,t.symbol_rate,t.fec,t.provider_name,...ch.flatMap(c=>[c.name,c.type,c.provider_name,c.format,c.compression,c.encryption,c.sid])].join(" ").toLowerCase();if(!hay.includes(q))return false;}
+if(fta&&!ch.length)return false;
+if(q&&!(s.name||"").toLowerCase().includes(q)){const hay=[t.frequency,t.tp,t.polarization,t.band,t.beam,t.system,t.modulation,t.symbol_rate,t.fec,t.provider_name,...ch.flatMap(c=>[c.name,c.type,c.provider_name,c.format,c.compression,c.encryption,c.sid])].join(" ").toLowerCase();if(!hay.includes(q))return false;}
 return true;});}
 function card(s){const tps=filteredTransponders(s),chCount=tps.reduce((n,t)=>n+allChannels(t).filter(c=>{const ty=$("type").value;return (!ty||(ty==="Other"?!["TV","Radio","Feed","Data"].includes(c.type):c.type===ty))&&(!$("fta").checked||!c.encryption)}).length,0);
 const id="sat-"+catalog.indexOf(s),p=posLabel(s);
@@ -99,7 +100,7 @@ $("pagination").hidden=total<=PAGE_SIZE;$("pageInfo").textContent="Page "+page+"
 function activeFilters(){const a=[];if($("q").value.trim())a.push("Search");if($("type").value)a.push($("type").selectedOptions[0].text);if($("position").value)a.push($("position").value);if($("band").value)a.push($("band").value);if($("system").value)a.push($("system").value);if($("fta").checked)a.push("FTA");if($("withServices").checked)a.push("With services");if($("hideEmpty").checked)a.push("Hide empty");return a.join(" · ");}
 function reset(){["q","type","position","band","system","fta","withServices","hideEmpty"].forEach(id=>{const e=$(id);if(e.type==="checkbox")e.checked=false;else e.value=""});page=1;render();}
 ["q","type","position","band","system","fta","withServices","hideEmpty","sort"].forEach(id=>$(id).addEventListener(id==="q"?"input":"change",()=>{page=1;render()}));
-$("reset").addEventListener("click",reset);$("prev").addEventListener("click",()=>{page--;render();window.scrollTo({top:$("results").offsetTop||0,behavior:"smooth"})});$("next").addEventListener("click",()=>{page++;render();window.scrollTo({top:document.querySelector(".resultsbar").offsetTop-75,behavior:"smooth"})});
+$("reset").addEventListener("click",reset);$("prev").addEventListener("click",()=>{page--;render();window.scrollTo({top:document.querySelector(".resultsbar").offsetTop-75,behavior:"smooth"})});$("next").addEventListener("click",()=>{page++;render();window.scrollTo({top:document.querySelector(".resultsbar").offsetTop-75,behavior:"smooth"})});
 $("catalog").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;const panel=$(b.dataset.open);panel.hidden=!panel.hidden;b.textContent=panel.hidden?"Explore ↓":"Close ↑";});
 async function init(){try{const r=await fetch("./data/satellites.json",{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);const d=await r.json();if(!Array.isArray(d)||!d.length)throw new Error("Dataset is empty or has an invalid format");catalog=d.filter(s=>s&&Array.isArray(s.transponders));stats();$("loadedAt").textContent="Dataset loaded "+new Date().toLocaleString()+" · ";render();}catch(e){$("catalog").innerHTML='<div class="empty error"><strong>Catalog could not be loaded</strong>'+esc(e.message)+'<br>Refresh the page or open the public dataset directly.</div>';$("resultMeta").textContent="Data loading failed";}}
 init();
