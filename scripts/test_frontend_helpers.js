@@ -51,4 +51,9 @@ assert.equal(searchContext.testSearch(satellite, transponder, service, "orbit-7"
 assert.equal(searchContext.testSearch(satellite, transponder, service, "hidden-transponder-child"), false);
 assert.equal(searchContext.testSearch(satellite, transponder, service, "not-present"), false);
 
-console.log("FRONTEND_HELPERS_OK csv_safety=6 search_cases=5");
+assert.ok(html.includes("renderAnalytics(catalog)"), "Analytics must reuse the already-loaded catalog");
+assert.ok(!html.includes("async function loadAnalytics()"), "Analytics must not fetch and decompress the catalog a second time");
+assert.ok(html.includes("const pos=posLabel(s);"), "Orbital chart labels must use the canonical position formatter");
+assert.ok(html.includes("esc(label)"), "Chart labels must be HTML-escaped");
+
+console.log("FRONTEND_HELPERS_OK csv_safety=6 search_cases=5 analytics_checks=4");
