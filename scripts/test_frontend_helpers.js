@@ -1,0 +1,54 @@
+#!/usr/bin/env node
+"use strict";
+
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+
+const html = fs.readFileSync("index.html", "utf8");
+
+function extract(startMarker, endMarker) {
+  const start = html.indexOf(startMarker);
+  const end = html.indexOf(endMarker, start);
+  assert(start >= 0 && end > start, `Could not locate helper block: ${startMarker}`);
+  return html.slice(start, end);
+}
+
+const csvHelpers = extract("function csvSafe(", "const getKey");
+const csvContext = {};
+vm.runInNewContext(
+  csvHelpers + "\nglobalThis.csvSafe = csvSafe; globalThis.csvQuote = csvQuote;",
+  csvContext
+);
+
+for (const [input, expected] of [
+  ["=1+1", "'=1+1"],
+  [" +CMD()", "' +CMD()"],
+  ["@SUM(A1:A2)", "'@SUM(A1:A2)"],
+  ["-HYPERLINK(\"https://example.invalid\")", "'-HYPERLINK(\"https://example.invalid\")"],
+  ["-123.45", "-123.45"],
+  ["ordinary text", "ordinary text"],
+]) {
+  assert.equal(csvContext.csvSafe(input), expected, `CSV safety failed for ${input}`);
+}
+assert.equal(csvContext.csvQuote('a"b'), '"a""b"', "CSV quote escaping failed");
+
+const searchHelpers = extract("function flattenSearchValues(", "function audioLanguages");
+const searchContext = {};
+vm.runInNewContext(
+  'const searchTextCache = new WeakMap(); let activeQuery = "";\n' +
+    searchHelpers +
+    '\nglobalThis.testSearch = (s,t,c,q) => { activeQuery = q.toLocaleLowerCase(); return queryMatch(s,t,c); };',
+  searchContext
+);
+
+const satellite = { name: "Orbit-7", transponders: [{ channels: [{ name: "hidden-satellite-child" }] }] };
+const transponder = { frequency: "10700", channels: [{ name: "hidden-transponder-child" }] };
+const service = { name: "World News", audio: ["eng"], nested: { provider: "Example Network" } };
+assert.equal(searchContext.testSearch(satellite, transponder, service, "world news"), true);
+assert.equal(searchContext.testSearch(satellite, transponder, service, "10700"), true);
+assert.equal(searchContext.testSearch(satellite, transponder, service, "orbit-7"), true);
+assert.equal(searchContext.testSearch(satellite, transponder, service, "hidden-transponder-child"), false);
+assert.equal(searchContext.testSearch(satellite, transponder, service, "not-present"), false);
+
+console.log("FRONTEND_HELPERS_OK csv_safety=6 search_cases=5");
