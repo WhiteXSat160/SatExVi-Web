@@ -10,12 +10,14 @@ Base64 data. It does not fetch JSON, require a server, or depend on Cloudflare. 
 locally in a modern browser (Chrome, Edge, Firefox or Safari). Internet is only needed
 for opening external LyngSat reference links.
 
-Run it manually from **Actions → Build standalone SatExVi HTML → Run workflow**.
-Download the `SatExVi-Standalone-HTML` artifact from the completed run.
+On every successful build from `main`, GitHub Actions publishes or updates a stable
+GitHub Release. Download the latest standalone file here:
 
-The normal `index.html` remains the editable development source and reads
-`data/satellites.json` during development. The standalone file is generated from
-that source and the current public dataset; do not edit the generated file manually.
+**[Download SatExVi.html](https://github.com/WhiteXSat160/SatExVi-Web/releases/download/standalone-latest/SatExVi.html)**
+
+A 30-day Actions artifact is also retained for build diagnostics. The normal `index.html`
+remains the editable development source; the standalone file is generated and must not
+be edited manually.
 
 ## Explorer features
 
