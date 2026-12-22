@@ -89,7 +89,8 @@ if($("withServices").checked&&!ch.length)return false;if($("hideEmpty").checked&
 if((ty||fta||withSv||hideEmpty)&&!ch.length)return false;
 if(q&&!(s.name||"").toLowerCase().includes(q)){const hay=[t.frequency,t.tp,t.polarization,t.band,t.beam,t.system,t.modulation,t.symbol_rate,t.fec,t.provider_name,...ch.flatMap(c=>[c.name,c.type,c.provider_name,c.format,c.compression,c.encryption,c.sid])].join(" ").toLowerCase();if(!hay.includes(q))return false;}
 return true;});}
-function displayChannels(tp){const ty=$("type").value;return allChannels(tp).filter(c=>(!ty||(ty==="Other"?(!["TV","Radio","Feed","Data"].includes(c.type)):c.type===ty))&&(!$("fta").checked||!c.encryption));}\nfunction card(s){const tps=filteredTransponders(s),chCount=tps.reduce((n,t)=>n+allChannels(t).filter(c=>{const ty=$("type").value;return (!ty||(ty==="Other"?!["TV","Radio","Feed","Data"].includes(c.type):c.type===ty))&&(!$("fta").checked||!c.encryption)}).length,0);
+function displayChannels(tp){const ty=$("type").value;return allChannels(tp).filter(c=>(!ty||(ty==="Other"?(!["TV","Radio","Feed","Data"].includes(c.type)):c.type===ty))&&(!$("fta").checked||!c.encryption));}
+function card(s){const tps=filteredTransponders(s),chCount=tps.reduce((n,t)=>n+allChannels(t).filter(c=>{const ty=$("type").value;return (!ty||(ty==="Other"?!["TV","Radio","Feed","Data"].includes(c.type):c.type===ty))&&(!$("fta").checked||!c.encryption)}).length,0);
 const id="sat-"+catalog.indexOf(s),p=posLabel(s);
 return '<article class="satcard"><div class="satmain"><div class="satname"><div class="orbiticon">◉</div><div><h3>'+esc(s.name)+'</h3><div class="satmeta"><span class="pos">'+esc(p)+'</span><span>·</span><span>'+tps.length+' transponders</span><span>·</span><span>'+chCount+' matching services</span></div></div></div><div class="satright"><div class="mini"><b>'+services(s).toLocaleString()+'</b><small>Total services</small></div><button class="expand" type="button" data-open="'+id+'">Explore ↓</button></div></div><div class="satdetails" id="'+id+'" hidden>'+tps.map(tp=>{
 let ch=allChannels(tp).filter(c=>{const ty=$("type").value;return (!ty||(ty==="Other"?!["TV","Radio","Feed","Data"].includes(c.type):c.type===ty))&&(!$("fta").checked||!c.encryption)});
@@ -100,7 +101,8 @@ return '<details class="tpgroup"><summary><span class="tpname"><span class="freq
 function render(){const ty=$("type").value;filtered=catalog.filter(matches);const sort=$("sort").value;filtered.sort((a,b)=>sort==="name"?a.name.localeCompare(b.name):sort==="services"?services(b)-services(a):sort==="transponders"?(b.transponders||[]).length-(a.transponders||[]).length:num(a.position_deg)-num(b.position_deg));const total=filtered.length,pages=Math.max(1,Math.ceil(total/PAGE_SIZE));page=Math.min(page,pages);const start=(page-1)*PAGE_SIZE,subset=filtered.slice(start,start+PAGE_SIZE);
 $("catalog").innerHTML=subset.length?subset.map(card).join(""):'<div class="empty"><strong>No matching entries</strong>Try a broader search or reset one or more filters.</div>';
 $("resultTitle").textContent=total.toLocaleString()+" satellites found";$("resultMeta").textContent=(total?("Showing "+(start+1)+"–"+Math.min(start+PAGE_SIZE,total)+" of "+total):"No results")+" · "+(ty||"All service types");
-$("filterSummary").textContent=activeFilters()||"All catalog entries";\n$("exportTxt").disabled=total===0;
+$("filterSummary").textContent=activeFilters()||"All catalog entries";
+$("exportTxt").disabled=total===0;
 $("pagination").hidden=total<=PAGE_SIZE;$("pageInfo").textContent="Page "+page+" of "+pages;$("prev").disabled=page<=1;$("next").disabled=page>=pages;
 }
 function downloadTxt(){
