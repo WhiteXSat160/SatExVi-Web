@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07111f">
-<meta name="description" content="Explore satellite positions, transponders and TV, radio, feed and data services in one searchable catalog.">
-<title>SatExVi — Satellite Explorer</title>
+<meta name="description" content="کاتالوگ هوشمند ماهواره‌ها، ترانسپوندرها و سرویس‌های تلویزیونی، رادیویی، فید و دیتا.">
+<title>SatExVi — کاوشگر ماهواره‌ای</title>
 <style>
 :root{color-scheme:dark;--bg:#07111f;--surface:#0d1a2b;--surface2:#12243a;--surface3:#172d47;--line:#233b56;--text:#edf4fc;--muted:#91a8c2;--teal:#53dbc6;--blue:#8db7ff;--amber:#f3c879;--red:#ff9b9b;--shadow:0 18px 50px #0005}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% -10%,#163b58 0,transparent 38%),radial-gradient(ellipse at 100% 15%,#122744 0,transparent 32%),var(--bg);color:var(--text);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -103,17 +103,63 @@ footer{line-height:1.8}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+
+/* Persian RTL layout and data-driven analytics */
+html[dir="rtl"] body{direction:rtl;font-family:Tahoma,"Segoe UI",system-ui,sans-serif}
+html[dir="rtl"] .brand{letter-spacing:0}
+html[dir="rtl"] .navright{flex-wrap:wrap}
+.quicknav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.quicknav .navlink{white-space:nowrap}
+html[dir="rtl"] .statusdot{margin:0 0 0 6px}
+html[dir="rtl"] .searchbox input{padding:10px 36px 10px 11px}
+html[dir="rtl"] .searchicon{left:auto;right:12px}
+html[dir="rtl"] .field label{letter-spacing:0}
+html[dir="rtl"] .mini{text-align:left}
+html[dir="rtl"] th,html[dir="rtl"] td{text-align:right}
+html[dir="rtl"] .comparecheck{margin:0 0 0 5px}
+html[dir="rtl"] .compare-remove{margin-right:8px}
+html[dir="rtl"] .qualityeyebrow,.eyebrow{letter-spacing:.04em}
+.analytics{margin:0 0 20px;padding:18px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#102238dd,#0b1929dd);box-shadow:var(--shadow)}
+.analyticshead{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:14px}
+.analyticshead h2{font-size:18px;margin:5px 0}
+.analyticshead p{margin:0;color:var(--muted);font-size:12px}
+.analyticsbadge{border:1px solid #315c50;border-radius:20px;padding:5px 10px;color:#9be2c8;background:#12352f;font-size:10px;white-space:nowrap}
+.analyticsgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.chartcard{min-width:0;padding:14px;border:1px solid #263e55;border-radius:12px;background:#0b1929}
+.chartcard h3{font-size:13px;margin:0 0 2px}
+.chartsub{font-size:10px;color:var(--muted);margin-bottom:13px}
+.chartwide{grid-column:1/-1}
+.bars{display:grid;gap:10px}
+.barline{display:grid;grid-template-columns:minmax(64px,105px) 1fr auto;align-items:center;gap:9px;font-size:11px}
+.barlabel{color:#c6d6e7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bartrack{height:9px;border-radius:99px;background:#172b40;overflow:hidden}
+.barfill{height:100%;border-radius:99px;background:linear-gradient(90deg,#2e8c91,#53dbc6);min-width:2px}
+.barvalue{color:#a9bfd5;font-variant-numeric:tabular-nums}
+.orbitbars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 18px}
+.chartloading{font-size:11px;color:var(--muted);padding:8px 0}
+html[dir="rtl"] .barline{grid-template-columns:minmax(64px,105px) 1fr auto}
+html[dir="rtl"] .barfill{margin-left:auto}
+@media(max-width:900px){.quicknav{display:none}}
+@media(max-width:700px){.analytics{padding:12px}.analyticsgrid{grid-template-columns:1fr}.chartwide{grid-column:auto}.orbitbars{grid-template-columns:1fr}.analyticshead{flex-direction:column}.barline{grid-template-columns:86px 1fr auto;gap:7px}}
 </style>
 </head>
 <body>
-<div class="topbar"><div class="wrap nav"><div class="brand"><span class="brandmark">✦</span><span>SatExVi <span style="color:var(--muted);font-weight:500">/ EXPLORER</span></span></div><div class="navright"><span class="statuspill"><i class="statusdot"></i>Public catalog</span><a class="navlink" href="https://www.lyngsat.com/" target="_blank" rel="noopener">Source: LyngSat ↗</a></div></div></div>
+<div class="topbar"><div class="wrap nav"><div class="brand"><span class="brandmark">✦</span><span>SatExVi <span style="color:var(--muted);font-weight:500">/ EXPLORER</span></span></div><div class="navright"><nav class="quicknav" aria-label="ناوبری اصلی"><a class="navlink" href="#stats">داشبورد</a><a class="navlink" href="#analytics">آمار</a><a class="navlink" href="#toolbar">جستجو و فیلتر</a><a class="navlink" href="#catalog">کاتالوگ</a></nav><span class="statuspill"><i class="statusdot"></i>کاتالوگ عمومی</span><a class="navlink" href="https://www.lyngsat.com/" target="_blank" rel="noopener">منبع: LyngSat ↗</a></div></div></div>
 <main class="wrap">
-<section class="hero"><div><div class="eyebrow">Satellite intelligence · Global catalog</div><h1>Explore the<br><span style="color:var(--teal)">orbital landscape.</span></h1><p>Search satellite positions, compare transponders and discover TV, radio, feed and data services across the catalog.</p></div><aside class="heroaside"><strong>One catalog. Every service type.</strong><span>Browse orbital positions from 30°W to 130°E. Filter by frequency, band, polarization, transmission system and service.</span></aside></section>
-<section class="stats" aria-label="Catalog statistics">
+<section class="hero" id="dashboard"><div><div class="eyebrow">Satellite intelligence · Global catalog</div><h1>Explore the<br><span style="color:var(--teal)">orbital landscape.</span></h1><p>Search satellite positions, compare transponders and discover TV, radio, feed and data services across the catalog.</p></div><aside class="heroaside"><strong>One catalog. Every service type.</strong><span>Browse orbital positions from 30°W to 130°E. Filter by frequency, band, polarization, transmission system and service.</span></aside></section>
+<section class="stats" id="stats" aria-label="آمار کاتالوگ">
 <div class="stat"><div class="stathead">Satellites <span class="staticon">◉</span></div><strong id="satCount">—</strong><small>Orbital spacecraft entries</small></div>
 <div class="stat"><div class="stathead">Transponders <span class="staticon">⌁</span></div><strong id="tpCount">—</strong><small>Frequency records</small></div>
 <div class="stat"><div class="stathead">Services <span class="staticon">▤</span></div><strong id="serviceCount">—</strong><small>TV · Radio · Feed · Data</small></div>
 <div class="stat"><div class="stathead">Orbital span <span class="staticon">◎</span></div><strong>160°</strong><small>30°W through 130°E</small></div>
+</section>
+<section class="analytics" id="analytics" aria-label="تحلیل توزیع کاتالوگ">
+ <div class="analyticshead"><div><div class="eyebrow">CATALOG ANALYTICS</div><h2>نمای تحلیلی کاتالوگ</h2><p>توزیع سرویس‌ها، باندهای فرکانسی و موقعیت‌های مداری بر اساس داده‌های بارگذاری‌شده</p></div><span class="analyticsbadge" id="analyticsStatus">در انتظار داده‌ها</span></div>
+ <div class="analyticsgrid">
+  <article class="chartcard"><h3>ترکیب سرویس‌ها</h3><div class="chartsub">تعداد سرویس بر اساس نوع</div><div id="serviceChart" class="bars"><div class="chartloading">در حال محاسبه…</div></div></article>
+  <article class="chartcard"><h3>توزیع باند فرکانسی</h3><div class="chartsub">تعداد ترانسپوندرها در هر باند</div><div id="bandChart" class="bars"><div class="chartloading">در حال محاسبه…</div></div></article>
+  <article class="chartcard chartwide"><h3>موقعیت‌های مداری پرتراکم</h3><div class="chartsub">۱۰ موقعیت با بیشترین تعداد سرویس</div><div id="orbitChart" class="orbitbars"><div class="chartloading">در حال محاسبه…</div></div></article>
+ </div>
 </section>
 <section class="qualitypanel" id="qualityPanel" aria-live="polite">
  <div class="qualityhead"><div><div class="qualityeyebrow">DATA QUALITY · LIVE CATALOG AUDIT</div><h2>Catalog integrity</h2><p>Counts and classification checks calculated from the complete dataset loaded in this browser.</p></div><span class="qualitytag" id="qualityStatus">Calculating…</span></div>
@@ -121,7 +167,7 @@ footer{line-height:1.8}
  <div class="qualitycounts" id="qualityCounts"></div>
  <details class="qualitydetails" id="qualityDetails"><summary>Review unclassified services and source-page exceptions</summary><div id="qualityExceptions"></div></details>
 </section>
-<section class="toolbar" aria-label="Catalog filters">
+<section class="toolbar" id="toolbar" aria-label="فیلترهای کاتالوگ">
 <div class="toolbarhead"><h2>Find satellite data</h2><span id="filterSummary">All catalog entries</span></div>
 <div class="filters">
 <div class="field"><label for="q">Search everything</label><div class="searchbox"><span class="searchicon">⌕</span><input class="control" id="q" type="search" placeholder="Satellite, channel, provider, frequency…" autocomplete="off"></div></div>
@@ -365,6 +411,96 @@ async function init(){try{const r=await fetch("./data/satellites.json",{cache:"n
  try{const qr=await fetch("./data/quality.json",{cache:"no-store"});if(qr.ok){const qd=await qr.json();if(qd&&qd.schema_version===1&&qd.summary&&qd.counts)qualityReport=qd;}}catch(_){}
  updateQualityPanel();buildRegistry();selectedFields=registry.filter(f=>["satellite.name","satellite.position","transponder.frequency","transponder.polarization","transponder.band","transponder.system","transponder.modulation","transponder.symbol_rate","transponder.fec","transponder.provider_name","service.name","service.type","service.provider_name","service.format","service.compression","service.access_status","service.encryption","service.sid","service.url"].includes(f.id)).map(f=>f.id);renderOutputFields();updatePresetList();updateSearchProfileList();bind();$("loadedAt").textContent="Dataset loaded "+new Date().toLocaleString()+" · ";render();}catch(e){$("catalog").innerHTML='<div class="empty error"><strong>Catalog could not be loaded</strong>'+esc(e.message)+'</div>';$("resultMeta").textContent="Data loading failed";}}
 init();
+
+/* Localized labels and charts: independent of the catalog's filtering/export logic. */
+const faLabels={
+"Satellite intelligence · Global catalog":"هوشمندی ماهواره‌ای · کاتالوگ جهانی",
+"Explore the":"کاوش در",
+"orbital landscape.":"جهان مداری",
+"Search satellite positions, compare transponders and discover TV, radio, feed and data services across the catalog.":"موقعیت‌های مداری را جستجو کنید، ترانسپوندرها را مقایسه کنید و سرویس‌های تلویزیونی، رادیویی، فید و دیتا را بیابید.",
+"One catalog. Every service type.":"یک کاتالوگ؛ تمام انواع سرویس",
+"Browse orbital positions from 30°W to 130°E. Filter by frequency, band, polarization, transmission system and service.":"موقعیت‌های مداری از ۳۰ درجه غربی تا ۱۳۰ درجه شرقی را مرور کنید و بر اساس فرکانس، باند، قطبش، سیستم مخابراتی و نوع سرویس فیلتر کنید.",
+"Satellites":"ماهواره‌ها","Orbital spacecraft entries":"مدارگردهای ثبت‌شده",
+"Transponders":"ترانسپوندرها","Frequency records":"رکوردهای فرکانسی",
+"Services":"سرویس‌ها","TV · Radio · Feed · Data":"تلویزیون · رادیو · فید · دیتا",
+"Orbital span":"پوشش مداری","30°W through 130°E":"از ۳۰° غربی تا ۱۳۰° شرقی",
+"DATA QUALITY · LIVE CATALOG AUDIT":"کیفیت داده · ارزیابی زنده کاتالوگ",
+"Catalog integrity":"سلامت و یکپارچگی کاتالوگ",
+"Counts and classification checks calculated from the complete dataset loaded in this browser.":"شمارش و بررسی دسته‌بندی‌ها بر اساس کل داده‌های بارگذاری‌شده در مرورگر محاسبه می‌شود.",
+"Calculating…":"در حال محاسبه…","Latest saved audit":"آخرین ارزیابی ذخیره‌شده",
+"Loading persisted validation report…":"در حال بارگذاری گزارش اعتبارسنجی…",
+"Review unclassified services and source-page exceptions":"بررسی سرویس‌های دسته‌بندی‌نشده و خطاهای صفحات منبع",
+"Find satellite data":"جستجوی اطلاعات ماهواره‌ای","All catalog entries":"تمام رکوردهای کاتالوگ",
+"Search everything":"جستجو در همه اطلاعات","Satellite, channel, provider, frequency…":"ماهواره، شبکه، ارائه‌دهنده، فرکانس…",
+"Service type":"نوع سرویس","All services":"همه سرویس‌ها","Television":"تلویزیون","Feeds":"فیدها","Other / unknown":"سایر / نامشخص",
+"Orbital position":"موقعیت مداری","All positions":"همه موقعیت‌ها","Frequency band":"باند فرکانسی","All bands":"همه باندها",
+"Transmission":"سیستم انتقال","All systems":"همه سیستم‌ها","Polarization":"قطبش","H / V / L / R":"H / V / L / R",
+"All modulation":"همه مدولاسیون‌ها","Audio language":"زبان صوتی","All audio languages":"همه زبان‌ها",
+"Provider":"ارائه‌دهنده","All providers":"همه ارائه‌دهندگان","Encryption":"رمزگذاری","All encryption":"همه انواع رمزگذاری",
+"Symbol rate":"نرخ سمبل","All symbol rates":"همه نرخ‌ها","FEC":"FEC","All FEC values":"همه مقادیر FEC",
+"Free-to-air only":"فقط شبکه‌های آزاد (FTA)","Min MHz":"حداقل MHz","Max MHz":"حداکثر MHz",
+"Only transponders with services":"فقط ترانسپوندرهای دارای سرویس","Hide empty service lists":"پنهان‌کردن فهرست‌های خالی",
+"Reset all filters ↺":"بازنشانی فیلترها ↺","＋ Advanced field filters · search by any extracted field":"＋ فیلترهای پیشرفته · جستجو در تمام فیلدهای استخراج‌شده",
+"Field":"فیلد","Condition":"شرط","Contains":"شامل","Equals":"برابر","Does not equal":"نابرابر",
+"Greater than":"بزرگ‌تر از","At least":"حداقل","Less than":"کمتر از","At most":"حداکثر","Is empty / unknown":"خالی / نامشخص","Is not empty":"خالی نباشد",
+"Choose or type a value":"انتخاب یا ورود مقدار","＋ Add condition":"＋ افزودن شرط",
+"Values and available fields are discovered from the current catalog. Conditions are combined with AND.":"فیلدها و مقادیر از کاتالوگ شناسایی می‌شوند. شرط‌ها با منطق AND ترکیب می‌شوند.",
+"Search & workspace profiles":"پروفایل‌های جستجو و محیط کار","Profile name":"نام پروفایل","Saved profiles":"پروفایل‌های ذخیره‌شده",
+"Save current":"ذخیره وضعیت فعلی","Load":"بارگذاری","Delete":"حذف","Export profiles":"خروجی پروفایل‌ها","Import profiles":"ورود پروفایل‌ها",
+"Custom output · choose fields, order and format":"خروجی سفارشی · انتخاب فیلدها، ترتیب و قالب",
+"Output row level":"سطح هر ردیف خروجی","One row per service":"یک ردیف برای هر سرویس","One row per transponder":"یک ردیف برای هر ترانسپوندر","One row per satellite":"یک ردیف برای هر ماهواره",
+"File format":"قالب فایل","TXT · tab-separated":"TXT · جداشده با تب","CSV · spreadsheet":"CSV · صفحه‌گسترده","JSON · structured rows":"JSON · داده ساخت‌یافته",
+"Preset name":"نام الگو","Save preset":"ذخیره الگو","Load preset…":"بارگذاری الگو…",
+"Exports every matching result, including records on other pages. Fields from parent levels are repeated in child-level rows.":"تمام نتایج منطبق، حتی صفحات دیگر، صادر می‌شوند. فیلدهای سطوح بالاتر در ردیف‌های زیرمجموعه تکرار می‌شوند.",
+"Included fields":"فیلدهای انتخاب‌شده","Select all":"انتخاب همه","Clear":"پاک‌کردن","↓ Export selected fields":"↓ خروجی فیلدهای انتخاب‌شده",
+"Satellite catalog":"کاتالوگ ماهواره‌ای","Loading catalog data…":"در حال بارگذاری داده‌های کاتالوگ…","Sort":"مرتب‌سازی",
+"Most services":"بیشترین سرویس","Most transponders":"بیشترین ترانسپوندر",
+"Transponder comparison":"مقایسه ترانسپوندرها","Clear selection":"پاک‌کردن انتخاب","↓ Compare TXT":"↓ مقایسه TXT","↓ Compare CSV":"↓ مقایسه CSV",
+"Loading satellite catalog…":"در حال بارگذاری کاتالوگ ماهواره‌ای…","← Previous":"→ قبلی","Next →":"بعدی ←",
+"Public dataset · ":"داده عمومی · ","Explore ↓":"نمایش ↓","Close ↑":"بستن ↑",
+"Catalog could not be loaded":"بارگذاری کاتالوگ ناموفق بود","Data loading failed":"بارگذاری داده‌ها ناموفق بود",
+"Source: LyngSat ↗":"منبع: LyngSat ↗","Public catalog":"کاتالوگ عمومی",
+"Satellite":"ماهواره","Frequency":"فرکانس","Polarization":"قطبش","Band":"باند","System":"سیستم","Modulation":"مدولاسیون",
+"Provider name":"نام ارائه‌دهنده","Channel name":"نام شبکه","Access status":"وضعیت دسترسی","Encryption":"رمزگذاری",
+"TV":"تلویزیون","Radio":"رادیو","FEED":"فید","DATA":"دیتا","OTHER":"سایر",
+"All catalog entries":"تمام رکوردهای کاتالوگ","No satellites match the current filters":"هیچ ماهواره‌ای با فیلترهای فعلی مطابقت ندارد"
+};
+function translateNode(node){
+ if(node.nodeType===Node.TEXT_NODE){const raw=node.nodeValue,trim=raw.trim();if(!trim)return;const translated=faLabels[trim];if(translated)node.nodeValue=raw.replace(trim,translated);}
+ else if(node.nodeType===Node.ELEMENT_NODE){for(const a of ["placeholder","aria-label","title"]){const v=node.getAttribute(a);if(v&&faLabels[v])node.setAttribute(a,faLabels[v]);}}
+}
+function localizeTree(root){if(root.nodeType===Node.TEXT_NODE||root.nodeType===Node.ELEMENT_NODE)translateNode(root);if(root.querySelectorAll)root.querySelectorAll("*").forEach(el=>translateNode(el));}
+localizeTree(document.body);
+new MutationObserver(records=>records.forEach(record=>{if(record.type==="characterData")translateNode(record.target);else record.addedNodes.forEach(localizeTree);})).observe(document.body,{subtree:true,childList:true,characterData:true});
+document.documentElement.lang="fa";document.documentElement.dir="rtl";
+
+function chartBar(label,value,max){const width=max?Math.max(1,value/max*100):0;return '<div class="barline"><span class="barlabel">'+label+'</span><div class="bartrack"><div class="barfill" style="width:'+width.toFixed(1)+'%"></div></div><b class="barvalue">'+Number(value).toLocaleString("fa-IR")+'</b></div>';}
+function renderAnalytics(data){
+ const types={"تلویزیون":0,"رادیو":0,"فید":0,"دیتا":0,"سایر":0},bands={},orbits={};let total=0,tps=0;
+ data.forEach(s=>{const pos=String(s.position||s.position_deg||"نامشخص");if(!orbits[pos])orbits[pos]=0;(s.transponders||[]).forEach(tp=>{tps++;const band=String(tp.band||"نامشخص").toUpperCase();bands[band]=(bands[band]||0)+1;(tp.channels||[]).forEach(ch=>{const type=String(ch.type||"Other");const key=type==="TV"?"تلویزیون":type==="Radio"?"رادیو":type==="Feed"?"فید":type==="Data"?"دیتا":"سایر";types[key]++;orbits[pos]++;total++;});});});
+ const typeRows=Object.entries(types).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),bandRows=Object.entries(bands).sort((a,b)=>b[1]-a[1]),orbitRows=Object.entries(orbits).sort((a,b)=>b[1]-a[1]).slice(0,10);
+ const render=(rows,max)=>rows.map(x=>chartBar(x[0],x[1],max)).join("")||'<div class="chartloading">داده‌ای موجود نیست</div>';
+ document.getElementById("serviceChart").innerHTML=render(typeRows,Math.max(1,...typeRows.map(x=>x[1])));
+ document.getElementById("bandChart").innerHTML=render(bandRows,Math.max(1,...bandRows.map(x=>x[1])));
+ document.getElementById("orbitChart").innerHTML=render(orbitRows,Math.max(1,...orbitRows.map(x=>x[1])));
+ document.getElementById("analyticsStatus").textContent="به‌روزرسانی شد · "+total.toLocaleString("fa-IR")+" سرویس · "+tps.toLocaleString("fa-IR")+" ترانسپوندر";
+}
+async function loadAnalytics(){
+ try{
+  let data;
+  const embedded=document.getElementById("satexvi-catalog");
+  if(embedded&&embedded.textContent.trim()){
+   const raw=atob(embedded.textContent.trim()),bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));
+   const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+   data=JSON.parse(await new Response(stream).text());
+  }else{
+   const response=await fetch("./data/satellites.json",{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);data=await response.json();
+  }
+  if(Array.isArray(data))renderAnalytics(data);
+ }catch(error){document.getElementById("analyticsStatus").textContent="نمودارها در دسترس نیستند";}
+}
+loadAnalytics();
+
 })();
 </script>
 </body></html>
