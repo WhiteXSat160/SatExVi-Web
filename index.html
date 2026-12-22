@@ -469,7 +469,14 @@ function translateNode(node){
  if(node.nodeType===Node.TEXT_NODE){const raw=node.nodeValue,trim=raw.trim();if(!trim)return;const translated=faLabels[trim];if(translated)node.nodeValue=raw.replace(trim,translated);}
  else if(node.nodeType===Node.ELEMENT_NODE){for(const a of ["placeholder","aria-label","title"]){const v=node.getAttribute(a);if(v&&faLabels[v])node.setAttribute(a,faLabels[v]);}}
 }
-function localizeTree(root){if(root.nodeType===Node.TEXT_NODE||root.nodeType===Node.ELEMENT_NODE)translateNode(root);if(root.querySelectorAll)root.querySelectorAll("*").forEach(el=>translateNode(el));}
+function localizeTree(root){
+ if(root.nodeType===Node.TEXT_NODE){translateNode(root);return;}
+ if(root.nodeType!==Node.ELEMENT_NODE)return;
+ translateNode(root);
+ root.querySelectorAll("*").forEach(el=>translateNode(el));
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ while(walker.nextNode())translateNode(walker.currentNode);
+}
 localizeTree(document.body);
 new MutationObserver(records=>records.forEach(record=>{if(record.type==="characterData")translateNode(record.target);else record.addedNodes.forEach(localizeTree);})).observe(document.body,{subtree:true,childList:true,characterData:true});
 document.documentElement.lang="fa";document.documentElement.dir="rtl";
