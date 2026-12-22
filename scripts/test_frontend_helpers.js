@@ -56,4 +56,9 @@ assert.ok(!html.includes("async function loadAnalytics()"), "Analytics must not 
 assert.ok(html.includes("const pos=posLabel(s);"), "Orbital chart labels must use the canonical position formatter");
 assert.ok(html.includes("esc(label)"), "Chart labels must be HTML-escaped");
 
+const localization = extract("function localizeTree(", "function chartBar(");
+assert.ok(localization.includes("document.createTreeWalker"), "Localization must traverse text nodes");
+assert.ok(localization.includes("NodeFilter.SHOW_TEXT"), "Localization must include descendant text nodes");
+assert.ok(localization.includes("translateNode(walker.currentNode)"), "Every discovered text node must be translated");
+
 console.log("FRONTEND_HELPERS_OK csv_safety=6 search_cases=5 analytics_checks=4");
