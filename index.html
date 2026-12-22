@@ -55,6 +55,7 @@ footer{border-top:1px solid #ffffff12;padding:22px 0 32px;color:var(--muted);fon
 </section>
 <section class="qualitypanel" id="qualityPanel" aria-live="polite">
  <div class="qualityhead"><div><div class="qualityeyebrow">DATA QUALITY · LIVE CATALOG AUDIT</div><h2>Catalog integrity</h2><p>Counts and classification checks calculated from the complete dataset loaded in this browser.</p></div><span class="qualitytag" id="qualityStatus">Calculating…</span></div>
+ <div class="qualitysaved" id="qualitySaved" aria-live="polite"><strong>Latest saved audit</strong><span>Loading persisted validation report…</span></div>
  <div class="qualitycounts" id="qualityCounts"></div>
  <details class="qualitydetails" id="qualityDetails"><summary>Review unclassified services and source-page exceptions</summary><div id="qualityExceptions"></div></details>
 </section>
@@ -127,7 +128,7 @@ footer{border-top:1px solid #ffffff12;padding:22px 0 32px;color:var(--muted);fon
 (function(){
 "use strict";
 const $=id=>document.getElementById(id),PAGE_SIZE=12;
-let catalog=[],filtered=[],page=1,advanced=[],registry=[],selectedFields=[],compareSelected=[],tpKeyByObject=new WeakMap(),tpByKey=new Map();
+let catalog=[],filtered=[],page=1,qualityReport=null,advanced=[],registry=[],selectedFields=[],compareSelected=[],tpKeyByObject=new WeakMap(),tpByKey=new Map();
 const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=v=>{const n=Number(v);return v!==""&&v!=null&&Number.isFinite(n)?n:NaN};
 const posLabel=s=>{const d=num(s.position_deg)||0;return d===0?"0°":Math.abs(d)+"°"+(d<0?"W":"E")};
@@ -188,7 +189,16 @@ function stats(){
  positions.forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;$("position").append(o);});
 }
 
+function renderSavedQualityReport(report){
+ const el=$("qualitySaved");if(!el)return;
+ if(!report){el.innerHTML="<strong>Latest saved audit</strong><span>No persisted report has been published yet; live checks below remain active.</span>";return;}
+ const s=report.summary||{},counts=report.counts||{},types=counts.service_types||{};
+ const stamp=report.generated_at?new Date(report.generated_at).toLocaleString():"Timestamp unavailable";
+ const status=report.status||"unknown";
+ el.innerHTML='<strong>Latest saved audit · '+esc(stamp)+' · '+esc(status.toUpperCase())+'</strong><span>'+Number(s.satellites||0).toLocaleString()+' satellites · '+Number(s.transponders||0).toLocaleString()+' transponders · '+Number(s.services||0).toLocaleString()+' services · '+Number(types.TV||0).toLocaleString()+' TV · '+Number(types.Radio||0).toLocaleString()+' Radio · '+Number(types.Feed||0).toLocaleString()+' Feed · '+Number(types.Data||0).toLocaleString()+' Data · '+Number(s.unknown_services||0).toLocaleString()+' unknown · '+Number(report.errors_count||0).toLocaleString()+' errors · '+Number(report.warnings_count||0).toLocaleString()+' warnings</span>';
+}
 function updateQualityPanel(){
+ renderSavedQualityReport(qualityReport);
  const types={TV:0,Radio:0,Feed:0,Data:0,unknown:0},pages={},unknown=[],noDetail=[];
  let tpCount=0,serviceCount=0,missingUrls=0,emptyTps=0;
  catalog.forEach(s=>{const ps=s.page_status||"unknown";pages[ps]=(pages[ps]||0)+1;if(ps!=="parsed"&&ps!=="no_detail_page"){}if(ps==="no_detail_page")noDetail.push(s.name||"Unnamed satellite");(s.transponders||[]).forEach(t=>{tpCount++;const channels=Array.isArray(t.channels)?t.channels:[];if(!channels.length)emptyTps++;channels.forEach(c=>{serviceCount++;const type=Object.prototype.hasOwnProperty.call(types,c.type)?c.type:"unknown";types[type]++;if(!c.url)missingUrls++;if(type==="unknown"&&unknown.length<30)unknown.push({sat:s.name||"Unknown satellite",tp:t.tp||"—",frequency:t.frequency||"—",name:c.name||"Unnamed service",raw:Array.isArray(c.raw_cells)?c.raw_cells.join(" · "):""});});});});
@@ -276,7 +286,9 @@ $("addFieldFilter").addEventListener("click",()=>{const f=registry.find(x=>x.id=
  $("comparePanel").addEventListener("click",e=>{const b=e.target.closest("[data-compare-remove]");if(!b)return;compareSelected=compareSelected.filter(x=>x!==b.dataset.compareRemove);render();});
  $("catalog").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;const panel=$(b.dataset.open);panel.hidden=!panel.hidden;b.textContent=panel.hidden?"Explore ↓":"Close ↑";});
 }
-async function init(){try{const r=await fetch("./data/satellites.json",{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);const d=await r.json();if(!Array.isArray(d)||!d.length)throw new Error("Dataset is empty or invalid");catalog=d.filter(s=>s&&Array.isArray(s.transponders));buildTPIndex();stats();updateQualityPanel();buildRegistry();selectedFields=registry.filter(f=>["satellite.name","satellite.position","transponder.frequency","transponder.polarization","transponder.band","transponder.system","transponder.modulation","service.name","service.type","service.provider_name","service.format","service.compression","service.access_status","service.encryption","service.sid","service.url"].includes(f.id)).map(f=>f.id);renderOutputFields();updatePresetList();updateSearchProfileList();bind();$("loadedAt").textContent="Dataset loaded "+new Date().toLocaleString()+" · ";render();}catch(e){$("catalog").innerHTML='<div class="empty error"><strong>Catalog could not be loaded</strong>'+esc(e.message)+'</div>';$("resultMeta").textContent="Data loading failed";}}
+async function init(){try{const r=await fetch("./data/satellites.json",{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);const d=await r.json();if(!Array.isArray(d)||!d.length)throw new Error("Dataset is empty or invalid");catalog=d.filter(s=>s&&Array.isArray(s.transponders));buildTPIndex();stats();
+ try{const qr=await fetch("./data/quality.json",{cache:"no-store"});if(qr.ok){const qd=await qr.json();if(qd&&qd.schema_version===1&&qd.summary&&qd.counts)qualityReport=qd;}}catch(_){}
+ updateQualityPanel();buildRegistry();selectedFields=registry.filter(f=>["satellite.name","satellite.position","transponder.frequency","transponder.polarization","transponder.band","transponder.system","transponder.modulation","service.name","service.type","service.provider_name","service.format","service.compression","service.access_status","service.encryption","service.sid","service.url"].includes(f.id)).map(f=>f.id);renderOutputFields();updatePresetList();updateSearchProfileList();bind();$("loadedAt").textContent="Dataset loaded "+new Date().toLocaleString()+" · ";render();}catch(e){$("catalog").innerHTML='<div class="empty error"><strong>Catalog could not be loaded</strong>'+esc(e.message)+'</div>';$("resultMeta").textContent="Data loading failed";}}
 init();
 })();
 </script>
