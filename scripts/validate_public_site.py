@@ -27,6 +27,9 @@ for sat in data:
     if not isinstance(sat.get("position_deg"), (int, float)):
         raise SystemExit(f"FAIL: missing numeric position_deg for {sat.get('name')}")
     seen_positions.add(sat["position_deg"])
+    sat_url = sat.get("url", "")
+    if sat_url and not sat_url.startswith(("https://www.lyngsat.com/", "https://lyngsat.com/")):
+        raise SystemExit(f"FAIL: unapproved satellite URL: {sat_url}")
     if not isinstance(sat.get("transponders"), list):
         raise SystemExit(f"FAIL: invalid transponders for {sat['name']}")
     for tp in sat["transponders"]:
