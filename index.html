@@ -81,7 +81,7 @@ if(!q)return true;
 const hay=[s.name,posLabel(s),...tps.flatMap(t=>[t.frequency,t.tp,t.polarization,t.band,t.beam,t.system,t.modulation,t.symbol_rate,t.fec,t.provider_name,...allChannels(t).flatMap(c=>[c.name,c.type,c.provider_name,c.format,c.compression,c.encryption,c.sid])])].join(" ").toLowerCase();
 return hay.includes(q);
 }
-function filteredTransponders(s){const ty=$("type").value,band=$("band").value,system=$("system").value,pol=$("polarization").value,mod=$("modulation").value,min=num($("minFreq").value),max=num($("maxFreq").value),fta=$("fta").checked,q=$("q").value.trim().toLowerCase();return (s.transponders||[]).filter(t=>{
+function filteredTransponders(s){const ty=$("type").value,band=$("band").value,system=$("system").value,pol=$("polarization").value,mod=$("modulation").value,min=num($("minFreq").value),max=num($("maxFreq").value),fta=$("fta").checked,q=$("q").value.trim().toLowerCase(),withSv=$("withServices").checked,hideEmpty=$("hideEmpty").checked;return (s.transponders||[]).filter(t=>{
 if(band&&t.band!==band)return false;if(system&&t.system!==system)return false;if(pol&&t.polarization!==pol)return false;if(mod&&t.modulation!==mod)return false;if(min&&num(t.frequency)<min)return false;if(max&&num(t.frequency)>max)return false;
 let ch=allChannels(t);if(ty)ch=ch.filter(c=>ty==="Other"?(!["TV","Radio","Feed","Data"].includes(c.type)):c.type===ty);
 if(fta)ch=ch.filter(c=>!c.encryption);
