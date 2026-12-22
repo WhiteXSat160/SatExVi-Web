@@ -193,9 +193,9 @@ function renderSavedQualityReport(report){
  const el=$("qualitySaved");if(!el)return;
  if(!report){el.innerHTML="<strong>Latest saved audit</strong><span>No persisted report has been published yet; live checks below remain active.</span>";return;}
  const s=report.summary||{},counts=report.counts||{},types=counts.service_types||{};
- const stamp=report.generated_at?new Date(report.generated_at).toLocaleString():"Timestamp unavailable";
+ const stamp=report.published_at?new Date(report.published_at).toLocaleString():"Publication time unavailable";
  const status=report.status||"unknown";
- el.innerHTML='<strong>Latest saved audit · '+esc(stamp)+' · '+esc(status.toUpperCase())+'</strong><span>'+Number(s.satellites||0).toLocaleString()+' satellites · '+Number(s.transponders||0).toLocaleString()+' transponders · '+Number(s.services||0).toLocaleString()+' services · '+Number(types.TV||0).toLocaleString()+' TV · '+Number(types.Radio||0).toLocaleString()+' Radio · '+Number(types.Feed||0).toLocaleString()+' Feed · '+Number(types.Data||0).toLocaleString()+' Data · '+Number(s.unknown_services||0).toLocaleString()+' unknown · '+Number(report.errors_count||0).toLocaleString()+' errors · '+Number(report.warnings_count||0).toLocaleString()+' warnings</span>';
+ el.innerHTML='<strong>Latest saved audit · Published '+esc(stamp)+' · '+esc(status.toUpperCase())+'</strong><span>'+Number(s.satellites||0).toLocaleString()+' satellites · '+Number(s.transponders||0).toLocaleString()+' transponders · '+Number(s.services||0).toLocaleString()+' services · '+Number(types.TV||0).toLocaleString()+' TV · '+Number(types.Radio||0).toLocaleString()+' Radio · '+Number(types.Feed||0).toLocaleString()+' Feed · '+Number(types.Data||0).toLocaleString()+' Data · '+Number(s.unknown_services||0).toLocaleString()+' unknown · '+Number(report.errors_count||0).toLocaleString()+' errors · '+Number(report.warnings_count||0).toLocaleString()+' warnings</span>';
 }
 function updateQualityPanel(){
  renderSavedQualityReport(qualityReport);
