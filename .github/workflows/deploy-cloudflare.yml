@@ -36,8 +36,7 @@ jobs:
           mkdir -p dist/data
           cp index.html dist/index.html
           cp data/satellites.json dist/data/satellites.json
-          test -s data/quality.json
-          cp data/quality.json dist/data/quality.json
+          if [ -s data/quality.json ]; then cp data/quality.json dist/data/quality.json; fi
           test -s dist/index.html
           test -s dist/data/satellites.json
           test -s dist/data/quality.json
