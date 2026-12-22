@@ -474,10 +474,10 @@ localizeTree(document.body);
 new MutationObserver(records=>records.forEach(record=>{if(record.type==="characterData")translateNode(record.target);else record.addedNodes.forEach(localizeTree);})).observe(document.body,{subtree:true,childList:true,characterData:true});
 document.documentElement.lang="fa";document.documentElement.dir="rtl";
 
-function chartBar(label,value,max){const width=max?Math.max(1,value/max*100):0;return '<div class="barline"><span class="barlabel">'+label+'</span><div class="bartrack"><div class="barfill" style="width:'+width.toFixed(1)+'%"></div></div><b class="barvalue">'+Number(value).toLocaleString("fa-IR")+'</b></div>';}
+function chartBar(label,value,max){const width=max?Math.max(1,value/max*100):0;return '<div class="barline"><span class="barlabel">'+esc(label)+'</span><div class="bartrack"><div class="barfill" style="width:'+width.toFixed(1)+'%"></div></div><b class="barvalue">'+Number(value).toLocaleString("fa-IR")+'</b></div>';}
 function renderAnalytics(data){
  const types={"تلویزیون":0,"رادیو":0,"فید":0,"دیتا":0,"سایر":0},bands={},orbits={};let total=0,tps=0;
- data.forEach(s=>{const pos=String(s.position||s.position_deg||"نامشخص");if(!orbits[pos])orbits[pos]=0;(s.transponders||[]).forEach(tp=>{tps++;const band=String(tp.band||"نامشخص").toUpperCase();bands[band]=(bands[band]||0)+1;(tp.channels||[]).forEach(ch=>{const type=String(ch.type||"Other");const key=type==="TV"?"تلویزیون":type==="Radio"?"رادیو":type==="Feed"?"فید":type==="Data"?"دیتا":"سایر";types[key]++;orbits[pos]++;total++;});});});
+ data.forEach(s=>{const pos=posLabel(s);if(!orbits[pos])orbits[pos]=0;(s.transponders||[]).forEach(tp=>{tps++;const band=String(tp.band||"نامشخص").toUpperCase();bands[band]=(bands[band]||0)+1;(tp.channels||[]).forEach(ch=>{const type=String(ch.type||"Other");const key=type==="TV"?"تلویزیون":type==="Radio"?"رادیو":type==="Feed"?"فید":type==="Data"?"دیتا":"سایر";types[key]++;orbits[pos]++;total++;});});});
  const typeRows=Object.entries(types).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),bandRows=Object.entries(bands).sort((a,b)=>b[1]-a[1]),orbitRows=Object.entries(orbits).sort((a,b)=>b[1]-a[1]).slice(0,10);
  const render=(rows,max)=>rows.map(x=>chartBar(x[0],x[1],max)).join("")||'<div class="chartloading">داده‌ای موجود نیست</div>';
  document.getElementById("serviceChart").innerHTML=render(typeRows,Math.max(1,...typeRows.map(x=>x[1])));
