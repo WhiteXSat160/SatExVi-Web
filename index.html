@@ -407,7 +407,7 @@ $("addFieldFilter").addEventListener("click",()=>{const f=registry.find(x=>x.id=
  $("comparePanel").addEventListener("click",e=>{const b=e.target.closest("[data-compare-remove]");if(!b)return;compareSelected=compareSelected.filter(x=>x!==b.dataset.compareRemove);render();});
  $("catalog").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;const panel=$(b.dataset.open);panel.hidden=!panel.hidden;b.textContent=panel.hidden?"Explore ↓":"Close ↑";});
 }
-async function init(){try{const r=await fetch("./data/satellites.json",{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);const d=await r.json();if(!Array.isArray(d)||!d.length)throw new Error("Dataset is empty or invalid");catalog=d.filter(s=>s&&Array.isArray(s.transponders));buildLanguageFilter();buildDimensionFilters();buildTPIndex();stats();
+async function init(){try{const r=await fetch("./data/satellites.json",{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);const d=await r.json();if(!Array.isArray(d)||!d.length)throw new Error("Dataset is empty or invalid");catalog=d.filter(s=>s&&Array.isArray(s.transponders));buildLanguageFilter();buildDimensionFilters();buildTPIndex();stats();renderAnalytics(catalog);
  try{const qr=await fetch("./data/quality.json",{cache:"no-store"});if(qr.ok){const qd=await qr.json();if(qd&&qd.schema_version===1&&qd.summary&&qd.counts)qualityReport=qd;}}catch(_){}
  updateQualityPanel();buildRegistry();selectedFields=registry.filter(f=>["satellite.name","satellite.position","transponder.frequency","transponder.polarization","transponder.band","transponder.system","transponder.modulation","transponder.symbol_rate","transponder.fec","transponder.provider_name","service.name","service.type","service.provider_name","service.format","service.compression","service.access_status","service.encryption","service.sid","service.url"].includes(f.id)).map(f=>f.id);renderOutputFields();updatePresetList();updateSearchProfileList();bind();$("loadedAt").textContent="Dataset loaded "+new Date().toLocaleString()+" · ";render();}catch(e){$("catalog").innerHTML='<div class="empty error"><strong>Catalog could not be loaded</strong>'+esc(e.message)+'</div>';$("resultMeta").textContent="Data loading failed";}}
 init();
@@ -485,21 +485,7 @@ function renderAnalytics(data){
  document.getElementById("orbitChart").innerHTML=render(orbitRows,Math.max(1,...orbitRows.map(x=>x[1])));
  document.getElementById("analyticsStatus").textContent="به‌روزرسانی شد · "+total.toLocaleString("fa-IR")+" سرویس · "+tps.toLocaleString("fa-IR")+" ترانسپوندر";
 }
-async function loadAnalytics(){
- try{
-  let data;
-  const embedded=document.getElementById("satexvi-catalog");
-  if(embedded&&embedded.textContent.trim()){
-   const raw=atob(embedded.textContent.trim()),bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));
-   const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
-   data=JSON.parse(await new Response(stream).text());
-  }else{
-   const response=await fetch("./data/satellites.json",{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);data=await response.json();
-  }
-  if(Array.isArray(data))renderAnalytics(data);
- }catch(error){document.getElementById("analyticsStatus").textContent="نمودارها در دسترس نیستند";}
-}
-loadAnalytics();
+
 
 })();
 </script>
