@@ -165,7 +165,7 @@ function compareFilter(f,v){const x=scalar(v),q=f.value;const nx=num(x),nq=num(q
 function passLevel(level,s,t,c){return advanced.filter(f=>f.level===level).every(f=>compareFilter(f,valueOf(f,s,t,c)));}
 function searchText(s,t,c){return [s,t,c].filter(Boolean).map(o=>JSON.stringify(o)).join(" ").toLowerCase();}
 function queryMatch(s,t,c){const q=$("q").value.trim().toLowerCase();return !q||searchText(s,t,c).includes(q);}
-function audioLanguages(c){const raw=[c.audio,c.cn_audio_raw].filter(Boolean).join(" ");const found=new Set();const re=/(?:^|\s)\d+(?:\.\d+)?\s+([A-Z]{3})(?=\s|$)/g;let m;while((m=re.exec(raw)))found.add(m[1]);return [...found];}
+function audioLanguages(c){const raw=[c.audio,c.cn_audio_raw].filter(Boolean).join(" ");const found=new Set();const re=/(?:^|\s)\d+(?:\.\d+)?\s+([A-Za-z]{3})(?=\s|$)/g;let m;while((m=re.exec(raw)))found.add(m[1].charAt(0).toUpperCase()+m[1].slice(1).toLowerCase());return [...found];}
 function buildLanguageFilter(){const langs=new Set();catalog.forEach(s=>(s.transponders||[]).forEach(t=>(t.channels||[]).forEach(c=>audioLanguages(c).forEach(x=>langs.add(x)))));const el=$("language");el.innerHTML='<option value="">All audio languages</option>'+[...langs].sort().map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");}
 function baseChannel(c){const ty=$("type").value,lang=$("language").value;return (!ty||(ty==="Other"?(!["TV","Radio","Feed","Data"].includes(c.type)):c.type===ty))&&(!$("fta").checked||c.access_status==="CLEAR_HD"||c.access_status==="CLEAR_SD")&&(!lang||audioLanguages(c).includes(lang));}
 function visibleChannels(s,t){return (t.channels||[]).filter(c=>baseChannel(c)&&passLevel("service",s,t,c)&&queryMatch(s,t,c));}
