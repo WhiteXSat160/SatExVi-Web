@@ -105,6 +105,29 @@ assert.equal(firstFiltered.length, 2, "Transponder filtering must preserve match
 assert.equal(secondFiltered, firstFiltered, "Repeated filtering in one render must reuse the cached array");
 assert.equal(channelPasses, 2, "Service filters must run only once per transponder in a render");
 
+const rowSource = extract("function selectedRows()", "function exportCustom()");
+const satelliteA = { name: "Sat-A", transponders: [
+  { frequency: "11000", channels: [{ name: "A1" }, { name: "A2" }] },
+  { frequency: "12000", channels: [] },
+] };
+const satelliteB = { name: "Sat-B", transponders: [{ frequency: "13000", channels: [{ name: "B1" }] }] };
+const rowContext = {
+  filtered: [satelliteA, satelliteB],
+  visibleTPs: s => s.transponders,
+  visibleChannels: (s, t) => t.channels,
+  $: id => ({ value: id === "outputLevel" ? rowContext.level : "" }),
+  level: "service",
+};
+vm.runInNewContext(rowSource + "\nglobalThis.getRows = selectedRows;", rowContext);
+const serviceRows = rowContext.getRows();
+assert.equal(serviceRows.length, 3, "Service export must create exactly one row per actual service");
+assert.ok(serviceRows.every(row => row.c && row.c.name), "Service export must not create phantom rows for empty transponders");
+rowContext.level = "transponder";
+assert.equal(rowContext.getRows().length, 3, "Transponder export must include every matching transponder");
+rowContext.level = "satellite";
+assert.equal(rowContext.getRows().length, 2, "Satellite export must include one row per matching satellite");
+
+
 assert.ok(html.includes(".satname>div:last-child{min-width:0}") && html.includes("overflow-wrap:anywhere"), "Mobile satellite names must wrap without forcing horizontal overflow");
 
 const localization = extract("function localizeTree(", "function chartBar(");
