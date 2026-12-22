@@ -55,6 +55,8 @@ assert.ok(html.includes("renderAnalytics(catalog)"), "Analytics must reuse the a
 assert.ok(!html.includes("async function loadAnalytics()"), "Analytics must not fetch and decompress the catalog a second time");
 assert.ok(html.includes("const pos=posLabel(s);"), "Orbital chart labels must use the canonical position formatter");
 assert.ok(html.includes("esc(label)"), "Chart labels must be HTML-escaped");
+assert.ok(html.includes("const fieldsByLevel={satellite:[],transponder:[],service:[]}"), "Registry fields must be grouped by object level");
+assert.ok(html.includes("collect(t,fieldsByLevel.transponder)") && html.includes("collect(c,fieldsByLevel.service)"), "Registry values must be collected only from matching object-level fields");
 
 const localization = extract("function localizeTree(", "function chartBar(");
 assert.ok(localization.includes("document.createTreeWalker"), "Localization must traverse text nodes");
