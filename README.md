@@ -23,8 +23,8 @@ that source and the current public dataset; do not edit the generated file manua
 - Dedicated filters for audio language, provider, encryption, band, frequency, DVB system, modulation, symbol rate, FEC and polarization.
 - Advanced field filters and saved workspace profiles.
 - Transponder comparison.
-- Custom output fields, ordering and TXT/CSV/JSON export.
-- Responsive desktop/mobile interface.
+- Custom output fields, ordering and TXT/CSV/JSON export, with spreadsheet-formula protection in CSV files.
+- Cached, debounced search and responsive mobile controls for lower repeated work on phones.
 
 ## Data model
 
