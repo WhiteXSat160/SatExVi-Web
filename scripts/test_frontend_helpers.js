@@ -79,7 +79,7 @@ const passLevelContext = {
   valueOf: (f, s, t, c) => ({ satellite: s, transponder: t, service: c }[f.level]?.[f.key]),
   compareFilter: (f, value) => value === f.expected,
 };
-vm.runInNewContext(passLevelSource + "\nglobalThis.passLevel = passLevel;", passLevelContext);
+vm.runInNewContext(passLevelSource + ";globalThis.passLevel = passLevel;", passLevelContext);
 assert.equal(passLevelContext.passLevel("satellite", { name: "Orbit-7" }, null, null), true, "Satellite-level filters must ignore other levels");
 assert.equal(passLevelContext.passLevel("service", null, null, { type: "TV" }), true, "Service-level filters must match service fields");
 assert.equal(passLevelContext.passLevel("service", null, null, { type: "Radio" }), false, "Service-level filters must reject non-matching records");
