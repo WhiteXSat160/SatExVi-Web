@@ -18,6 +18,7 @@ The source extractor, raw LyngSat captures, internal project files and credentia
 - Optional free-to-air and populated-transponder filters.
 - Sort by orbital position, satellite name, service count or transponder count.
 - Expand satellites and transponders to inspect service metadata and open LyngSat reference pages.
+- Export every filtered result (across all pages) as a UTF-8 plain-text `.txt` file, including satellite, transponder, tuning and service details.
 - Responsive layout for desktop and mobile.
 
 ## Data model
