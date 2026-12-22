@@ -64,7 +64,7 @@ assert.ok(html.includes("serviceCountCache=new WeakMap()") && html.includes("ser
 
 const serviceHelpers = extract("function services(s)", "const typeClass");
 const serviceContext = { serviceCountCache: new WeakMap() };
-vm.runInNewContext(serviceHelpers + "\\nglobalThis.countServices = services;", serviceContext);
+vm.runInNewContext(serviceHelpers + "\nglobalThis.countServices = services;", serviceContext);
 const serviceRecord = { transponders: [{ channels: [{}, {}] }, { channels: [{}] }] };
 assert.equal(serviceContext.countServices(serviceRecord), 3, "Service totals must be correct");
 serviceRecord.transponders.push({ channels: [{}, {}, {}] });
@@ -82,7 +82,7 @@ const filterContext = {
   queryMatch: () => false,
   $: () => ({ value: "", checked: false }),
 };
-vm.runInNewContext(filterSource + "\\nglobalThis.filterTPs = visibleTPs;", filterContext);
+vm.runInNewContext(filterSource + "\nglobalThis.filterTPs = visibleTPs;", filterContext);
 const filterRecord = { transponders: [{ frequency: "11000", channels: [{}] }, { frequency: "12000", channels: [{}] }] };
 const firstFiltered = filterContext.filterTPs(filterRecord);
 const secondFiltered = filterContext.filterTPs(filterRecord);
