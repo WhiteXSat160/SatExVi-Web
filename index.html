@@ -187,7 +187,7 @@ function visibleTPs(s){if(!passLevel("satellite",s,null,null))return [];const q=
  return true;
 });}
 function visibleSatellites(){const pos=$("position").value;return catalog.filter(s=>(!pos||posLabel(s)===pos)&&visibleTPs(s).length>0);}
-function activeFilters(){const a=[];if($("q").value.trim())a.push("Search");["type","position","band","system","polarization","modulation","language"].forEach(id=>{if($(id).value)a.push($(id).selectedOptions[0].text)});if($("minFreq").value||$("maxFreq").value)a.push("Frequency range");if($("fta").checked)a.push("FTA");if($("withServices").checked)a.push("With services");if($("hideEmpty").checked)a.push("Hide empty");if(advanced.length)a.push(advanced.length+" field conditions");return a.join(" · ");}
+function activeFilters(){const a=[];if($("q").value.trim())a.push("Search");["type","position","band","system","polarization","modulation","language","provider","encryption","symbolRate","fec"].forEach(id=>{if($(id).value)a.push($(id).selectedOptions[0].text)});if($("minFreq").value||$("maxFreq").value)a.push("Frequency range");if($("fta").checked)a.push("FTA");if($("withServices").checked)a.push("With services");if($("hideEmpty").checked)a.push("Hide empty");if(advanced.length)a.push(advanced.length+" field conditions");return a.join(" · ");}
 function stats(){
  const tp=catalog.reduce((n,s)=>n+(s.transponders||[]).length,0),sv=catalog.reduce((n,s)=>n+services(s),0);
  $("satCount").textContent=catalog.length.toLocaleString();$("tpCount").textContent=tp.toLocaleString();$("serviceCount").textContent=sv.toLocaleString();
