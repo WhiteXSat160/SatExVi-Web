@@ -473,8 +473,7 @@ function localizeTree(root){
  if(root.nodeType===Node.TEXT_NODE){translateNode(root);return;}
  if(root.nodeType!==Node.ELEMENT_NODE)return;
  translateNode(root);
- root.querySelectorAll("*").forEach(el=>translateNode(el));
- const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);
  while(walker.nextNode())translateNode(walker.currentNode);
 }
 localizeTree(document.body);
