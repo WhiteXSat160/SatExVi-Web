@@ -1,0 +1,123 @@
+name: Build standalone SatExVi HTML
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "data/satellites.json"
+      - "data/quality.json"
+      - "scripts/build_standalone.py"
+      - ".github/workflows/build-standalone.yml"
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "data/satellites.json"
+      - "data/quality.json"
+      - "scripts/build_standalone.py"
+      - ".github/workflows/build-standalone.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: "22"
+      - name: Build standalone HTML
+        run: |
+          python scripts/build_standalone.py
+          python - <<'PY'
+          import base64, gzip, json, re
+          from pathlib import Path
+
+          html = Path("SatExVi.html").read_text(encoding="utf-8")
+
+          def embedded_json(element_id):
+              pattern = rf'<script id="{element_id}" type="application/gzip-base64">([A-Za-z0-9+/=]+)</script>'
+              match = re.search(pattern, html)
+              assert match, f"Embedded payload is missing: {element_id}"
+              value = json.loads(gzip.decompress(base64.b64decode(match.group(1))))
+              return value
+
+          catalog = embedded_json("satexvi-catalog")
+          assert isinstance(catalog, list) and catalog, "Embedded catalog is empty or invalid"
+          transponders = sum(len(s.get("transponders", [])) for s in catalog)
+          services = sum(len(tp.get("channels", [])) for s in catalog for tp in s.get("transponders", []))
+
+          quality_match = re.search(
+              r'<script id="satexvi-quality" type="application/gzip-base64">([A-Za-z0-9+/=]+)</script>',
+              html,
+          )
+          if quality_match:
+              quality = json.loads(gzip.decompress(base64.b64decode(quality_match.group(1))))
+              assert quality.get("schema_version") == 1, "Unsupported embedded quality schema"
+              assert isinstance(quality.get("summary"), dict) and isinstance(quality.get("counts"), dict), "Invalid quality report"
+
+          assert 'fetch("./data/satellites.json"' not in html, "Standalone still fetches external catalog JSON"
+          assert 'fetch("./data/quality.json"' not in html, "Standalone still fetches external quality JSON"
+          assert "<script src=" not in html.lower(), "Standalone includes an external script dependency"
+          assert '<link rel="stylesheet"' not in html.lower(), "Standalone includes an external stylesheet dependency"
+          assert Path("SatExVi.html").stat().st_size > 100_000, "Standalone output is unexpectedly small"
+
+          print(
+              f"STANDALONE_VALID satellites={len(catalog)} "
+              f"transponders={transponders} services={services} "
+              f"quality_report={'yes' if quality_match else 'no'} "
+              f"bytes={Path('SatExVi.html').stat().st_size}"
+          )
+          PY
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("SatExVi.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
+          assert len(scripts) == 1, f"Expected one application script, found {len(scripts)}"
+          Path("/tmp/satexvi-standalone.js").write_text(scripts[0], encoding="utf-8")
+          PY
+          node --check /tmp/satexvi-standalone.js
+      - name: Upload standalone HTML
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: SatExVi-Standalone-HTML
+          path: SatExVi.html
+          if-no-files-found: error
+          retention-days: 30
+
+  publish-release:
+    needs: build
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Download verified standalone artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p release
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name SatExVi-Standalone-HTML --dir release
+          test -s release/SatExVi.html
+      - name: Publish or update stable GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="standalone-latest"
+          TITLE="SatExVi Standalone — Latest"
+          NOTES="Automatically generated from the verified GitHub Actions build on main. This release contains the single-file offline-capable SatExVi catalog. No external hosting service is required."
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" release/SatExVi.html --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --title "$TITLE" --notes "$NOTES" --latest
+          else
+            gh release create "$TAG" release/SatExVi.html --repo "$GITHUB_REPOSITORY" --title "$TITLE" --notes "$NOTES" --target "$GITHUB_SHA" --latest
+          fi

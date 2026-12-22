@@ -33,17 +33,20 @@ if not re.search(r'fetch\(["\']\./data/satellites\.json["\']', html):
 scripts = re.findall(r"<script>([\s\S]*?)</script>", html, re.I)
 if len(scripts) != 1:
     raise SystemExit(f"FAIL: expected one inline application script, found {len(scripts)}")
-for marker in ("Advanced field filters", "Custom output", "buildRegistry", "exportCustom", "fieldKey", "access_status", "Search & workspace profiles", "captureWorkspace", "applyWorkspace", "saveWorkspaceProfile", "importWorkspaceProfiles", "downloadWorkspaceProfiles", "satexvi-workspace-profiles-v1", "Transponder comparison", "buildTPIndex", "tpKeyByObject", "compareSelected.length>=4", "renderCompare", "exportCompare", "COMPARE_FIELDS", "data-compare-key", "data-compare-remove", "Catalog integrity", "updateQualityPanel", "qualityCounts", "qualityExceptions", "Unknown records are retained as unknown", "Latest saved audit", "renderSavedQualityReport", "data/quality.json"):
+for marker in ("Advanced field filters", "Custom output", "buildRegistry", "flattenSearchValues", "searchableObjectText", "searchTextCache", "visibleChannelCache", "csvSafe", "csvQuote", "setTimeout(()=>{page=1;render();},160)", "Audio language", "All providers", "All encryption", "All symbol rates", "All FEC values", "buildDimensionFilters", "providerMatches", "exportCustom", "fieldKey", "access_status", "Search & workspace profiles", "captureWorkspace", "applyWorkspace", "saveWorkspaceProfile", "importWorkspaceProfiles", "downloadWorkspaceProfiles", "satexvi-workspace-profiles-v1", "Transponder comparison", "buildTPIndex", "tpKeyByObject", "compareSelected.length>=4", "renderCompare", "exportCompare", "COMPARE_FIELDS", "data-compare-key", "data-compare-remove", "Catalog integrity", "updateQualityPanel", "qualityCounts", "qualityExceptions", "Unknown records are retained as unknown", "Latest saved audit", "renderSavedQualityReport", "data/quality.json"):
     if marker not in html:
         raise SystemExit(f"FAIL: field explorer feature missing: {marker}")
 (root / ".inline-app-check.js").write_text(scripts[0], encoding="utf-8")
 seen_positions = set()
 tp_count = service_count = 0
+service_type_counts = {}
 for sat in data:
     if not isinstance(sat, dict) or not sat.get("name"):
         raise SystemExit("FAIL: invalid satellite record")
     if not isinstance(sat.get("position_deg"), (int, float)):
         raise SystemExit(f"FAIL: missing numeric position_deg for {sat.get('name')}")
+    if not -30 <= sat["position_deg"] <= 130:
+        raise SystemExit(f"FAIL: satellite outside requested orbital span: {sat['name']} ({sat['position_deg']})")
     seen_positions.add(sat["position_deg"])
     sat_url = sat.get("url", "")
     if sat_url and not sat_url.startswith(("https://www.lyngsat.com/", "https://lyngsat.com/")):
@@ -59,6 +62,10 @@ for sat in data:
             raise SystemExit("FAIL: invalid channels array")
         service_count += len(tp["channels"])
         for ch in tp["channels"]:
+            service_type = ch.get("type") or "unknown"
+            service_type_counts[service_type] = service_type_counts.get(service_type, 0) + 1
+            if service_type not in {"TV", "Radio", "Feed", "Data", "unknown"}:
+                raise SystemExit(f"FAIL: unexpected service type: {service_type}")
             required_service_fields = {"access_status", "onid_tid", "video_raw", "vpid", "cn", "audio", "cn_audio_raw", "extra", "contributor", "raw_cells"}
             if not required_service_fields.issubset(ch):
                 raise SystemExit("FAIL: service is missing extended searchable fields")
@@ -68,4 +75,4 @@ for sat in data:
             if url and not (url.startswith(("/tvchannels/", "/radiochannels/", "/feeds/", "/data/")) or url.startswith(("https://www.lyngsat.com/", "https://lyngsat.com/"))):
                 raise SystemExit(f"FAIL: unapproved service URL: {url}")
 (root / ".inline-app-check.js").unlink()
-print(f"PUBLIC_SITE_VALID satellites={len(data)} positions={len(seen_positions)} transponders={tp_count} services={service_count}")
+print(f"PUBLIC_SITE_VALID satellites={len(data)} positions={len(seen_positions)} transponders={tp_count} services={service_count} service_types={service_type_counts}")
