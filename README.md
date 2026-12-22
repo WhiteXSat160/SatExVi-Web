@@ -10,8 +10,13 @@ Base64 data. It does not fetch JSON, require a server, or depend on Cloudflare. 
 locally in a modern browser (Chrome, Edge, Firefox or Safari). Internet is only needed
 for opening external LyngSat reference links.
 
-Run it manually from **Actions → Build standalone SatExVi HTML → Run workflow**.
-Download the `SatExVi-Standalone-HTML` artifact from the completed run.
+## GitHub Pages hosting
+
+The **Build and deploy SatExVi to GitHub Pages** workflow builds and validates the standalone file, then publishes it through GitHub Pages. The published site serves the same self-contained application at the Pages root and at `/SatExVi.html`. Pull requests run validation/build checks without deploying. Pushes to `main` and manual workflow runs deploy the site.
+
+Before the first deployment, enable GitHub Pages for this repository: **Settings → Pages → Build and deployment → Source → GitHub Actions**. No Cloudflare account, worker, token, or deployment is used by this workflow.
+
+For a local/offline copy, run **Actions → Build and deploy SatExVi to GitHub Pages → Run workflow** and download the `SatExVi-Standalone-HTML` artifact from the completed run.
 
 The normal `index.html` remains the editable development source and reads
 `data/satellites.json` during development. The standalone file is generated from
