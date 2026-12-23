@@ -1,13 +1,12 @@
 {
   "schema_version": 1,
-  "published_at": "2026-12-23T15:48:22.860563+00:00",
+  "published_at": "2026-12-23T17:11:53+00:00",
   "status": "warning",
   "summary": {
     "satellites": 140,
     "transponders": 3379,
     "services": 14722,
     "empty_transponders": 1522,
-    "missing_service_urls": 544,
     "unknown_services": 3,
     "service_count_mismatches": 0,
     "missing_or_unparsed_satellites": 0,
