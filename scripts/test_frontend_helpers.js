@@ -33,7 +33,7 @@ for (const [input, expected] of [
 }
 assert.equal(csvContext.csvQuote('a"b'), '"a""b"', "CSV quote escaping failed");
 
-const searchHelpers = extract("function flattenSearchValues(", "function audioLanguages");
+const searchHelpers = extract("function flattenSearchValues(", "function searchableObjectText");
 const searchContext = {};
 vm.runInNewContext(
   'const searchTextCache = new WeakMap(); let activeQuery = "";\n' +
@@ -50,6 +50,13 @@ assert.equal(searchContext.testSearch(satellite, transponder, service, "10700"),
 assert.equal(searchContext.testSearch(satellite, transponder, service, "orbit-7"), true);
 assert.equal(searchContext.testSearch(satellite, transponder, service, "hidden-transponder-child"), false);
 assert.equal(searchContext.testSearch(satellite, transponder, service, "not-present"), false);
+assert.equal(searchContext.testSearch(satellite, transponder, service, "eng"), false, "Audio-language metadata must not be globally searchable");
+assert.ok(html.includes("const ALLOWED_FIELDS="), "Custom field registry must use the approved field inventory");
+assert.ok(html.includes("SEARCH_EXCLUDED"), "Search must exclude private identifiers and source metadata");
+assert.ok(!html.includes("id=\"language\"") && !html.includes("audioLanguages(c)"), "Audio-language UI and extraction must be absent");
+assert.ok(!html.includes("<th>SID</th>") && !html.includes("c.sid||"), "SID must not be displayed");
+assert.ok(html.includes("id=\"themeToggle\"") && html.includes("function applyTheme(theme)"), "Light/dark theme toggle must exist");
+assert.ok(html.includes("function tableView(rows)") && html.includes("id=\"tableView\""), "Hybrid table/card view must exist");
 
 assert.ok(html.includes("renderAnalytics(catalog)"), "Analytics must reuse the already-loaded catalog");
 assert.ok(!html.includes("async function loadAnalytics()"), "Analytics must not fetch and decompress the catalog a second time");
