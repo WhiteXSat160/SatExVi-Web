@@ -22,10 +22,12 @@ The normal `index.html` remains the editable development source; the standalone 
 ## Explorer features
 
 - Search and filter satellites, transponders, TV, Radio, Feeds, Data and other services.
-- Dedicated filters for audio language, provider, encryption, band, frequency, DVB system, modulation, symbol rate, FEC and polarization.
+- Dedicated filters for provider, encryption, band, frequency, DVB system, modulation, symbol rate, FEC and polarization.
+- Hybrid card/table browsing with persistent light and dark themes.
+- A curated field registry and global search that omit excluded identifiers, beam, URLs and audio-language metadata.
 - Advanced field filters and saved workspace profiles.
 - Transponder comparison.
-- Custom output fields, ordering and TXT/CSV/JSON export, with spreadsheet-formula protection in CSV files.
+- Custom output fields, ordering and TXT/CSV/JSON export using the approved catalog fields, with spreadsheet-formula protection in CSV files.
 - Cached, debounced search and responsive mobile controls for lower repeated work on phones.
 
 ## Data model
