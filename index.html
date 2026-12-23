@@ -171,9 +171,77 @@ html[dir="rtl"] .barfill{margin-left:auto}
 .catalog-table tbody tr:nth-child(even){background:#ffffff05}
 :root[data-theme="light"] .catalog-table tbody tr:nth-child(even){background:#f3f7fa}
 @media(max-width:700px){.sortrow{flex-wrap:wrap}.catalog-table th,.catalog-table td{padding:10px 9px}}
+
+/* First-run install guide and truthful catalog loading states */
+.load-ribbon{height:3px;background:transparent;position:relative;z-index:30}
+.load-ribbon[hidden]{display:none}
+.load-ribbon>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#3186a4,var(--teal));transition:width .28s ease}
+.onboard-backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:rgba(2,9,17,.78);backdrop-filter:blur(12px)}
+.onboard-backdrop[hidden]{display:none}
+.onboard-backdrop[hidden],.load-ribbon[hidden]{display:none!important}
+.onboard-card{width:min(520px,100%);max-height:min(88vh,760px);overflow:auto;border:1px solid #31516b;border-radius:22px;padding:clamp(20px,5vw,30px);background:linear-gradient(145deg,#12283d,#091624);box-shadow:0 28px 90px #0009;color:#edf4fc}
+.onboard-brand{display:flex;align-items:center;gap:10px;color:var(--teal);font-weight:850;letter-spacing:.08em;font-size:11px}
+.onboard-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#68ead3,#3186a4);color:#061b24;font-size:19px}
+.onboard-card h2{font-size:clamp(22px,5vw,28px);line-height:1.25;margin:18px 0 8px}
+.onboard-copy{color:#a9bfd5;font-size:13px;line-height:1.9;margin:0}
+.onboard-progress{margin:22px 0 10px;height:9px;border-radius:99px;background:#1c344a;overflow:hidden}
+.onboard-progress span{display:block;height:100%;width:8%;border-radius:99px;background:linear-gradient(90deg,#3186a4,#53dbc6);transition:width .35s ease}
+.onboard-status{display:flex;align-items:center;gap:9px;color:#c9d9e8;font-size:12px;min-height:26px}
+.onboard-spinner{width:15px;height:15px;border:2px solid #41617a;border-top-color:#53dbc6;border-radius:50%;animation:onboard-spin .8s linear infinite;flex:0 0 auto}
+@keyframes onboard-spin{to{transform:rotate(360deg)}}
+.onboard-ready{display:none;margin-top:17px;padding:14px;border:1px solid #315c50;border-radius:13px;background:#102d2b}
+.onboard-ready.visible{display:block}
+.onboard-ready strong{display:block;color:#a8e7d4;font-size:14px;margin-bottom:4px}
+.onboard-ready p{margin:0;color:#c2d8d4;font-size:12px;line-height:1.8}
+.onboard-steps{display:grid;gap:9px;margin:16px 0}
+.onboard-step{display:flex;align-items:flex-start;gap:10px;padding:11px;border:1px solid #29435b;border-radius:11px;background:#0c1b2b}
+.onboard-step b{width:23px;height:23px;display:grid;place-items:center;flex:0 0 auto;border-radius:8px;background:#173b45;color:#70e2cf;font-size:11px}
+.onboard-step span{font-size:12px;color:#c8d8e8;line-height:1.8}
+.onboard-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.onboard-primary,.onboard-secondary{min-height:44px;border-radius:11px;padding:10px 15px;font-weight:800;font-size:12px}
+.onboard-primary{border:1px solid #3c9e8c;background:linear-gradient(135deg,#1b665c,#16463f);color:#e3fff8;flex:1}
+.onboard-secondary{border:1px solid #38516a;background:#12263a;color:#c4d4e4}
+.onboard-note{font-size:10px;color:#8099b1;line-height:1.8;margin:13px 0 0}
+.load-error{color:#ffb2b2}
+@media(prefers-reduced-motion:reduce){.onboard-spinner{animation:none}.onboard-progress span,.load-ribbon>span{transition:none}}
+:root[data-theme="light"] .onboard-card{background:linear-gradient(145deg,#fff,#edf4f8);color:#15283b;border-color:#c7d8e4}
+:root[data-theme="light"] .onboard-copy,:root[data-theme="light"] .onboard-step span{color:#526a80}
+:root[data-theme="light"] .onboard-step{background:#f5f9fc;border-color:#d4e0ea}
+:root[data-theme="light"] .onboard-secondary{background:#f5f9fc;color:#304b63;border-color:#cbd9e5}
+:root[data-theme="light"] .onboard-ready{background:#edf7f5}
+:root[data-theme="light"] .onboard-ready p{color:#42645d}
+
 </style>
 </head>
 <body>
+
+<div class="load-ribbon" id="loadRibbon" hidden aria-hidden="true"><span id="loadRibbonFill"></span></div>
+<section class="onboard-backdrop" id="onboarding" hidden role="dialog" aria-modal="true" aria-labelledby="onboardTitle">
+ <div class="onboard-card">
+  <div class="onboard-brand"><span class="onboard-mark">✦</span><span>SatExVi · راهنمای شروع</span></div>
+  <h2 id="onboardTitle">قبل از نصب، اطلاعات را آماده می‌کنیم</h2>
+  <p class="onboard-copy" id="onboardIntro">ابتدا کاتالوگ ماهواره‌ها دریافت و بررسی می‌شود. لطفاً تا پایان بارگذاری این صفحه را باز نگه دارید؛ بعد از آماده‌شدن اطلاعات، راهنمای نصب نمایش داده می‌شود.</p>
+  <div class="onboard-progress" id="onboardProgressTrack" role="progressbar" aria-label="پیشرفت آماده‌سازی اطلاعات" aria-valuemin="0" aria-valuemax="100" aria-valuenow="4"><span id="onboardProgress"></span></div>
+  <div class="onboard-status" id="onboardStatus" aria-live="polite"><i class="onboard-spinner" id="onboardSpinner"></i><span id="onboardStatusText">در حال آماده‌سازی برنامه…</span></div>
+  <div class="onboard-ready" id="onboardReady"><strong>اطلاعات با موفقیت بارگذاری شد</strong><p id="onboardSummary">کاتالوگ آماده است. حالا می‌توانی برنامه را نصب کنی.</p></div>
+  <div id="onboardInstall" hidden>
+   <h3 style="font-size:15px;margin:18px 0 7px">حالا برنامه را نصب کن</h3>
+   <p class="onboard-copy" id="onboardInstallIntro">برای دسترسی سریع و استفاده راحت‌تر، SatExVi را به صفحه اصلی اضافه کن.</p>
+   <div class="onboard-steps" id="onboardSteps">
+    <div class="onboard-step"><b>۱</b><span>منوی سه‌نقطه مرورگر را باز کن.</span></div>
+    <div class="onboard-step"><b>۲</b><span>گزینه «Install app» یا «نصب برنامه» را انتخاب کن. اگر این گزینه نبود، «Add to Home screen» را بزن.</span></div>
+    <div class="onboard-step"><b>۳</b><span>نصب را تأیید کن؛ سپس SatExVi را از آیکون صفحه اصلی اجرا کن.</span></div>
+   </div>
+  </div>
+  <div class="onboard-actions">
+   <button class="onboard-primary" id="onboardInstallButton" type="button" hidden>نصب SatExVi</button>
+   <button class="onboard-secondary" id="onboardContinue" type="button" hidden>ورود به کاتالوگ</button>
+   <button class="onboard-secondary" id="onboardRetry" type="button" hidden>تلاش دوباره</button>
+  </div>
+  <p class="onboard-note" id="onboardNote">این مرحله فقط برای راهنمایی نصب است؛ اطلاعات پس از بارگذاری در حافظه آفلاین مرورگر نیز نگهداری می‌شوند.</p>
+ </div>
+</section>
+
 <div class="topbar"><div class="wrap nav"><div class="brand"><span class="brandmark">✦</span><span>SatExVi <span style="color:var(--muted);font-weight:500">/ EXPLORER</span></span></div><div class="navright"><nav class="quicknav" aria-label="ناوبری اصلی"><a class="navlink" href="#stats">داشبورد</a><a class="navlink" href="#analytics">آمار</a><a class="navlink" href="#toolbar">جستجو و فیلتر</a><a class="navlink" href="#catalog">کاتالوگ</a></nav><button class="navlink" id="themeToggle" type="button" aria-label="تغییر پوسته">☀ روشن</button><span class="statuspill"><i class="statusdot"></i>کاتالوگ عمومی</span></div></div></div>
 <main class="wrap">
 <section class="hero" id="dashboard"><div><div class="eyebrow">Satellite intelligence · Global catalog</div><h1>Explore the<br><span style="color:var(--teal)">orbital landscape.</span></h1><p>Search satellite positions, compare transponders and discover TV, radio, feed and data services across the catalog.</p></div><aside class="heroaside"><strong>One catalog. Every service type.</strong><span>Browse orbital positions from 30°W to 130°E. Filter by frequency, band, polarization, transmission system and service.</span></aside></section>
@@ -466,18 +534,125 @@ function renderServiceChanges(report){
  }).join("")+'</div>';
  if(s.details_truncated)list.insertAdjacentHTML("beforeend",'<div class="changeempty">گزارش جزئیات محدود شده است؛ مجموع شمارش تغییرات کامل است.</div>');
 }
-async function init(){try{const r=await fetch("./data/satellites.json",{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);const d=await r.json();if(!Array.isArray(d)||!d.length)throw new Error("Dataset is empty or invalid");catalog=d.filter(s=>s&&Array.isArray(s.transponders));buildDimensionFilters();buildTPIndex();stats();renderAnalytics(catalog);
- try{const qr=await fetch("./data/quality.json",{cache:"no-store"});if(qr.ok){const qd=await qr.json();if(qd&&qd.schema_version===1&&qd.summary&&qd.counts)qualityReport=qd;}}catch(_){}
- try{const cr=await fetch("./data/service_changes.json",{cache:"no-store"});if(cr.ok){const cd=await cr.json();renderServiceChanges(cd);}}catch(_){renderServiceChanges(null);}
- updateQualityPanel();buildRegistry();selectedFields=registry.filter(f=>["satellite.name","satellite.position","transponder.band","transponder.tp","transponder.system","transponder.modulation","transponder.frequency","transponder.symbol_rate","transponder.polarization","transponder.fec","transponder.provider_name","service.name","service.provider_name","service.compression","service.format","service.encryption"].includes(f.id)).map(f=>f.id);renderOutputFields();updatePresetList();updateSearchProfileList();bind();$("loadedAt").textContent="Dataset loaded "+new Date().toLocaleString()+" · ";render();}catch(e){$("catalog").innerHTML='<div class="empty error"><strong>Catalog could not be loaded</strong>'+esc(e.message)+'</div>';$("resultMeta").textContent="Data loading failed";}}
-// Register and activate the offline layer before the first catalog request.
-const startCatalog=()=>init();
+async function init(){
+ try{
+  setLoadingState(18,"در حال دریافت فایل اصلی اطلاعات ماهواره‌ها…");
+  const r=await fetch("./data/satellites.json",{cache:"no-store"});
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  setLoadingState(48,"دریافت اطلاعات کامل شد؛ در حال پردازش کاتالوگ…");
+  const d=await r.json();
+  if(!Array.isArray(d)||!d.length)throw new Error("Dataset is empty or invalid");
+  catalog=d.filter(s=>s&&Array.isArray(s.transponders));
+  setLoadingState(68,"در حال آماده‌سازی جستجو، فیلترها و آمار…");
+  buildDimensionFilters();buildTPIndex();stats();renderAnalytics(catalog);
+  setLoadingState(82,"در حال بررسی گزارش‌های کیفیت و تغییرات…");
+  try{const qr=await fetch("./data/quality.json",{cache:"no-store"});if(qr.ok){const qd=await qr.json();if(qd&&qd.schema_version===1&&qd.summary&&qd.counts)qualityReport=qd;}}catch(_){}
+  try{const cr=await fetch("./data/service_changes.json",{cache:"no-store"});if(cr.ok){const cd=await cr.json();renderServiceChanges(cd);}}catch(_){renderServiceChanges(null);}
+  updateQualityPanel();buildRegistry();
+  selectedFields=registry.filter(f=>["satellite.name","satellite.position","transponder.band","transponder.tp","transponder.system","transponder.modulation","transponder.frequency","transponder.symbol_rate","transponder.polarization","transponder.fec","transponder.provider_name","service.name","service.provider_name","service.compression","service.format","service.encryption"].includes(f.id)).map(f=>f.id);
+  renderOutputFields();updatePresetList();updateSearchProfileList();bind();
+  $("loadedAt").textContent="Dataset loaded "+new Date().toLocaleString()+" · ";render();
+  finishLoadingUI();
+ }catch(e){
+  $("catalog").innerHTML='<div class="empty error"><strong>Catalog could not be loaded</strong>'+esc(e.message)+'</div>';
+  $("resultMeta").textContent="Data loading failed";
+  failLoadingUI(e);
+ }
+}
+// First-run onboarding waits for the complete catalog before showing installation.
+const GUIDE_KEY="satexvi-install-guide-v1";
+let deferredInstallPrompt=null,guideWasShown=false;
+function isInstalledMode(){return window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;}
+function guideNeeded(){if(location.protocol==="file:")return false;try{return !localStorage.getItem(GUIDE_KEY)&&!isInstalledMode();}catch(_){return !isInstalledMode();}}
+function setLoadingState(percent,message){
+ const p=Math.max(0,Math.min(100,Number(percent)||0));
+ const fill=$("onboardProgress"),track=$("onboardProgressTrack"),txt=$("onboardStatusText"),ribbon=$("loadRibbon"),ribbonFill=$("loadRibbonFill");
+ if(fill)fill.style.width=p+"%";if(track)track.setAttribute("aria-valuenow",String(p));if(txt)txt.textContent=message;
+ if(ribbon){ribbon.hidden=false;if(ribbonFill)ribbonFill.style.width=p+"%";}
+}
+function startLoadingUI(){
+ guideWasShown=guideNeeded();
+ if(guideWasShown){$("onboarding").hidden=false;$("onboardTitle").textContent="قبل از نصب، اطلاعات را آماده می‌کنیم";}
+ setLoadingState(5,"در حال آماده‌سازی برنامه و اتصال لایه آفلاین…");
+}
+function finishLoadingUI(){
+ setLoadingState(100,"کاتالوگ آماده است.");
+ $("loadRibbon").hidden=true;
+ const totalSat=catalog.length,totalTp=catalog.reduce((n,s)=>n+(s.transponders||[]).length,0),totalServices=catalog.reduce((n,s)=>n+services(s),0);
+ if(guideWasShown){
+  $("onboardTitle").textContent="اطلاعات آماده است؛ حالا نصب کن";
+  $("onboardIntro").textContent="بارگذاری و آماده‌سازی کاتالوگ با موفقیت انجام شد. حالا می‌توانی SatExVi را نصب کنی و از آیکون صفحه اصلی به آن دسترسی داشته باشی.";
+  $("onboardProgress").style.width="100%";$("onboardProgressTrack").setAttribute("aria-valuenow","100");
+  $("onboardSpinner").hidden=true;$("onboardStatusText").textContent="آماده نصب";
+  $("onboardReady").classList.add("visible");
+  $("onboardSummary").textContent=totalSat.toLocaleString("fa-IR")+" ماهواره · "+totalTp.toLocaleString("fa-IR")+" ترانسپوندر · "+totalServices.toLocaleString("fa-IR")+" سرویس؛ اطلاعات برای استفاده آفلاین آماده است.";
+  $("onboardInstall").hidden=false;$("onboardContinue").hidden=false;
+  $("onboardInstallButton").hidden=false;
+  configureInstallGuide();
+ }else{
+  $("onboardStatusText").textContent="اطلاعات آماده است";
+ }
+}
+function configureInstallGuide(){
+ const ua=navigator.userAgent||"",ios=/iPad|iPhone|iPod/.test(ua)&&!window.MSStream,android=/Android/i.test(ua);
+ const steps=$("onboardSteps");
+ if(ios){
+  $("onboardInstallIntro").textContent="در آیفون یا آیپد، نصب از منوی اشتراک‌گذاری Safari انجام می‌شود.";
+  steps.innerHTML='<div class="onboard-step"><b>۱</b><span>این صفحه را در مرورگر Safari باز کن.</span></div><div class="onboard-step"><b>۲</b><span>دکمه اشتراک‌گذاری (مربع و فلش رو به بالا) را بزن.</span></div><div class="onboard-step"><b>۳</b><span>گزینه «Add to Home Screen» یا «افزودن به صفحه اصلی» را انتخاب و تأیید کن.</span></div>';
+  $("onboardInstallButton").textContent="راهنمای نصب در Safari";
+ }else if(android){
+  $("onboardInstallIntro").textContent="در Android، نصب مستقیم در صورت پشتیبانی مرورگر فعال می‌شود؛ در غیر این صورت از منوی Chrome استفاده کن.";
+  $("onboardInstallButton").textContent=deferredInstallPrompt?"نصب SatExVi":"نمایش راهنمای نصب";
+ }else{
+  $("onboardInstallIntro").textContent="در رایانه، از آیکون نصب در نوار آدرس یا منوی مرورگر گزینه Install SatExVi را انتخاب کن.";
+  $("onboardInstallButton").textContent=deferredInstallPrompt?"نصب SatExVi":"راهنمای نصب در مرورگر";
+ }
+}
+function closeInstallGuide(){
+ try{localStorage.setItem(GUIDE_KEY,"1");}catch(_){}
+ $("onboarding").hidden=true;guideWasShown=false;
+}
+function failLoadingUI(error){
+ $("loadRibbon").hidden=true;
+ if(!guideWasShown)return;
+ $("onboardTitle").textContent="بارگذاری اطلاعات کامل نشد";
+ $("onboardIntro").textContent="برای اینکه نسخه آفلاین ناقص نصب نشود، ابتدا باید دریافت اطلاعات کامل شود.";
+ $("onboardSpinner").hidden=true;$("onboardStatusText").textContent="خطا در بارگذاری: "+String(error&&error.message||error);
+ $("onboardStatus").classList.add("load-error");
+ $("onboardProgress").style.width="100%";$("onboardProgress").style.background="#d66b76";
+ $("onboardRetry").hidden=false;$("onboardContinue").hidden=true;$("onboardInstallButton").hidden=true;
+}
+window.addEventListener("beforeinstallprompt",event=>{
+ event.preventDefault();deferredInstallPrompt=event;
+ if(!$("onboardInstall").hidden)configureInstallGuide();
+});
+window.addEventListener("appinstalled",()=>{
+ try{localStorage.setItem(GUIDE_KEY,"1");}catch(_){}
+ $("onboardTitle").textContent="SatExVi نصب شد";
+ $("onboardIntro").textContent="نصب با موفقیت انجام شد. از این پس می‌توانی برنامه را از آیکون صفحه اصلی اجرا کنی.";
+ $("onboardInstall").hidden=true;$("onboardInstallButton").hidden=true;$("onboardContinue").hidden=false;
+ $("onboardContinue").textContent="شروع استفاده";
+});
+$("onboardInstallButton").addEventListener("click",async()=>{
+ if(deferredInstallPrompt){
+  const promptEvent=deferredInstallPrompt;deferredInstallPrompt=null;
+  try{await promptEvent.prompt();const choice=await promptEvent.userChoice;
+   if(choice&&choice.outcome==="accepted"){$("onboardInstallIntro").textContent="درخواست نصب پذیرفته شد. پس از اضافه‌شدن آیکون SatExVi، برنامه را از صفحه اصلی اجرا کن.";}
+   else {$("onboardInstallIntro").textContent="نصب انجام نشد. از منوی سه‌نقطه مرورگر گزینه «Install app» یا «Add to Home screen» را انتخاب کن.";}
+  }catch(_){$("onboardInstallIntro").textContent="منوی سه‌نقطه مرورگر را باز کن و گزینه «Install app» یا «Add to Home screen» را انتخاب کن.";}
+ }else{
+  const ua=navigator.userAgent||"";
+  if(/iPad|iPhone|iPod/.test(ua)&&!window.MSStream){$("onboardInstallIntro").textContent="در Safari دکمه اشتراک‌گذاری را بزن، سپس «Add to Home Screen» را انتخاب کن.";}
+  else {$("onboardInstallIntro").textContent="منوی سه‌نقطه مرورگر را باز کن و «Install app» یا «Add to Home screen» را انتخاب کن. اگر گزینه نصب را نمی‌بینی، صفحه را با Chrome باز کن.";}
+ }
+});
+$("onboardContinue").addEventListener("click",closeInstallGuide);
+$("onboardRetry").addEventListener("click",()=>{ $("onboardRetry").hidden=true;$("onboardStatus").classList.remove("load-error");$("onboardSpinner").hidden=false;$("onboardProgress").style.background="";startLoadingUI();init();});
+startLoadingUI();
+const startCatalog=()=>{setLoadingState(12,"در حال شروع بارگذاری اطلاعات…");init();};
 if('serviceWorker' in navigator && location.protocol!=='file:'){
  navigator.serviceWorker.register('./sw.js')
-  .then(()=>Promise.race([
-   navigator.serviceWorker.ready,
-   new Promise(resolve=>setTimeout(resolve,12000))
-  ]))
+  .then(()=>Promise.race([navigator.serviceWorker.ready,new Promise(resolve=>setTimeout(resolve,12000))]))
   .catch(()=>null)
   .finally(startCatalog);
 }else startCatalog();
