@@ -33,7 +33,7 @@ for (const [input, expected] of [
 }
 assert.equal(csvContext.csvQuote('a"b'), '"a""b"', "CSV quote escaping failed");
 
-const searchHelpers = extract("function flattenSearchValues(", "function searchableObjectText");
+const searchHelpers = extract("function flattenSearchValues(", "function buildDimensionFilters");
 const searchContext = {};
 vm.runInNewContext(
   'const searchTextCache = new WeakMap(); let activeQuery = "";\n' +
