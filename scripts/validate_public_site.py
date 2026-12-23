@@ -109,6 +109,14 @@ if service_changes_path.exists():
     assert_no_forbidden(service_changes)
 (root / ".inline-app-check.js").unlink()
 
+# Windows desktop PWA installation compatibility contract.
+for marker in ("function isWindowsDevice()", 'navigator.userAgentData.platform==="Windows"', 'function getDesktopBrowser()', 'return "edge"', 'return "chrome"', 'return "firefox"', "Install this site as an app", "Save and share", "Install page as app", "راهنمای نصب ویندوز", "منوی Start"):
+    if marker not in html:
+        raise SystemExit("FAIL: Windows install guidance missing: " + marker)
+if not re.search(r'function configureInstallGuide\(\)[\s\S]{0,9000}else if\(windows\)', html):
+    raise SystemExit("FAIL: Windows install guide is not selected by platform detection")
+print("WINDOWS_PWA_CONTRACT_VALID: Edge/Chrome install paths, Firefox fallback and Windows detection")
+
 # iOS/iPadOS Safari PWA and offline-install compatibility contract.
 manifest = json.loads((root / "manifest.webmanifest").read_text(encoding="utf-8"))
 sw = (root / "sw.js").read_text(encoding="utf-8")
