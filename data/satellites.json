@@ -4545,7 +4545,7 @@
         "frequency": "12052",
         "polarization": "V",
         "band": "Ku",
-        "beam": "12052 V tp 133 America 48",
+        "beam": "12052 V tp 133 America 0",
         "system": "DVB-S",
         "modulation": "",
         "symbol_rate": "27500",
@@ -4568,7 +4568,7 @@
           "cell_9": "C de Berazategui 260814"
         },
         "raw_cells": [
-          "12052 V tp 133 America 48",
+          "12052 V tp 133 America 0",
           "DVB-S 27500 3/4",
           "",
           "Telefónica Servicios Audiovisuales",
@@ -4877,7 +4877,7 @@
         "frequency": "12052",
         "polarization": "H",
         "band": "Ku",
-        "beam": "12052 H tp 137 America 48",
+        "beam": "12052 H tp 137 America 0",
         "system": "DVB-S2",
         "modulation": "8PSK",
         "symbol_rate": "27500",
@@ -4900,7 +4900,7 @@
           "cell_9": "C de Berazategui 261118"
         },
         "raw_cells": [
-          "12052 H tp 137 America 48",
+          "12052 H tp 137 America 0",
           "DVB-S2 8PSK 27500 2/3",
           "",
           "SES",
@@ -5180,7 +5180,7 @@
         "frequency": "12076",
         "polarization": "V",
         "band": "Ku",
-        "beam": "12076 V tp 134 America 48",
+        "beam": "12076 V tp 134 America 0",
         "system": "DVB-S2",
         "modulation": "QPSK",
         "symbol_rate": "4000",
@@ -5203,7 +5203,7 @@
           "cell_9": "P Locatelli 160603"
         },
         "raw_cells": [
-          "12076 V tp 134 America 48",
+          "12076 V tp 134 America 0",
           "DVB-S2 QPSK 4000 5/6",
           "1",
           "Canal Luz",
@@ -5333,7 +5333,7 @@
         "frequency": "12092",
         "polarization": "H",
         "band": "Ku",
-        "beam": "12092 H tp 138 America 48",
+        "beam": "12092 H tp 138 America 0",
         "system": "DVB-S2",
         "modulation": "8PSK",
         "symbol_rate": "30000",
@@ -5356,7 +5356,7 @@
           "cell_9": "J Verde 260510"
         },
         "raw_cells": [
-          "12092 H tp 138 America 48",
+          "12092 H tp 138 America 0",
           "DVB-S2 8PSK 30000 3/5",
           "",
           "Telefónica Servicios Audiovisuales",
@@ -5805,7 +5805,7 @@
         "frequency": "12108",
         "polarization": "V",
         "band": "Ku",
-        "beam": "12108 V tp 134 America 48",
+        "beam": "12108 V tp 134 America 0",
         "system": "DVB-S2",
         "modulation": "",
         "symbol_rate": "4200",
@@ -5828,7 +5828,7 @@
           "cell_9": "C de Berazategui 261118"
         },
         "raw_cells": [
-          "12108 V tp 134 America 48",
+          "12108 V tp 134 America 0",
           "DVB-S2 4200 2/3",
           "1",
           "Canal 7 Santiago del Estero",
@@ -7025,7 +7025,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:43:02Z",
+    "source_fetched_at": "2026-12-23T15:30:56Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -8558,7 +8558,7 @@
         "frequency": "12132",
         "polarization": "H",
         "band": "Ku",
-        "beam": "12132 H tp 187 America 47-48",
+        "beam": "12132 H tp 187 America 0",
         "system": "DVB-S",
         "modulation": "",
         "symbol_rate": "27500",
@@ -8581,7 +8581,7 @@
           "cell_9": "C de Berazategui 251029"
         },
         "raw_cells": [
-          "12132 H tp 187 America 47-48",
+          "12132 H tp 187 America 0",
           "DVB-S 27500 3/4",
           "",
           "ASBU Bouquet",
@@ -9697,7 +9697,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:43:04Z",
+    "source_fetched_at": "2026-12-23T15:30:58Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -12023,7 +12023,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:43:06Z",
+    "source_fetched_at": "2026-12-23T15:31:00Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -13153,7 +13153,7 @@
         "frequency": "3970",
         "polarization": "L",
         "band": "L",
-        "beam": "3970 L tp WHL12 West hemi 40-41",
+        "beam": "3970 L tp WHL12 West hemi 0",
         "system": "DVB-S",
         "modulation": "",
         "symbol_rate": "3332",
@@ -13176,7 +13176,7 @@
           "cell_9": "Edinho fta 220327"
         },
         "raw_cells": [
-          "3970 L tp WHL12 West hemi 40-41",
+          "3970 L tp WHL12 West hemi 0",
           "DVB-S 3332 3/4",
           "1",
           "TV Cidade São Luíz",
@@ -13224,7 +13224,7 @@
         "frequency": "3974",
         "polarization": "L",
         "band": "L",
-        "beam": "3974 L tp WHL12 West hemi 40-41",
+        "beam": "3974 L tp WHL12 West hemi 0",
         "system": "DVB-S2",
         "modulation": "QPSK",
         "symbol_rate": "3200",
@@ -13247,7 +13247,7 @@
           "cell_9": "Edinho fta 220327"
         },
         "raw_cells": [
-          "3974 L tp WHL12 West hemi 40-41",
+          "3974 L tp WHL12 West hemi 0",
           "DVB-S2 QPSK 3200 5/6",
           "",
           "TV Verdade",
@@ -13295,7 +13295,7 @@
         "frequency": "4015",
         "polarization": "L",
         "band": "L",
-        "beam": "4015 L tp WHL13 West hemi 40-41",
+        "beam": "4015 L tp WHL13 West hemi 0",
         "system": "DVB-S2",
         "modulation": "8PSK",
         "symbol_rate": "5983",
@@ -13318,7 +13318,7 @@
           "cell_9": "Edinho fta 230604"
         },
         "raw_cells": [
-          "4015 L tp WHL13 West hemi 40-41",
+          "4015 L tp WHL13 West hemi 0",
           "DVB-S2 8PSK 5983 3/5",
           "",
           "TV Cidade Fortaleza",
@@ -13424,7 +13424,7 @@
         "frequency": "4021",
         "polarization": "L",
         "band": "L",
-        "beam": "4021 L tp WHL13 West hemi 40-41",
+        "beam": "4021 L tp WHL13 West hemi 0",
         "system": "DVB-S2",
         "modulation": "8PSK",
         "symbol_rate": "3200",
@@ -13447,7 +13447,7 @@
           "cell_9": "Wilkherdasilva 190827"
         },
         "raw_cells": [
-          "4021 L tp WHL13 West hemi 40-41",
+          "4021 L tp WHL13 West hemi 0",
           "DVB-S2 8PSK 3200 3/4",
           "",
           "TV Leste",
@@ -13495,7 +13495,7 @@
         "frequency": "4026",
         "polarization": "L",
         "band": "L",
-        "beam": "4026 L tp WHL13 West hemi 40-41",
+        "beam": "4026 L tp WHL13 West hemi 0",
         "system": "DVB-S2",
         "modulation": "8PSK",
         "symbol_rate": "5000",
@@ -13518,7 +13518,7 @@
           "cell_9": "Edinho fta 230604"
         },
         "raw_cells": [
-          "4026 L tp WHL13 West hemi 40-41",
+          "4026 L tp WHL13 West hemi 0",
           "DVB-S2 8PSK 5000 2/3",
           "",
           "TV Asa Branca Caruaru",
@@ -13595,7 +13595,7 @@
         "frequency": "4034",
         "polarization": "L",
         "band": "L",
-        "beam": "4034 L tp WHL13 West hemi 40-41",
+        "beam": "4034 L tp WHL13 West hemi 0",
         "system": "DVB-S",
         "modulation": "",
         "symbol_rate": "2963",
@@ -13618,7 +13618,7 @@
           "cell_9": "Edinho fta 230604"
         },
         "raw_cells": [
-          "4034 L tp WHL13 West hemi 40-41",
+          "4034 L tp WHL13 West hemi 0",
           "DVB-S 2963 3/4",
           "",
           "TV Jornal Caruaru",
@@ -13766,7 +13766,7 @@
         "frequency": "4045",
         "polarization": "R",
         "band": "C",
-        "beam": "4045 R tp WHR7 West hemi 40-41",
+        "beam": "4045 R tp WHR7 West hemi 0",
         "system": "DVB-S2",
         "modulation": "QPSK",
         "symbol_rate": "2500",
@@ -13789,7 +13789,7 @@
           "cell_9": "Edinho fta 230604"
         },
         "raw_cells": [
-          "4045 R tp WHR7 West hemi 40-41",
+          "4045 R tp WHR7 West hemi 0",
           "DVB-S2 QPSK 2500 2/3",
           "",
           "Rede Pampa de Rádios",
@@ -14185,7 +14185,7 @@
         "frequency": "4048",
         "polarization": "R",
         "band": "C",
-        "beam": "4048 R tp WHR7 West hemi 40-41",
+        "beam": "4048 R tp WHR7 West hemi 0",
         "system": "DVB-S2",
         "modulation": "QPSK",
         "symbol_rate": "3750",
@@ -14208,7 +14208,7 @@
           "cell_9": "Edinho fta 220327"
         },
         "raw_cells": [
-          "4048 R tp WHR7 West hemi 40-41",
+          "4048 R tp WHR7 West hemi 0",
           "DVB-S2 QPSK 3750 3/4",
           "",
           "TV Tambaú",
@@ -14256,7 +14256,7 @@
         "frequency": "4058",
         "polarization": "L",
         "band": "L",
-        "beam": "4058 L tp WHL14 West hemi 40-41",
+        "beam": "4058 L tp WHL14 West hemi 0",
         "system": "DVB-S2",
         "modulation": "QPSK",
         "symbol_rate": "5000",
@@ -14279,7 +14279,7 @@
           "cell_9": "Edinho fta 230604"
         },
         "raw_cells": [
-          "4058 L tp WHL14 West hemi 40-41",
+          "4058 L tp WHL14 West hemi 0",
           "DVB-S2 QPSK 5000 5/6",
           "",
           "TV Cidade Verde Piauí",
@@ -14414,7 +14414,7 @@
         "frequency": "4062",
         "polarization": "R",
         "band": "C",
-        "beam": "4062 R tp WHR7 West hemi 40-41",
+        "beam": "4062 R tp WHR7 West hemi 0",
         "system": "DVB-S2",
         "modulation": "QPSK",
         "symbol_rate": "6443",
@@ -14437,7 +14437,7 @@
           "cell_9": "Edinho fta 230604"
         },
         "raw_cells": [
-          "4062 R tp WHR7 West hemi 40-41",
+          "4062 R tp WHR7 West hemi 0",
           "DVB-S2 QPSK 6443 5/6",
           "",
           "TV Pampa",
@@ -14514,7 +14514,7 @@
         "frequency": "4063",
         "polarization": "L",
         "band": "L",
-        "beam": "4063 L tp WHL14 West hemi 40-41",
+        "beam": "4063 L tp WHL14 West hemi 0",
         "system": "DVB-S2",
         "modulation": "8PSK",
         "symbol_rate": "3960",
@@ -14537,7 +14537,7 @@
           "cell_9": "Edinho fta 220327"
         },
         "raw_cells": [
-          "4063 L tp WHL14 West hemi 40-41",
+          "4063 L tp WHL14 West hemi 0",
           "DVB-S2 8PSK 3960 3/4",
           "",
           "TV Antena 10",
@@ -14643,7 +14643,7 @@
         "frequency": "4068",
         "polarization": "L",
         "band": "L",
-        "beam": "4068 L tp WHL14 West hemi 40-41",
+        "beam": "4068 L tp WHL14 West hemi 0",
         "system": "DVB-S2",
         "modulation": "8PSK",
         "symbol_rate": "4995",
@@ -14666,7 +14666,7 @@
           "cell_9": "Wilkherdasilva 190827"
         },
         "raw_cells": [
-          "4068 L tp WHL14 West hemi 40-41",
+          "4068 L tp WHL14 West hemi 0",
           "DVB-S2 8PSK 4995 3/4",
           "",
           "TV Tropical",
@@ -14743,7 +14743,7 @@
         "frequency": "4075",
         "polarization": "R",
         "band": "C",
-        "beam": "4075 R tp WHR7 West hemi 40-41",
+        "beam": "4075 R tp WHR7 West hemi 0",
         "system": "DVB-S2",
         "modulation": "QPSK",
         "symbol_rate": "2500",
@@ -14766,7 +14766,7 @@
           "cell_9": "Edinho fta 230604"
         },
         "raw_cells": [
-          "4075 R tp WHR7 West hemi 40-41",
+          "4075 R tp WHR7 West hemi 0",
           "DVB-S2 QPSK 2500 2/3",
           "",
           "",
@@ -15017,7 +15017,7 @@
         "frequency": "4075",
         "polarization": "L",
         "band": "L",
-        "beam": "4075 L tp WHL14 West hemi 40-41",
+        "beam": "4075 L tp WHL14 West hemi 0",
         "system": "DVB-S2",
         "modulation": "8PSK",
         "symbol_rate": "5416",
@@ -15040,7 +15040,7 @@
           "cell_9": "Wilkherdasilva 190827"
         },
         "raw_cells": [
-          "4075 L tp WHL14 West hemi 40-41",
+          "4075 L tp WHL14 West hemi 0",
           "DVB-S2 8PSK 5416 2/3",
           "",
           "TV Correio",
@@ -19827,7 +19827,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:43:08Z",
+    "source_fetched_at": "2026-12-23T15:31:03Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -21955,7 +21955,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:43:10Z",
+    "source_fetched_at": "2026-12-23T15:31:05Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -25086,7 +25086,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:43:12Z",
+    "source_fetched_at": "2026-12-23T15:31:07Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -26645,7 +26645,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:43:14Z",
+    "source_fetched_at": "2026-12-23T15:31:10Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -43161,7 +43161,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:43:17Z",
+    "source_fetched_at": "2026-12-23T15:31:13Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -54992,7 +54992,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:43:20Z",
+    "source_fetched_at": "2026-12-23T15:31:16Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -63929,7 +63929,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:43:22Z",
+    "source_fetched_at": "2026-12-23T15:31:19Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -65024,7 +65024,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:43:25Z",
+    "source_fetched_at": "2026-12-23T15:31:21Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -77233,7 +77233,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:43:27Z",
+    "source_fetched_at": "2026-12-23T15:31:24Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -77502,7 +77502,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:43:29Z",
+    "source_fetched_at": "2026-12-23T15:31:26Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -79827,7 +79827,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:43:31Z",
+    "source_fetched_at": "2026-12-23T15:31:28Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -85891,7 +85891,7 @@
         "frequency": "12052",
         "polarization": "V",
         "band": "Ku",
-        "beam": "12052 V tp 133 America 48",
+        "beam": "12052 V tp 133 America 0",
         "system": "DVB-S",
         "modulation": "",
         "symbol_rate": "27500",
@@ -85914,7 +85914,7 @@
           "cell_9": "C de Berazategui 260814"
         },
         "raw_cells": [
-          "12052 V tp 133 America 48",
+          "12052 V tp 133 America 0",
           "DVB-S 27500 3/4",
           "",
           "Telefónica Servicios Audiovisuales",
@@ -86223,7 +86223,7 @@
         "frequency": "12052",
         "polarization": "H",
         "band": "Ku",
-        "beam": "12052 H tp 137 America 48",
+        "beam": "12052 H tp 137 America 0",
         "system": "DVB-S2",
         "modulation": "8PSK",
         "symbol_rate": "27500",
@@ -86246,7 +86246,7 @@
           "cell_9": "C de Berazategui 261118"
         },
         "raw_cells": [
-          "12052 H tp 137 America 48",
+          "12052 H tp 137 America 0",
           "DVB-S2 8PSK 27500 2/3",
           "",
           "SES",
@@ -86526,7 +86526,7 @@
         "frequency": "12076",
         "polarization": "V",
         "band": "Ku",
-        "beam": "12076 V tp 134 America 48",
+        "beam": "12076 V tp 134 America 0",
         "system": "DVB-S2",
         "modulation": "QPSK",
         "symbol_rate": "4000",
@@ -86549,7 +86549,7 @@
           "cell_9": "P Locatelli 160603"
         },
         "raw_cells": [
-          "12076 V tp 134 America 48",
+          "12076 V tp 134 America 0",
           "DVB-S2 QPSK 4000 5/6",
           "1",
           "Canal Luz",
@@ -86679,7 +86679,7 @@
         "frequency": "12092",
         "polarization": "H",
         "band": "Ku",
-        "beam": "12092 H tp 138 America 48",
+        "beam": "12092 H tp 138 America 0",
         "system": "DVB-S2",
         "modulation": "8PSK",
         "symbol_rate": "30000",
@@ -86702,7 +86702,7 @@
           "cell_9": "J Verde 260510"
         },
         "raw_cells": [
-          "12092 H tp 138 America 48",
+          "12092 H tp 138 America 0",
           "DVB-S2 8PSK 30000 3/5",
           "",
           "Telefónica Servicios Audiovisuales",
@@ -87151,7 +87151,7 @@
         "frequency": "12108",
         "polarization": "V",
         "band": "Ku",
-        "beam": "12108 V tp 134 America 48",
+        "beam": "12108 V tp 134 America 0",
         "system": "DVB-S2",
         "modulation": "",
         "symbol_rate": "4200",
@@ -87174,7 +87174,7 @@
           "cell_9": "C de Berazategui 261118"
         },
         "raw_cells": [
-          "12108 V tp 134 America 48",
+          "12108 V tp 134 America 0",
           "DVB-S2 4200 2/3",
           "1",
           "Canal 7 Santiago del Estero",
@@ -87322,7 +87322,7 @@
         "frequency": "12132",
         "polarization": "H",
         "band": "Ku",
-        "beam": "12132 H tp 187 America 47-48",
+        "beam": "12132 H tp 187 America 0",
         "system": "DVB-S",
         "modulation": "",
         "symbol_rate": "27500",
@@ -87345,7 +87345,7 @@
           "cell_9": "C de Berazategui 251029"
         },
         "raw_cells": [
-          "12132 H tp 187 America 47-48",
+          "12132 H tp 187 America 0",
           "DVB-S 27500 3/4",
           "",
           "ASBU Bouquet",
@@ -89514,7 +89514,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:43:33Z",
+    "source_fetched_at": "2026-12-23T15:31:31Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -92501,7 +92501,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:43:35Z",
+    "source_fetched_at": "2026-12-23T15:31:33Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -95107,7 +95107,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:43:37Z",
+    "source_fetched_at": "2026-12-23T15:31:35Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -102213,7 +102213,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:43:40Z",
+    "source_fetched_at": "2026-12-23T15:31:38Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -105864,7 +105864,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:43:43Z",
+    "source_fetched_at": "2026-12-23T15:31:40Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -107828,7 +107828,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:43:45Z",
+    "source_fetched_at": "2026-12-23T15:31:42Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -114363,7 +114363,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:43:47Z",
+    "source_fetched_at": "2026-12-23T15:31:45Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -117164,7 +117164,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:43:49Z",
+    "source_fetched_at": "2026-12-23T15:31:47Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -120326,7 +120326,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:43:51Z",
+    "source_fetched_at": "2026-12-23T15:31:49Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -125702,7 +125702,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:43:53Z",
+    "source_fetched_at": "2026-12-23T15:31:51Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -134972,7 +134972,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:43:55Z",
+    "source_fetched_at": "2026-12-23T15:31:54Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -150079,7 +150079,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:43:58Z",
+    "source_fetched_at": "2026-12-23T15:31:57Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -150601,7 +150601,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:44:00Z",
+    "source_fetched_at": "2026-12-23T15:32:00Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -156386,7 +156386,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:44:02Z",
+    "source_fetched_at": "2026-12-23T15:32:02Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -168740,7 +168740,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:44:05Z",
+    "source_fetched_at": "2026-12-23T15:32:05Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -179572,7 +179572,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:44:08Z",
+    "source_fetched_at": "2026-12-23T15:32:08Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -198395,7 +198395,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:44:11Z",
+    "source_fetched_at": "2026-12-23T15:32:12Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -206049,7 +206049,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:44:13Z",
+    "source_fetched_at": "2026-12-23T15:32:15Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -211008,7 +211008,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:44:15Z",
+    "source_fetched_at": "2026-12-23T15:32:17Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -223072,7 +223072,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:44:18Z",
+    "source_fetched_at": "2026-12-23T15:32:20Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -225013,7 +225013,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:44:20Z",
+    "source_fetched_at": "2026-12-23T15:32:22Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -231051,7 +231051,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:44:22Z",
+    "source_fetched_at": "2026-12-23T15:32:25Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -240109,7 +240109,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:44:25Z",
+    "source_fetched_at": "2026-12-23T15:32:27Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -243424,7 +243424,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:44:27Z",
+    "source_fetched_at": "2026-12-23T15:32:30Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -244808,7 +244808,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:44:29Z",
+    "source_fetched_at": "2026-12-23T15:32:32Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -266282,7 +266282,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:44:31Z",
+    "source_fetched_at": "2026-12-23T15:32:35Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -269270,7 +269270,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:44:34Z",
+    "source_fetched_at": "2026-12-23T15:32:38Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -272092,7 +272092,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:44:36Z",
+    "source_fetched_at": "2026-12-23T15:32:40Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -282920,7 +282920,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:44:38Z",
+    "source_fetched_at": "2026-12-23T15:32:43Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -287334,7 +287334,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:44:40Z",
+    "source_fetched_at": "2026-12-23T15:32:46Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -287349,7 +287349,7 @@
     ],
     "page_status": "parsed",
     "transponders": [],
-    "source_fetched_at": "2026-12-23T11:44:42Z",
+    "source_fetched_at": "2026-12-23T15:32:48Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -288537,7 +288537,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:44:44Z",
+    "source_fetched_at": "2026-12-23T15:32:49Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -293306,7 +293306,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:44:46Z",
+    "source_fetched_at": "2026-12-23T15:32:52Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -293732,7 +293732,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:44:48Z",
+    "source_fetched_at": "2026-12-23T15:32:54Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -293747,7 +293747,7 @@
     ],
     "page_status": "parsed",
     "transponders": [],
-    "source_fetched_at": "2026-12-23T11:44:50Z",
+    "source_fetched_at": "2026-12-23T15:32:56Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -298127,7 +298127,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:44:54Z",
+    "source_fetched_at": "2026-12-23T15:33:00Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -301028,7 +301028,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:44:56Z",
+    "source_fetched_at": "2026-12-23T15:33:02Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -306935,7 +306935,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:44:58Z",
+    "source_fetched_at": "2026-12-23T15:33:05Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -310882,7 +310882,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:45:00Z",
+    "source_fetched_at": "2026-12-23T15:33:07Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -312358,7 +312358,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:45:02Z",
+    "source_fetched_at": "2026-12-23T15:33:09Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -321487,7 +321487,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:45:05Z",
+    "source_fetched_at": "2026-12-23T15:33:11Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -325488,7 +325488,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:45:07Z",
+    "source_fetched_at": "2026-12-23T15:33:14Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -335955,7 +335955,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:45:09Z",
+    "source_fetched_at": "2026-12-23T15:33:16Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -337092,7 +337092,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:45:11Z",
+    "source_fetched_at": "2026-12-23T15:33:19Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -339477,7 +339477,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:45:13Z",
+    "source_fetched_at": "2026-12-23T15:33:21Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -342926,7 +342926,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:45:15Z",
+    "source_fetched_at": "2026-12-23T15:33:23Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -342941,7 +342941,7 @@
     ],
     "page_status": "parsed",
     "transponders": [],
-    "source_fetched_at": "2026-12-23T11:45:17Z",
+    "source_fetched_at": "2026-12-23T15:33:25Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -344275,7 +344275,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:45:19Z",
+    "source_fetched_at": "2026-12-23T15:33:27Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -349904,7 +349904,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:45:21Z",
+    "source_fetched_at": "2026-12-23T15:33:29Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -355185,7 +355185,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:45:23Z",
+    "source_fetched_at": "2026-12-23T15:33:31Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -355283,7 +355283,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:45:25Z",
+    "source_fetched_at": "2026-12-23T15:33:33Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -357096,7 +357096,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:45:27Z",
+    "source_fetched_at": "2026-12-23T15:33:35Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -365078,7 +365078,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:45:30Z",
+    "source_fetched_at": "2026-12-23T15:33:38Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -373077,7 +373077,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:45:32Z",
+    "source_fetched_at": "2026-12-23T15:33:40Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -378130,7 +378130,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:45:34Z",
+    "source_fetched_at": "2026-12-23T15:33:43Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -378357,7 +378357,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:45:36Z",
+    "source_fetched_at": "2026-12-23T15:33:45Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -380505,7 +380505,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:45:39Z",
+    "source_fetched_at": "2026-12-23T15:33:47Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -382534,7 +382534,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:45:40Z",
+    "source_fetched_at": "2026-12-23T15:33:49Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -388194,7 +388194,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:45:43Z",
+    "source_fetched_at": "2026-12-23T15:33:51Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -389072,7 +389072,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:45:45Z",
+    "source_fetched_at": "2026-12-23T15:33:53Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -391674,7 +391674,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:45:47Z",
+    "source_fetched_at": "2026-12-23T15:33:55Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -392141,7 +392141,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:45:49Z",
+    "source_fetched_at": "2026-12-23T15:33:57Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -392451,7 +392451,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:45:50Z",
+    "source_fetched_at": "2026-12-23T15:33:59Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -398007,7 +398007,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:45:53Z",
+    "source_fetched_at": "2026-12-23T15:34:01Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -413532,7 +413532,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:45:55Z",
+    "source_fetched_at": "2026-12-23T15:34:04Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -416272,7 +416272,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:45:57Z",
+    "source_fetched_at": "2026-12-23T15:34:07Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -416287,7 +416287,7 @@
     ],
     "page_status": "parsed",
     "transponders": [],
-    "source_fetched_at": "2026-12-23T11:45:59Z",
+    "source_fetched_at": "2026-12-23T15:34:09Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -417693,7 +417693,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:46:01Z",
+    "source_fetched_at": "2026-12-23T15:34:11Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -417708,7 +417708,7 @@
     ],
     "page_status": "parsed",
     "transponders": [],
-    "source_fetched_at": "2026-12-23T11:46:03Z",
+    "source_fetched_at": "2026-12-23T15:34:13Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -417723,7 +417723,7 @@
     ],
     "page_status": "parsed",
     "transponders": [],
-    "source_fetched_at": "2026-12-23T11:46:05Z",
+    "source_fetched_at": "2026-12-23T15:34:15Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -420482,7 +420482,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:46:07Z",
+    "source_fetched_at": "2026-12-23T15:34:17Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -425533,7 +425533,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:46:09Z",
+    "source_fetched_at": "2026-12-23T15:34:19Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -429584,7 +429584,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:46:11Z",
+    "source_fetched_at": "2026-12-23T15:34:21Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -429599,7 +429599,7 @@
     ],
     "page_status": "parsed",
     "transponders": [],
-    "source_fetched_at": "2026-12-23T11:46:13Z",
+    "source_fetched_at": "2026-12-23T15:34:23Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -437563,7 +437563,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:46:15Z",
+    "source_fetched_at": "2026-12-23T15:34:26Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -444746,7 +444746,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:46:18Z",
+    "source_fetched_at": "2026-12-23T15:34:28Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -447521,7 +447521,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:46:20Z",
+    "source_fetched_at": "2026-12-23T15:34:30Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -450282,7 +450282,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:46:22Z",
+    "source_fetched_at": "2026-12-23T15:34:33Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -451241,7 +451241,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:46:24Z",
+    "source_fetched_at": "2026-12-23T15:34:35Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -460925,7 +460925,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:46:26Z",
+    "source_fetched_at": "2026-12-23T15:34:37Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -460940,7 +460940,7 @@
     ],
     "page_status": "parsed",
     "transponders": [],
-    "source_fetched_at": "2026-12-23T11:46:28Z",
+    "source_fetched_at": "2026-12-23T15:34:39Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -461411,7 +461411,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:46:30Z",
+    "source_fetched_at": "2026-12-23T15:34:41Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -461614,7 +461614,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:46:32Z",
+    "source_fetched_at": "2026-12-23T15:34:43Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -464047,7 +464047,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:46:34Z",
+    "source_fetched_at": "2026-12-23T15:34:45Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -464062,7 +464062,7 @@
     ],
     "page_status": "parsed",
     "transponders": [],
-    "source_fetched_at": "2026-12-23T11:46:36Z",
+    "source_fetched_at": "2026-12-23T15:34:47Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -472219,7 +472219,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:46:38Z",
+    "source_fetched_at": "2026-12-23T15:34:50Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -473701,7 +473701,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:46:40Z",
+    "source_fetched_at": "2026-12-23T15:34:52Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -480064,7 +480064,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:46:42Z",
+    "source_fetched_at": "2026-12-23T15:34:54Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -485769,7 +485769,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:46:44Z",
+    "source_fetched_at": "2026-12-23T15:34:57Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -502114,7 +502114,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:46:47Z",
+    "source_fetched_at": "2026-12-23T15:35:00Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -510441,7 +510441,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:46:50Z",
+    "source_fetched_at": "2026-12-23T15:35:03Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -511178,7 +511178,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:46:52Z",
+    "source_fetched_at": "2026-12-23T15:35:05Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -511711,7 +511711,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:46:54Z",
+    "source_fetched_at": "2026-12-23T15:35:07Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -512155,7 +512155,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:46:56Z",
+    "source_fetched_at": "2026-12-23T15:35:09Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -514352,7 +514352,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:46:58Z",
+    "source_fetched_at": "2026-12-23T15:35:11Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -514480,7 +514480,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:46:59Z",
+    "source_fetched_at": "2026-12-23T15:35:13Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -517791,7 +517791,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:47:01Z",
+    "source_fetched_at": "2026-12-23T15:35:15Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -519454,7 +519454,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:47:03Z",
+    "source_fetched_at": "2026-12-23T15:35:17Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -519469,7 +519469,7 @@
     ],
     "page_status": "no_detail_page",
     "transponders": [],
-    "source_fetched_at": "2026-12-23T11:47:05Z",
+    "source_fetched_at": "2026-12-23T15:35:19Z",
     "source_http_status": "404",
     "source_validation_status": "no_detail_page",
     "source_manifest_status": "matched"
@@ -522293,7 +522293,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:47:07Z",
+    "source_fetched_at": "2026-12-23T15:35:21Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -522308,7 +522308,7 @@
     ],
     "page_status": "parsed",
     "transponders": [],
-    "source_fetched_at": "2026-12-23T11:47:09Z",
+    "source_fetched_at": "2026-12-23T15:35:23Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -525613,7 +525613,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:47:11Z",
+    "source_fetched_at": "2026-12-23T15:35:25Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -531729,7 +531729,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:47:13Z",
+    "source_fetched_at": "2026-12-23T15:35:27Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -532975,7 +532975,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:47:15Z",
+    "source_fetched_at": "2026-12-23T15:35:29Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -535867,7 +535867,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:47:17Z",
+    "source_fetched_at": "2026-12-23T15:35:31Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -536305,7 +536305,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:47:19Z",
+    "source_fetched_at": "2026-12-23T15:35:33Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -537032,7 +537032,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:47:21Z",
+    "source_fetched_at": "2026-12-23T15:35:35Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -537047,7 +537047,7 @@
     ],
     "page_status": "parsed",
     "transponders": [],
-    "source_fetched_at": "2026-12-23T11:47:23Z",
+    "source_fetched_at": "2026-12-23T15:35:37Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -537820,7 +537820,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:47:25Z",
+    "source_fetched_at": "2026-12-23T15:35:39Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -537835,7 +537835,7 @@
     ],
     "page_status": "parsed",
     "transponders": [],
-    "source_fetched_at": "2026-12-23T11:47:27Z",
+    "source_fetched_at": "2026-12-23T15:35:41Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -538919,7 +538919,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:47:29Z",
+    "source_fetched_at": "2026-12-23T15:35:43Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -538934,7 +538934,7 @@
     ],
     "page_status": "parsed",
     "transponders": [],
-    "source_fetched_at": "2026-12-23T11:47:31Z",
+    "source_fetched_at": "2026-12-23T15:35:45Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -548161,7 +548161,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:47:33Z",
+    "source_fetched_at": "2026-12-23T15:35:47Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -549782,7 +549782,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:47:35Z",
+    "source_fetched_at": "2026-12-23T15:35:49Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -550115,7 +550115,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:47:37Z",
+    "source_fetched_at": "2026-12-23T15:35:51Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -550446,7 +550446,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:47:39Z",
+    "source_fetched_at": "2026-12-23T15:35:53Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -553139,7 +553139,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:47:41Z",
+    "source_fetched_at": "2026-12-23T15:35:55Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -553788,7 +553788,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:47:43Z",
+    "source_fetched_at": "2026-12-23T15:35:57Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -559182,7 +559182,7 @@
         ]
       }
     ],
-    "source_fetched_at": "2026-12-23T11:47:45Z",
+    "source_fetched_at": "2026-12-23T15:36:00Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -559908,7 +559908,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:47:47Z",
+    "source_fetched_at": "2026-12-23T15:36:02Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -567046,7 +567046,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:47:49Z",
+    "source_fetched_at": "2026-12-23T15:36:04Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -567061,7 +567061,7 @@
     ],
     "page_status": "parsed",
     "transponders": [],
-    "source_fetched_at": "2026-12-23T11:47:51Z",
+    "source_fetched_at": "2026-12-23T15:36:06Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -567582,7 +567582,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:47:53Z",
+    "source_fetched_at": "2026-12-23T15:36:08Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -569534,7 +569534,7 @@
         "channels": []
       }
     ],
-    "source_fetched_at": "2026-12-23T11:47:55Z",
+    "source_fetched_at": "2026-12-23T15:36:10Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
@@ -569549,7 +569549,7 @@
     ],
     "page_status": "parsed",
     "transponders": [],
-    "source_fetched_at": "2026-12-23T11:47:57Z",
+    "source_fetched_at": "2026-12-23T15:36:12Z",
     "source_http_status": "200",
     "source_validation_status": "validated",
     "source_manifest_status": "matched"
