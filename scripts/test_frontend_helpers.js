@@ -37,6 +37,7 @@ const searchHelpers = extract("function flattenSearchValues(", "function searcha
 const searchContext = {};
 vm.runInNewContext(
   'const searchTextCache = new WeakMap(); let activeQuery = "";\n' +
+    'const SEARCH_EXCLUDED = new Set(["beam","sid","url","audio","audio_language","audio_languages","pid","vpid","apid","pcr","raw_cells","row_data","cn","cn_audio_raw","country","category","package","source_regions","page_status","page_error","page_note","source_provenance","source_files","contributor","extra","onid_tid"]);\n' +
     searchHelpers +
     '\nglobalThis.testSearch = (s,t,c,q) => { activeQuery = q.toLocaleLowerCase(); return queryMatch(s,t,c); };',
   searchContext
