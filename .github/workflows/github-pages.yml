@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "manifest.webmanifest"
+      - "sw.js"
+      - "assets/**"
       - "data/**"
       - "scripts/**"
       - ".github/workflows/**"
@@ -83,8 +86,27 @@ jobs:
       - name: Prepare Pages output
         run: |
           mkdir -p dist
-          cp SatExVi.html dist/index.html
+          # Serve the data-backed web app with its PWA files and offline dataset.
+          cp index.html dist/index.html
+          cp manifest.webmanifest sw.js dist/
+          cp -R assets dist/assets
+          cp -R data dist/data
+          # Keep the separate, self-contained offline HTML download.
           cp SatExVi.html dist/SatExVi.html
+          test -s dist/index.html
+          test -s dist/manifest.webmanifest
+          test -s dist/sw.js
+          test -s dist/data/satellites.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path("dist/manifest.webmanifest").read_text(encoding="utf-8"))
+          assert manifest.get("display") in {"standalone", "fullscreen", "minimal-ui"}
+          assert any("192x192" in icon.get("sizes", "") and "512x512" in icon.get("sizes", "") for icon in manifest.get("icons", []))
+          sw = Path("dist/sw.js").read_text(encoding="utf-8")
+          assert 'satexvi-data-v2' in sw and 'data/satellites.json' in sw
+          print("PWA_ASSETS_VALID: manifest, service worker and offline catalog included")
+          PY
       - name: Upload standalone build artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
