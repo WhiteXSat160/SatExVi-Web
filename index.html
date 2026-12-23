@@ -470,8 +470,17 @@ async function init(){try{const r=await fetch("./data/satellites.json",{cache:"n
  try{const qr=await fetch("./data/quality.json",{cache:"no-store"});if(qr.ok){const qd=await qr.json();if(qd&&qd.schema_version===1&&qd.summary&&qd.counts)qualityReport=qd;}}catch(_){}
  try{const cr=await fetch("./data/service_changes.json",{cache:"no-store"});if(cr.ok){const cd=await cr.json();renderServiceChanges(cd);}}catch(_){renderServiceChanges(null);}
  updateQualityPanel();buildRegistry();selectedFields=registry.filter(f=>["satellite.name","satellite.position","transponder.band","transponder.tp","transponder.system","transponder.modulation","transponder.frequency","transponder.symbol_rate","transponder.polarization","transponder.fec","transponder.provider_name","service.name","service.provider_name","service.compression","service.format","service.encryption"].includes(f.id)).map(f=>f.id);renderOutputFields();updatePresetList();updateSearchProfileList();bind();$("loadedAt").textContent="Dataset loaded "+new Date().toLocaleString()+" · ";render();}catch(e){$("catalog").innerHTML='<div class="empty error"><strong>Catalog could not be loaded</strong>'+esc(e.message)+'</div>';$("resultMeta").textContent="Data loading failed";}}
-init();
-if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+// Register and activate the offline layer before the first catalog request.
+const startCatalog=()=>init();
+if('serviceWorker' in navigator && location.protocol!=='file:'){
+ navigator.serviceWorker.register('./sw.js')
+  .then(()=>Promise.race([
+   navigator.serviceWorker.ready,
+   new Promise(resolve=>setTimeout(resolve,12000))
+  ]))
+  .catch(()=>null)
+  .finally(startCatalog);
+}else startCatalog();
 
 /* Localized labels and charts: independent of the catalog's filtering/export logic. */
 const faLabels={
