@@ -563,7 +563,7 @@ async function init(){
 const GUIDE_KEY="satexvi-install-guide-v1";
 let deferredInstallPrompt=null,guideWasShown=false;
 function isInstalledMode(){return window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;}
-function guideNeeded(){try{return !localStorage.getItem(GUIDE_KEY)&&!isInstalledMode();}catch(_){return !isInstalledMode();}}
+function guideNeeded(){if(location.protocol==="file:")return false;try{return !localStorage.getItem(GUIDE_KEY)&&!isInstalledMode();}catch(_){return !isInstalledMode();}}
 function setLoadingState(percent,message){
  const p=Math.max(0,Math.min(100,Number(percent)||0));
  const fill=$("onboardProgress"),track=$("onboardProgressTrack"),txt=$("onboardStatusText"),ribbon=$("loadRibbon"),ribbonFill=$("loadRibbonFill");
