@@ -45,12 +45,12 @@ async function loadEmbeddedJSON(id){
         raise SystemExit("Could not locate the expected application bootstrap marker.")
     html = html.replace(marker, marker + loader, 1)
 
-    old_catalog = """const r=await fetch("./data/satellites.json",{cache:"no-store"});
-  if(!r.ok)throw new Error("HTTP "+r.status);
-  const d=await r.json();"""
-    if html.count(old_catalog) != 1:
-        raise SystemExit("Could not locate the catalog fetch code.")
-    html = html.replace(old_catalog, 'const d=await loadEmbeddedJSON("satexvi-catalog");', 1)
+    old_request = 'const r=await fetch("./data/satellites.json",{cache:"no-store"});\\n  if(!r.ok)throw new Error("HTTP "+r.status);'
+    old_parse = 'const d=await r.json();'
+    if html.count(old_request) != 1 or html.count(old_parse) != 1:
+        raise SystemExit("Could not locate the catalog fetch and parse code.")
+    html = html.replace(old_request, "", 1)
+    html = html.replace(old_parse, 'const d=await loadEmbeddedJSON("satexvi-catalog");', 1)
 
     old_quality = 'const qr=await fetch("./data/quality.json",{cache:"no-store"});if(qr.ok){const qd=await qr.json();if(qd&&qd.schema_version===1&&qd.summary&&qd.counts)qualityReport=qd;}'
     old_changes = 'const cr=await fetch("./data/service_changes.json",{cache:"no-store"});if(cr.ok){const cd=await cr.json();renderServiceChanges(cd);}'
