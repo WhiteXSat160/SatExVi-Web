@@ -108,4 +108,29 @@ if quality_path.exists():
 if service_changes_path.exists():
     assert_no_forbidden(service_changes)
 (root / ".inline-app-check.js").unlink()
+
+# iOS/iPadOS Safari PWA and offline-install compatibility contract.
+manifest = json.loads((root / "manifest.webmanifest").read_text(encoding="utf-8"))
+sw = (root / "sw.js").read_text(encoding="utf-8")
+if not re.search(r'<link[^>]+rel=["\\']apple-touch-icon["\\'][^>]+href=["\\']([^"\\']+)', html, re.I):
+    raise SystemExit("FAIL: Apple touch icon link missing")
+if not re.search(r'<meta[^>]+name=["\\']apple-mobile-web-app-capable["\\'][^>]+content=["\\']yes', html, re.I):
+    raise SystemExit("FAIL: iOS web-app capable metadata missing")
+if not re.search(r'<meta[^>]+name=["\\']apple-mobile-web-app-status-bar-style["\\']', html, re.I):
+    raise SystemExit("FAIL: iOS status-bar metadata missing")
+icon_match = re.search(r'<link[^>]+rel=["\\']apple-touch-icon["\\'][^>]+href=["\\']([^"\\']+)', html, re.I)
+apple_icon = (root / icon_match.group(1).removeprefix("./")).resolve()
+if not apple_icon.is_file() or root.resolve() not in apple_icon.parents:
+    raise SystemExit("FAIL: Apple touch icon asset missing or outside site root")
+if manifest.get("display") not in {"standalone", "fullscreen", "minimal-ui"}:
+    raise SystemExit("FAIL: PWA manifest display mode missing")
+if not re.search(r'function isIOSDevice\\(\\)[\\s\\S]{0,400}navigator\\.platform===["\\']MacIntel["\\'][\\s\\S]{0,120}navigator\\.maxTouchPoints>1', html):
+    raise SystemExit("FAIL: iPadOS desktop-mode detection missing")
+for marker in ("Add to Home Screen", "در Safari", "isIOSDevice()", "navigator.serviceWorker.register('./sw.js')"):
+    if marker not in html:
+        raise SystemExit("FAIL: iOS install/offline flow missing: " + marker)
+if 'data/satellites.json' not in sw or 'await data.put("./data/satellites.json",catalogResponse)' not in sw:
+    raise SystemExit("FAIL: offline catalog is not mandatory in service-worker install")
+print("IOS_PWA_CONTRACT_VALID: Safari install guidance, iPadOS detection, Apple metadata and offline catalog")
+
 print(f"PUBLIC_SITE_VALID satellites={len(data)} positions={len(seen_positions)} transponders={tp_count} services={service_count} service_types={service_type_counts}")
