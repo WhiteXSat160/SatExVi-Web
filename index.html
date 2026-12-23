@@ -625,8 +625,19 @@ function isIOSDevice(){
  // iPadOS may request desktop websites and identify itself as Macintosh.
  return (/iPad|iPhone|iPod/.test(ua)&&!window.MSStream)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 }
+function isWindowsDevice(){
+ const ua=navigator.userAgent||"";
+ return /Windows/i.test(ua)||/^Win/i.test(navigator.platform||"")||(navigator.userAgentData&&navigator.userAgentData.platform==="Windows");
+}
+function getDesktopBrowser(){
+ const ua=navigator.userAgent||"";
+ if(/Edg\//i.test(ua))return "edge";
+ if(/Chrome\//i.test(ua))return "chrome";
+ if(/Firefox\//i.test(ua))return "firefox";
+ return "other";
+}
 function configureInstallGuide(){
- const ua=navigator.userAgent||"",ios=isIOSDevice(),android=/Android/i.test(ua),embedded=isEmbeddedBrowser();
+ const ua=navigator.userAgent||"",ios=isIOSDevice(),android=/Android/i.test(ua),windows=isWindowsDevice(),embedded=isEmbeddedBrowser(),browser=getDesktopBrowser();
  const steps=$("onboardSteps");
  if(ios){
   $("onboardInstallIntro").textContent="در آیفون یا آیپد، نصب از منوی اشتراک‌گذاری Safari انجام می‌شود.";
@@ -635,6 +646,18 @@ function configureInstallGuide(){
  }else if(android){
   $("onboardInstallIntro").textContent=embedded?"این صفحه داخل مرورگر داخلی باز شده؛ برای نصب آن را در Chrome یا مرورگر اصلی باز کن.":"در Android، نصب مستقیم در صورت پشتیبانی مرورگر فعال می‌شود؛ در غیر این صورت از منوی Chrome استفاده کن.";
   $("onboardInstallButton").textContent=deferredInstallPrompt?"نصب SatExVi":"نمایش راهنمای نصب";
+ }else if(windows){
+  if(browser==="edge"){
+   $("onboardInstallIntro").textContent="در ویندوز با Microsoft Edge می‌توانی SatExVi را مانند یک برنامه مستقل نصب کنی.";
+   steps.innerHTML='<div class="onboard-step"><b>۱</b><span>در نوار آدرس Edge روی آیکون نصب برنامه (در صورت نمایش) کلیک کن؛ یا منوی سه‌نقطه را باز کن.</span></div><div class="onboard-step"><b>۲</b><span>از مسیر Apps ← Install this site as an app گزینه نصب SatExVi را انتخاب کن.</span></div><div class="onboard-step"><b>۳</b><span>Install را تأیید کن. سپس SatExVi از منوی Start و در صورت انتخاب، دسکتاپ قابل اجراست.</span></div>';
+  }else if(browser==="chrome"){
+   $("onboardInstallIntro").textContent="در ویندوز با Google Chrome، SatExVi به‌صورت یک برنامه وب نصب‌شده اجرا می‌شود.";
+   steps.innerHTML='<div class="onboard-step"><b>۱</b><span>در سمت راست نوار آدرس روی آیکون Install کلیک کن؛ اگر دیده نمی‌شود، منوی سه‌نقطه را باز کن.</span></div><div class="onboard-step"><b>۲</b><span>گزینه Install SatExVi یا Save and share ← Install page as app را انتخاب کن.</span></div><div class="onboard-step"><b>۳</b><span>Install را تأیید کن. برنامه را از منوی Start یا فهرست برنامه‌های Windows اجرا کن.</span></div>';
+  }else{
+   $("onboardInstallIntro").textContent="برای نصب SatExVi در ویندوز، از Microsoft Edge یا Google Chrome استفاده کن؛ Firefox ویندوز نصب PWA را به‌صورت بومی ارائه نمی‌کند.";
+   steps.innerHTML='<div class="onboard-step"><b>۱</b><span>لینک SatExVi را در Microsoft Edge یا Google Chrome باز کن.</span></div><div class="onboard-step"><b>۲</b><span>از آیکون Install در نوار آدرس یا منوی مرورگر، Install SatExVi را انتخاب کن.</span></div><div class="onboard-step"><b>۳</b><span>نصب را تأیید کن و برنامه را از منوی Start اجرا کن.</span></div>';
+  }
+  $("onboardInstallButton").textContent=deferredInstallPrompt?"نصب SatExVi":"راهنمای نصب ویندوز";
  }else{
   $("onboardInstallIntro").textContent="در رایانه، از آیکون نصب در نوار آدرس یا منوی مرورگر گزینه Install SatExVi را انتخاب کن.";
   $("onboardInstallButton").textContent=deferredInstallPrompt?"نصب SatExVi":"راهنمای نصب در مرورگر";
@@ -693,7 +716,13 @@ $("onboardInstallButton").addEventListener("click",async()=>{
  }else{
   const ua=navigator.userAgent||"";
   if(isIOSDevice()){$("onboardInstallIntro").textContent="در Safari دکمه اشتراک‌گذاری را بزن، سپس «Add to Home Screen» را انتخاب کن.";}
-  else {$("onboardInstallIntro").textContent="منوی سه‌نقطه مرورگر را باز کن و «Install app» یا «Add to Home screen» را انتخاب کن. اگر گزینه نصب را نمی‌بینی، صفحه را با Chrome باز کن.";}
+  else if(isWindowsDevice()){
+   const browser=getDesktopBrowser();
+   if(browser==="firefox")$("onboardInstallIntro").textContent="Firefox در ویندوز نصب PWA را به‌صورت بومی پشتیبانی نمی‌کند. لینک را در Microsoft Edge یا Google Chrome باز کن و از آیکون Install در نوار آدرس استفاده کن.";
+   else if(browser==="edge")$("onboardInstallIntro").textContent="در Edge: منوی سه‌نقطه ← Apps ← Install this site as an app. سپس نصب را تأیید کن.";
+   else if(browser==="chrome")$("onboardInstallIntro").textContent="در Chrome: آیکون Install در نوار آدرس یا منوی سه‌نقطه ← Save and share ← Install page as app را انتخاب کن.";
+   else $("onboardInstallIntro").textContent="برای نصب، لینک را در Edge یا Chrome باز کن و از آیکون Install در نوار آدرس یا منوی مرورگر گزینه نصب برنامه را انتخاب کن.";
+  }else {$("onboardInstallIntro").textContent="منوی سه‌نقطه مرورگر را باز کن و «Install app» یا «Add to Home screen» را انتخاب کن. اگر گزینه نصب را نمی‌بینی، صفحه را با Chrome باز کن.";}
  }
 });
 $("onboardContinue").addEventListener("click",closeInstallGuide);
