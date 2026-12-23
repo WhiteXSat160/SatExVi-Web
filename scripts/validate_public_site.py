@@ -28,6 +28,20 @@ if quality_path.exists():
         values = counts.get(group)
         if not isinstance(values, dict) or any(not isinstance(k, str) or not isinstance(v, int) or v < 0 for k, v in values.items()):
             raise SystemExit("FAIL: invalid public quality count group: " + group)
+service_changes_path = root / "data/service_changes.json"
+if service_changes_path.exists():
+    service_changes = json.loads(service_changes_path.read_text(encoding="utf-8"))
+    if not isinstance(service_changes, dict) or service_changes.get("schema_version") != 1:
+        raise SystemExit("FAIL: invalid public service-change report schema")
+    summary = service_changes.get("summary")
+    items = service_changes.get("changes")
+    if not isinstance(summary, dict) or not isinstance(items, list):
+        raise SystemExit("FAIL: invalid public service-change report structure")
+    for key in ("before_services", "after_services", "added", "removed", "modified", "unchanged", "details_included", "details_limit"):
+        if not isinstance(summary.get(key), int) or summary[key] < 0:
+            raise SystemExit("FAIL: invalid service-change summary count: " + key)
+    if any(not isinstance(item, dict) or item.get("change") not in {"added", "removed", "modified"} for item in items):
+        raise SystemExit("FAIL: invalid service-change record")
 if not re.search(r'fetch\(["\']\./data/satellites\.json["\']', html):
     raise SystemExit("FAIL: frontend dataset URL missing")
 scripts = re.findall(r"<script>([\s\S]*?)</script>", html, re.I)

@@ -29,6 +29,7 @@ def main() -> None:
     if catalog is None:
         raise SystemExit("Required dataset data/satellites.json is missing.")
     quality = compact_json(ROOT / "data" / "quality.json")
+    service_changes = compact_json(ROOT / "data" / "service_changes.json")
 
     loader = """
 async function loadEmbeddedJSON(id){
@@ -50,6 +51,7 @@ async function loadEmbeddedJSON(id){
     html = html.replace(old_catalog, 'const d=await loadEmbeddedJSON("satexvi-catalog");', 1)
 
     old_quality = 'const qr=await fetch("./data/quality.json",{cache:"no-store"});if(qr.ok){const qd=await qr.json();if(qd&&qd.schema_version===1&&qd.summary&&qd.counts)qualityReport=qd;}'
+    old_changes = 'const cr=await fetch("./data/service_changes.json",{cache:"no-store"});if(cr.ok){const cd=await cr.json();renderServiceChanges(cd);}'
     if html.count(old_quality) != 1:
         raise SystemExit("Could not locate the optional quality-report fetch code.")
     if quality is not None:
@@ -57,9 +59,18 @@ async function loadEmbeddedJSON(id){
     else:
         html = html.replace(old_quality, '/* No saved quality report was included in this build. */', 1)
 
+    if html.count(old_changes) != 1:
+        raise SystemExit("Could not locate the optional service-change report fetch code.")
+    if service_changes is not None:
+        html = html.replace(old_changes, 'const cd=await loadEmbeddedJSON("satexvi-service-changes");renderServiceChanges(cd);', 1)
+    else:
+        html = html.replace(old_changes, 'renderServiceChanges(null);', 1)
+
     data_tags = payload_tag("satexvi-catalog", catalog)
     if quality is not None:
         data_tags += chr(10) + payload_tag("satexvi-quality", quality)
+    if service_changes is not None:
+        data_tags += chr(10) + payload_tag("satexvi-service-changes", service_changes)
     insertion = "<script>" + chr(10) + "(function(){"
     if html.count(insertion) != 1:
         raise SystemExit("Could not locate the application script tag.")
@@ -72,6 +83,7 @@ async function loadEmbeddedJSON(id){
     print(f"Built {output.name}: {output.stat().st_size:,} bytes")
     print(f"Embedded catalog: {len(catalog):,} bytes JSON")
     print(f"Embedded quality report: {'yes' if quality is not None else 'no'}")
+    print(f"Embedded service-change report: {'yes' if service_changes is not None else 'no'}")
 
 
 if __name__ == "__main__":

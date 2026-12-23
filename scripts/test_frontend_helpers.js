@@ -136,4 +136,9 @@ assert.ok(localization.includes("NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT"),
 assert.ok(!localization.includes("querySelectorAll"), "Localization must avoid a second full subtree traversal");
 assert.ok(localization.includes("translateNode(walker.currentNode)"), "Every discovered text node must be translated");
 
+assert.ok(html.includes('id="changesPanel"'), "Service change summary panel must be present");
+assert.ok(html.includes("function renderServiceChanges(report)"), "Service change renderer must be present");
+assert.ok(html.includes('fetch("./data/service_changes.json"'), "Frontend must load the service change report");
+assert.ok(html.includes("s.details_truncated"), "Frontend must disclose when change details are bounded");
+assert.ok(html.includes("service_name_before") && html.includes("changed_fields"), "Modified service records must show old names and changed fields");
 console.log("FRONTEND_HELPERS_OK csv_safety=6 search_cases=5 analytics_checks=4");
