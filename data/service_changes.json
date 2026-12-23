@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "generated_at": null,
+  "status": "unavailable",
+  "summary": {
+    "before_services": 0,
+    "after_services": 0,
+    "added": 0,
+    "removed": 0,
+    "modified": 0,
+    "unchanged": 0,
+    "details_included": 0,
+    "details_limit": 500
+  },
+  "changes": []
+}
