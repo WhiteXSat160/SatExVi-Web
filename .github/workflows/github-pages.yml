@@ -1,0 +1,93 @@
+name: Deploy SatExVi public runtime
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "SatExVi.html"
+      - "manifest.webmanifest"
+      - "sw.js"
+      - "assets/**"
+      - "data/**"
+      - "README.md"
+      - ".github/workflows/github-pages.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "SatExVi.html"
+      - "manifest.webmanifest"
+      - "sw.js"
+      - "assets/**"
+      - "data/**"
+      - "README.md"
+      - ".github/workflows/github-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - name: Validate published runtime payload
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          root = Path(".")
+          required = ["index.html", "manifest.webmanifest", "sw.js",
+                      "assets/satexvi-icon.svg", "data/satellites.json",
+                      "data/quality.json", "data/service_changes.json"]
+          missing = [p for p in required if not (root / p).is_file() or (root / p).stat().st_size == 0]
+          if missing:
+              raise SystemExit("Missing public runtime files: " + ", ".join(missing))
+          catalog = json.loads(Path("data/satellites.json").read_text(encoding="utf-8"))
+          if not isinstance(catalog, list) or not catalog:
+              raise SystemExit("Published catalog must be a non-empty array")
+          manifest = json.loads(Path("manifest.webmanifest").read_text(encoding="utf-8"))
+          if manifest.get("display") not in {"standalone", "fullscreen", "minimal-ui"}:
+              raise SystemExit("Invalid PWA display mode")
+          standalone = Path("SatExVi.html")
+          if standalone.is_file():
+              html = standalone.read_text(encoding="utf-8")
+              if "satexvi-catalog" not in html and "satexvi-embedded-catalog" not in html:
+                  raise SystemExit("Standalone bundle is missing its embedded catalog")
+          elif os.environ.get("GITHUB_EVENT_NAME") != "pull_request":
+              raise SystemExit("Standalone bundle is required for deployment")
+          print(f"PUBLIC_RUNTIME_VALID satellites={len(catalog)} standalone_bytes={standalone.stat().st_size if standalone.exists() else 0}")
+          PY
+      - name: Prepare Pages output
+        run: |
+          mkdir -p dist
+          cp index.html manifest.webmanifest sw.js README.md dist/
+          if test -s SatExVi.html; then cp SatExVi.html dist/; fi
+          cp -R assets data dist/
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
