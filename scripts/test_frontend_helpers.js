@@ -141,4 +141,7 @@ assert.ok(html.includes("function renderServiceChanges(report)"), "Service chang
 assert.ok(html.includes('fetch("./data/service_changes.json"'), "Frontend must load the service change report");
 assert.ok(html.includes("s.details_truncated"), "Frontend must disclose when change details are bounded");
 assert.ok(html.includes("service_name_before") && html.includes("changed_fields"), "Modified service records must show old names and changed fields");
+assert.ok(html.includes("tp.row_updated_at"), "TP update dates must be displayed in satellite cards");
+assert.ok(html.includes('"Updated":t.row_updated_at||"—"'), "TP update dates must be available in transponder comparison exports");
+assert.ok(html.includes('"Updated":"تاریخ به‌روزرسانی"'), "TP update date label must be localized");
 console.log("FRONTEND_HELPERS_OK csv_safety=6 search_cases=5 analytics_checks=4");
