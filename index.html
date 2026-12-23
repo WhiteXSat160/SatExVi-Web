@@ -141,6 +141,8 @@ html[dir="rtl"] .barline{grid-template-columns:minmax(64px,105px) 1fr auto}
 html[dir="rtl"] .barfill{margin-left:auto}
 @media(max-width:900px){.quicknav{display:none}}
 @media(max-width:700px){.analytics{padding:12px}.analyticsgrid{grid-template-columns:1fr}.chartwide{grid-column:auto}.orbitbars{grid-template-columns:1fr}.analyticshead{flex-direction:column}.barline{grid-template-columns:86px 1fr auto;gap:7px}}
+
+.changespanel{margin:0 0 18px;padding:17px;border:1px solid #2b465e;border-radius:14px;background:linear-gradient(145deg,#102338,#0b1929)}.changeshead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.changeyebrow{font-size:9px;letter-spacing:.14em;color:var(--teal);font-weight:850}.changeshead h2{font-size:17px;margin:4px 0}.changeshead p{font-size:11px;color:var(--muted);margin:0}.changesdate{border:1px solid #31516b;border-radius:20px;padding:5px 9px;color:#b7c9dc;font-size:10px;white-space:nowrap}.changemetrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:13px}.changemetric{padding:10px;border:1px solid #263e55;border-radius:9px;background:#0b1a2a;min-width:0}.changemetric strong{display:block;font-size:19px;font-variant-numeric:tabular-nums}.changemetric span{display:block;font-size:10px;color:var(--muted);margin-top:3px}.changedetails{margin-top:12px;border-top:1px solid #ffffff12;padding-top:10px}.changedetails>summary{cursor:pointer;color:var(--teal);font-weight:750;font-size:12px;padding:5px 2px}.changelist{display:grid;gap:7px;margin-top:10px}.changeitem{border:1px solid #263e55;border-radius:9px;background:#0b1a2a;padding:10px 12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.changeitem strong{font-size:12px;overflow-wrap:anywhere}.changeitem small{display:block;color:var(--muted);font-size:10px;margin-top:4px;overflow-wrap:anywhere}.changebadge{font-size:10px;font-weight:800;border-radius:6px;padding:3px 7px;white-space:nowrap}.changebadge.added{color:#9be2c8;background:#12352f;border:1px solid #315c50}.changebadge.removed{color:#ffb1b1;background:#3a2025;border:1px solid #713c45}.changebadge.modified{color:#f5d18a;background:#3a2b17;border:1px solid #80633a}.changeempty{color:var(--muted);font-size:12px;padding:13px}.changefields{color:#91a8c2;font-size:10px;margin-top:5px;overflow-wrap:anywhere}@media(max-width:620px){.changemetrics{grid-template-columns:repeat(2,minmax(0,1fr))}.changeshead{flex-direction:column}.changeitem{flex-direction:column;gap:6px}}
 </style>
 </head>
 <body>
@@ -166,6 +168,11 @@ html[dir="rtl"] .barfill{margin-left:auto}
  <div class="qualitysaved" id="qualitySaved" aria-live="polite"><strong>Latest saved audit</strong><span>Loading persisted validation report…</span></div>
  <div class="qualitycounts" id="qualityCounts"></div>
  <details class="qualitydetails" id="qualityDetails"><summary>Review unclassified services and source-page exceptions</summary><div id="qualityExceptions"></div></details>
+</section>
+<section class="changespanel" id="changesPanel" aria-live="polite">
+ <div class="changeshead"><div><div class="changeyebrow">SERVICE CHANGE TRACKING</div><h2>تغییرات اخیر کاتالوگ</h2><p>افزوده‌شدن، حذف‌شدن و اصلاح سرویس‌ها بر اساس مقایسه با نسخه قبلی داده‌ها</p></div><span class="changesdate" id="changesDate">گزارش در دسترس نیست</span></div>
+ <div class="changemetrics" id="changeMetrics"><div class="changemetric"><strong>—</strong><span>در انتظار گزارش</span></div></div>
+ <details class="changedetails" id="changeDetails"><summary>مشاهده جزئیات تغییرات</summary><div id="changeList"></div></details>
 </section>
 <section class="toolbar" id="toolbar" aria-label="فیلترهای کاتالوگ">
 <div class="toolbarhead"><h2>Find satellite data</h2><span id="filterSummary">All catalog entries</span></div>
@@ -410,8 +417,29 @@ $("addFieldFilter").addEventListener("click",()=>{const f=registry.find(x=>x.id=
  $("comparePanel").addEventListener("click",e=>{const b=e.target.closest("[data-compare-remove]");if(!b)return;compareSelected=compareSelected.filter(x=>x!==b.dataset.compareRemove);render();});
  $("catalog").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;const panel=$(b.dataset.open);panel.hidden=!panel.hidden;b.textContent=panel.hidden?"Explore ↓":"Close ↑";});
 }
+function renderServiceChanges(report){
+ const metrics=$("changeMetrics"),date=$("changesDate"),list=$("changeList");
+ if(!report||report.schema_version!==1||!report.summary){metrics.innerHTML='<div class="changeempty">گزارش تغییرات هنوز منتشر نشده است.</div>';date.textContent="گزارش در دسترس نیست";list.innerHTML="";return;}
+ const s=report.summary;
+ const values=[["افزوده‌شده",s.added||0],["حذف‌شده",s.removed||0],["اصلاح‌شده",s.modified||0],["بدون تغییر",s.unchanged||0]];
+ metrics.innerHTML=values.map(([label,value])=>'<div class="changemetric"><strong>'+Number(value).toLocaleString("fa-IR")+'</strong><span>'+label+'</span></div>').join("");
+ date.textContent=report.generated_at?new Date(report.generated_at).toLocaleString("fa-IR"):"گزارش اخیر";
+ const rows=Array.isArray(report.changes)?report.changes:[];
+ if(!rows.length){list.innerHTML='<div class="changeempty">در این نوبت تغییری در سرویس‌ها شناسایی نشد.</div>';return;}
+ const labels={added:"افزوده‌شده",removed:"حذف‌شده",modified:"اصلاح‌شده"};
+ const fieldLabels={"service.name":"نام سرویس","service.type":"نوع سرویس","service.provider_name":"ارائه‌دهنده سرویس","service.format":"فرمت","service.compression":"فشرده‌سازی","service.encryption":"رمزگذاری","service.access_status":"وضعیت دسترسی","service.sid":"SID","service.url":"آدرس سرویس","service.contributor":"منبع ثبت","tp.frequency":"فرکانس","tp.polarization":"قطبش","tp.band":"باند","tp.system":"سیستم","tp.modulation":"مدولاسیون","tp.symbol_rate":"نرخ سمبل","tp.fec":"FEC","tp.tp_label":"برچسب TP","tp.provider_name":"ارائه‌دهنده TP"};
+ list.innerHTML='<div class="changelist">'+rows.map(item=>{
+  const kind=item.change||"modified",name=kind==="modified"?(item.service_name_after||item.service_name_before||"سرویس"):item.service_name||"سرویس";
+  const before=kind==="modified"&&item.service_name_before&&item.service_name_after&&item.service_name_before!==item.service_name_after?'<small>نام قبلی: '+esc(item.service_name_before)+'</small>':"";
+  const fields=Array.isArray(item.changed_fields)?item.changed_fields.map(x=>fieldLabels[x]||x).join("، "):"";
+  const detail=kind==="modified"&&fields?'<div class="changefields">فیلدهای اصلاح‌شده: '+esc(fields)+'</div>':(item.tp_frequency?'<small>فرکانس: '+esc(item.tp_frequency)+'</small>':"");
+  return '<article class="changeitem"><div><strong>'+esc(item.satellite||"")+" · "+esc(name)+'</strong>'+before+detail+'</div><span class="changebadge '+kind+'">'+esc(labels[kind]||kind)+'</span></article>';
+ }).join("")+'</div>';
+ if(s.details_truncated)list.insertAdjacentHTML("beforeend",'<div class="changeempty">گزارش جزئیات محدود شده است؛ مجموع شمارش تغییرات کامل است.</div>');
+}
 async function init(){try{const r=await fetch("./data/satellites.json",{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);const d=await r.json();if(!Array.isArray(d)||!d.length)throw new Error("Dataset is empty or invalid");catalog=d.filter(s=>s&&Array.isArray(s.transponders));buildLanguageFilter();buildDimensionFilters();buildTPIndex();stats();renderAnalytics(catalog);
  try{const qr=await fetch("./data/quality.json",{cache:"no-store"});if(qr.ok){const qd=await qr.json();if(qd&&qd.schema_version===1&&qd.summary&&qd.counts)qualityReport=qd;}}catch(_){}
+ try{const cr=await fetch("./data/service_changes.json",{cache:"no-store"});if(cr.ok){const cd=await cr.json();renderServiceChanges(cd);}}catch(_){renderServiceChanges(null);}
  updateQualityPanel();buildRegistry();selectedFields=registry.filter(f=>["satellite.name","satellite.position","transponder.frequency","transponder.polarization","transponder.band","transponder.system","transponder.modulation","transponder.symbol_rate","transponder.fec","transponder.provider_name","service.name","service.type","service.provider_name","service.format","service.compression","service.access_status","service.encryption","service.sid","service.url"].includes(f.id)).map(f=>f.id);renderOutputFields();updatePresetList();updateSearchProfileList();bind();$("loadedAt").textContent="Dataset loaded "+new Date().toLocaleString()+" · ";render();}catch(e){$("catalog").innerHTML='<div class="empty error"><strong>Catalog could not be loaded</strong>'+esc(e.message)+'</div>';$("resultMeta").textContent="Data loading failed";}}
 init();
 
