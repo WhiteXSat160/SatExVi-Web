@@ -45,7 +45,7 @@ async function loadEmbeddedJSON(id){
         raise SystemExit("Could not locate the expected application bootstrap marker.")
     html = html.replace(marker, marker + loader, 1)
 
-    old_catalog = 'const r=await fetch("./data/satellites.json",{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);const d=await r.json();'
+    old_catalog = 'const r=await fetch("./data/satellites.json",{cache:"no-store"});\n  if(!r.ok)throw new Error("HTTP "+r.status);\n  const d=await r.json();'
     if html.count(old_catalog) != 1:
         raise SystemExit("Could not locate the catalog fetch code.")
     html = html.replace(old_catalog, 'const d=await loadEmbeddedJSON("satexvi-catalog");', 1)
