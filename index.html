@@ -393,7 +393,7 @@ function renderOutputFields(){const groups=["satellite","transponder","service"]
 function updatePresetList(){let p={};try{p=JSON.parse(localStorage.getItem("satexvi-field-presets-v1")||"{}");}catch(e){}$("loadPreset").innerHTML='<option value="">Load preset…</option>'+Object.keys(p).sort().map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join("");}
 
 const PROFILE_KEY="satexvi-workspace-profiles-v1";
-const FILTER_CONTROLS=["q","type","position","band","system","polarization","modulation","language","provider","encryption","symbolRate","fec","minFreq","maxFreq","fta","withServices","hideEmpty","sort"];
+const FILTER_CONTROLS=["q","type","position","band","system","polarization","modulation","provider","encryption","symbolRate","fec","minFreq","maxFreq","fta","withServices","hideEmpty","sort"];
 function readProfiles(){try{const p=JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}");return p&&typeof p==="object"&&!Array.isArray(p)?p:{};}catch(e){return {};}}
 function updateSearchProfileList(){const p=readProfiles(),el=$("searchProfileList"),current=el.value;el.innerHTML='<option value="">Choose profile…</option>'+Object.keys(p).sort((a,b)=>a.localeCompare(b)).map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join("");if(p[current])el.value=current;}
 function captureWorkspace(){return {version:1,filters:Object.fromEntries(FILTER_CONTROLS.map(id=>[id,$(id).type==="checkbox"?$(id).checked:$(id).value])),advanced:advanced.map(f=>({id:f.id,op:f.op,value:f.value})),output:{fields:[...selectedFields],level:$("outputLevel").value,format:$("outputFormat").value}};}
