@@ -10,7 +10,8 @@
     "modified": 0,
     "unchanged": 14722,
     "details_included": 0,
-    "details_limit": 500
+    "details_limit": 500,
+    "details_truncated": false
   },
   "changes": []
 }
