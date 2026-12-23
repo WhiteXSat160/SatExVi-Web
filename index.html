@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07111f">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./assets/satexvi-icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="کاتالوگ هوشمند ماهواره‌ها، ترانسپوندرها و سرویس‌های تلویزیونی، رادیویی، فید و دیتا.">
 <title>SatExVi — کاوشگر ماهواره‌ای</title>
 <style>
@@ -467,6 +471,7 @@ async function init(){try{const r=await fetch("./data/satellites.json",{cache:"n
  try{const cr=await fetch("./data/service_changes.json",{cache:"no-store"});if(cr.ok){const cd=await cr.json();renderServiceChanges(cd);}}catch(_){renderServiceChanges(null);}
  updateQualityPanel();buildRegistry();selectedFields=registry.filter(f=>["satellite.name","satellite.position","transponder.band","transponder.tp","transponder.system","transponder.modulation","transponder.frequency","transponder.symbol_rate","transponder.polarization","transponder.fec","transponder.provider_name","service.name","service.provider_name","service.compression","service.format","service.encryption"].includes(f.id)).map(f=>f.id);renderOutputFields();updatePresetList();updateSearchProfileList();bind();$("loadedAt").textContent="Dataset loaded "+new Date().toLocaleString()+" · ";render();}catch(e){$("catalog").innerHTML='<div class="empty error"><strong>Catalog could not be loaded</strong>'+esc(e.message)+'</div>';$("resultMeta").textContent="Data loading failed";}}
 init();
+if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 
 /* Localized labels and charts: independent of the catalog's filtering/export logic. */
 const faLabels={
