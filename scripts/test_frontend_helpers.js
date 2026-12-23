@@ -155,4 +155,40 @@ assert.ok(html.includes("service_name_before") && html.includes("changed_fields"
 assert.ok(html.includes("tp.row_updated_at"), "TP update dates must be displayed in satellite cards");
 assert.ok(html.includes('"Updated":t.row_updated_at||"—"'), "TP update dates must be available in transponder comparison exports");
 assert.ok(html.includes('"Updated":"تاریخ به‌روزرسانی"'), "TP update date label must be localized");
-console.log("FRONTEND_HELPERS_OK csv_safety=6 search_cases=5 analytics_checks=4");
+
+const registrySource = extract("const ALLOWED_FIELDS=", "function buildRegistry()");
+const registryContext = {};
+vm.runInNewContext(
+  registrySource +
+    "\\nglobalThis.contract = { fields: ALLOWED_FIELDS, searchable: [...SEARCH_ALLOWED], excluded: [...SEARCH_EXCLUDED], allowedField };",
+  registryContext
+);
+const fieldContract = JSON.parse(JSON.stringify(registryContext.contract.fields));
+assert.deepEqual(fieldContract, {
+  satellite: ["name", "position"],
+  transponder: ["tp", "system", "modulation", "frequency", "symbol_rate", "polarization", "band", "fec", "provider_name"],
+  service: ["name", "provider_name", "compression", "format", "encryption"],
+}, "The export/filter field registry must match the user's approved field inventory exactly");
+const excludedFields = [
+  "beam", "sid", "url", "audio", "audio_language", "audio_languages",
+  "pid", "vpid", "apid", "pcr", "raw_cells", "row_data", "cn",
+  "cn_audio_raw", "country", "category", "package",
+];
+for (const level of ["satellite", "transponder", "service"]) {
+  for (const key of excludedFields) {
+    assert.equal(registryContext.contract.allowedField(level, key), false,
+      `Excluded field ${level}.${key} must never enter the registry`);
+  }
+}
+for (const [level, keys] of Object.entries(fieldContract)) {
+  for (const key of keys) {
+    assert.equal(registryContext.contract.allowedField(level, key), true,
+      `Approved field ${level}.${key} must remain available`);
+  }
+}
+assert.ok(registryContext.contract.searchable.includes("type"),
+  "Service type must remain searchable/filterable even though it is a dimension, not an export field");
+assert.ok(!excludedFields.some(key => registryContext.contract.searchable.includes(key)),
+  "Excluded identifiers and metadata must never be globally searchable");
+
+console.log("FRONTEND_HELPERS_OK csv_safety=6 search_cases=5 analytics_checks=4 field_contract=exact exclusions=17");
