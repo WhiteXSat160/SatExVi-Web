@@ -15,6 +15,9 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "manifest.webmanifest"
+      - "sw.js"
+      - "assets/**"
       - "data/**"
       - "scripts/**"
       - ".github/workflows/**"
