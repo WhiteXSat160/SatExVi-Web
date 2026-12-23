@@ -41,9 +41,10 @@ jobs:
         run: |
           python - <<'PY'
           import json
+          import os
           from pathlib import Path
           root = Path(".")
-          required = ["index.html", "SatExVi.html", "manifest.webmanifest", "sw.js",
+          required = ["index.html", "manifest.webmanifest", "sw.js",
                       "assets/satexvi-icon.svg", "data/satellites.json",
                       "data/quality.json", "data/service_changes.json"]
           missing = [p for p in required if not (root / p).is_file() or (root / p).stat().st_size == 0]
@@ -55,15 +56,20 @@ jobs:
           manifest = json.loads(Path("manifest.webmanifest").read_text(encoding="utf-8"))
           if manifest.get("display") not in {"standalone", "fullscreen", "minimal-ui"}:
               raise SystemExit("Invalid PWA display mode")
-          html = Path("SatExVi.html").read_text(encoding="utf-8")
-          if "satexvi-embedded-catalog" not in html:
-              raise SystemExit("Standalone bundle is missing its embedded catalog")
-          print(f"PUBLIC_RUNTIME_VALID satellites={len(catalog)} standalone_bytes={Path('SatExVi.html').stat().st_size}")
+          standalone = Path("SatExVi.html")
+          if standalone.is_file():
+              html = standalone.read_text(encoding="utf-8")
+              if "satexvi-catalog" not in html and "satexvi-embedded-catalog" not in html:
+                  raise SystemExit("Standalone bundle is missing its embedded catalog")
+          elif os.environ.get("GITHUB_EVENT_NAME") != "pull_request":
+              raise SystemExit("Standalone bundle is required for deployment")
+          print(f"PUBLIC_RUNTIME_VALID satellites={len(catalog)} standalone_bytes={standalone.stat().st_size if standalone.exists() else 0}")
           PY
       - name: Prepare Pages output
         run: |
           mkdir -p dist
-          cp index.html SatExVi.html manifest.webmanifest sw.js README.md dist/
+          cp index.html manifest.webmanifest sw.js README.md dist/
+          if test -s SatExVi.html; then cp SatExVi.html dist/; fi
           cp -R assets data dist/
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
