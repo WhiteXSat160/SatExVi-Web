@@ -33,6 +33,8 @@ if service_changes_path.exists():
     service_changes = json.loads(service_changes_path.read_text(encoding="utf-8"))
     if not isinstance(service_changes, dict) or service_changes.get("schema_version") != 1:
         raise SystemExit("FAIL: invalid public service-change report schema")
+    if service_changes.get("status") not in {"ok", "unavailable"}:
+        raise SystemExit("FAIL: invalid public service-change report status")
     summary = service_changes.get("summary")
     items = service_changes.get("changes")
     if not isinstance(summary, dict) or not isinstance(items, list):
