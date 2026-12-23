@@ -191,4 +191,12 @@ assert.ok(registryContext.contract.searchable.includes("type"),
 assert.ok(!excludedFields.some(key => registryContext.contract.searchable.includes(key)),
   "Excluded identifiers and metadata must never be globally searchable");
 
-console.log("FRONTEND_HELPERS_OK csv_safety=6 search_cases=5 analytics_checks=4 field_contract=exact exclusions=17");
+const filterControlsLine = html.match(/const FILTER_CONTROLS=\[([^\]]+)\];/);
+assert.ok(filterControlsLine, "Workspace profile filter controls must be declared");
+const profileControlIds = [...filterControlsLine[1].matchAll(/"([^"]+)"/g)].map(match => match[1]);
+assert.ok(!profileControlIds.includes("language"), "Audio-language control must not be referenced by workspace profiles");
+for (const id of profileControlIds) {
+  assert.ok(html.includes(`id="${id}"`), `Workspace profile control ${id} must exist in the UI`);
+}
+
+console.log("FRONTEND_HELPERS_OK csv_safety=6 search_cases=5 analytics_checks=4 field_contract=exact exclusions=17 profile_controls=valid");
