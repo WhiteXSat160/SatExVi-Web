@@ -1,5 +1,5 @@
 /* SatExVi offline-first service worker */
-const SHELL_CACHE="satexvi-shell-v3";
+const SHELL_CACHE="satexvi-shell-v4";
 const DATA_CACHE="satexvi-data-v2";
 const SHELL=["./","./index.html","./manifest.webmanifest","./assets/satexvi-icon.svg"];
 const DATA=["./data/satellites.json","./data/quality.json","./data/service_changes.json"];
@@ -21,6 +21,7 @@ self.addEventListener("activate",event=>event.waitUntil((async()=>{const keys=aw
 self.addEventListener("fetch",event=>{const req=event.request;if(req.method!=="GET")return;const url=new URL(req.url);if(url.origin!==self.location.origin)return;
  const isData=DATA.some(path=>new URL(path,self.location.href).pathname===url.pathname);
  if(isData){event.respondWith((async()=>{const cache=await caches.open(DATA_CACHE);try{const fresh=await fetch(req);if(fresh.ok){await cache.put(req,fresh.clone());return fresh;}}catch(_){}return (await cache.match(req))||new Response("Offline dataset unavailable",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}});})());return;}
- event.respondWith((async()=>{const cache=await caches.open(SHELL_CACHE);const hit=await cache.match(req);const network=fetch(req).then(response=>{if(response.ok)cache.put(req,response.clone());return response;}).catch(()=>hit);return hit||network;})());
+ if(req.mode==="navigate"){event.respondWith((async()=>{const cache=await caches.open(SHELL_CACHE);try{const fresh=await fetch(req,{cache:"no-store"});if(fresh.ok){await cache.put(req,fresh.clone());return fresh;}}catch(_){}return (await cache.match(req))||(await cache.match("./index.html"))||new Response("SatExVi is offline and the app shell is not cached yet.",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}});})());return;}
+ event.respondWith((async()=>{const cache=await caches.open(SHELL_CACHE);const hit=await cache.match(req);if(hit)return hit;const fresh=await fetch(req);if(fresh.ok)await cache.put(req,fresh.clone());return fresh;})());
 });
 self.addEventListener("message",event=>{if(event.data==="SKIP_WAITING")self.skipWaiting();});
