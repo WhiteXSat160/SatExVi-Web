@@ -51,4 +51,89 @@ assert.equal(searchContext.testSearch(satellite, transponder, service, "orbit-7"
 assert.equal(searchContext.testSearch(satellite, transponder, service, "hidden-transponder-child"), false);
 assert.equal(searchContext.testSearch(satellite, transponder, service, "not-present"), false);
 
-console.log("FRONTEND_HELPERS_OK csv_safety=6 search_cases=5");
+assert.ok(html.includes("renderAnalytics(catalog)"), "Analytics must reuse the already-loaded catalog");
+assert.ok(!html.includes("async function loadAnalytics()"), "Analytics must not fetch and decompress the catalog a second time");
+assert.ok(html.includes("const pos=posLabel(s);"), "Orbital chart labels must use the canonical position formatter");
+assert.ok(html.includes("esc(label)"), "Chart labels must be HTML-escaped");
+assert.ok(html.includes("const fieldsByLevel={satellite:[],transponder:[],service:[]}"), "Registry fields must be grouped by object level");
+assert.ok(html.includes("collect(t,fieldsByLevel.transponder)") && html.includes("collect(c,fieldsByLevel.service)"), "Registry values must be collected only from matching object-level fields");
+assert.ok(html.includes("visibleTPsCache=new WeakMap()"), "Filtered transponders must have a per-render cache");
+assert.ok(html.includes("const cached=visibleTPsCache.get(s)"), "Repeated satellite filter passes must reuse visible transponders");
+assert.ok(html.includes("visibleTPsCache=new WeakMap();filtered=visibleSatellites()"), "Transponder cache must be reset for every render");
+assert.ok(html.includes("serviceCountCache=new WeakMap()") && html.includes("serviceCountCache.set(s,cached)"), "Total service counts must be cached for sorting and cards");
+
+const serviceHelpers = extract("function services(s)", "const typeClass");
+const serviceContext = { serviceCountCache: new WeakMap() };
+vm.runInNewContext(serviceHelpers + "\nglobalThis.countServices = services;", serviceContext);
+const serviceRecord = { transponders: [{ channels: [{}, {}] }, { channels: [{}] }] };
+assert.equal(serviceContext.countServices(serviceRecord), 3, "Service totals must be correct");
+serviceRecord.transponders.push({ channels: [{}, {}, {}] });
+assert.equal(serviceContext.countServices(serviceRecord), 3, "Cached totals must avoid repeated full-catalog counting");
+
+const passLevelSource = extract("function passLevel(", "function flattenSearchValues");
+const passLevelContext = {
+  advanced: [
+    { level: "satellite", key: "name", expected: "Orbit-7" },
+    { level: "service", key: "type", expected: "TV" },
+  ],
+  valueOf: (f, s, t, c) => ({ satellite: s, transponder: t, service: c }[f.level]?.[f.key]),
+  compareFilter: (f, value) => value === f.expected,
+};
+vm.runInNewContext(passLevelSource + ";globalThis.passLevel = passLevel;", passLevelContext);
+assert.equal(passLevelContext.passLevel("satellite", { name: "Orbit-7" }, null, null), true, "Satellite-level filters must ignore other levels");
+assert.equal(passLevelContext.passLevel("service", null, null, { type: "TV" }), true, "Service-level filters must match service fields");
+assert.equal(passLevelContext.passLevel("service", null, null, { type: "Radio" }), false, "Service-level filters must reject non-matching records");
+assert.ok(!passLevelSource.includes("advanced.filter"), "Advanced filtering must avoid allocating a filtered array for every record");
+
+const filterSource = extract("function visibleTPs(s)", "function visibleSatellites()");
+let channelPasses = 0;
+const filterContext = {
+  visibleTPsCache: new WeakMap(),
+  advanced: [],
+  activeQuery: "",
+  passLevel: () => true,
+  num: Number,
+  visibleChannels: (s, t) => { channelPasses++; return t.channels; },
+  queryMatch: () => false,
+  $: () => ({ value: "", checked: false }),
+};
+vm.runInNewContext(filterSource + "\nglobalThis.filterTPs = visibleTPs;", filterContext);
+const filterRecord = { transponders: [{ frequency: "11000", channels: [{}] }, { frequency: "12000", channels: [{}] }] };
+const firstFiltered = filterContext.filterTPs(filterRecord);
+const secondFiltered = filterContext.filterTPs(filterRecord);
+assert.equal(firstFiltered.length, 2, "Transponder filtering must preserve matching records");
+assert.equal(secondFiltered, firstFiltered, "Repeated filtering in one render must reuse the cached array");
+assert.equal(channelPasses, 2, "Service filters must run only once per transponder in a render");
+
+const rowSource = extract("function selectedRows()", "function exportCustom()");
+const satelliteA = { name: "Sat-A", transponders: [
+  { frequency: "11000", channels: [{ name: "A1" }, { name: "A2" }] },
+  { frequency: "12000", channels: [] },
+] };
+const satelliteB = { name: "Sat-B", transponders: [{ frequency: "13000", channels: [{ name: "B1" }] }] };
+const rowContext = {
+  filtered: [satelliteA, satelliteB],
+  visibleTPs: s => s.transponders,
+  visibleChannels: (s, t) => t.channels,
+  $: id => ({ value: id === "outputLevel" ? rowContext.level : "" }),
+  level: "service",
+};
+vm.runInNewContext(rowSource + "\nglobalThis.getRows = selectedRows;", rowContext);
+const serviceRows = rowContext.getRows();
+assert.equal(serviceRows.length, 3, "Service export must create exactly one row per actual service");
+assert.ok(serviceRows.every(row => row.c && row.c.name), "Service export must not create phantom rows for empty transponders");
+rowContext.level = "transponder";
+assert.equal(rowContext.getRows().length, 3, "Transponder export must include every matching transponder");
+rowContext.level = "satellite";
+assert.equal(rowContext.getRows().length, 2, "Satellite export must include one row per matching satellite");
+
+
+assert.ok(html.includes(".satname>div:last-child{min-width:0}") && html.includes("overflow-wrap:anywhere"), "Mobile satellite names must wrap without forcing horizontal overflow");
+
+const localization = extract("function localizeTree(", "function chartBar(");
+assert.ok(localization.includes("document.createTreeWalker"), "Localization must traverse text nodes");
+assert.ok(localization.includes("NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT"), "Localization must traverse elements and text nodes in one pass");
+assert.ok(!localization.includes("querySelectorAll"), "Localization must avoid a second full subtree traversal");
+assert.ok(localization.includes("translateNode(walker.currentNode)"), "Every discovered text node must be translated");
+
+console.log("FRONTEND_HELPERS_OK csv_safety=6 search_cases=5 analytics_checks=4");
