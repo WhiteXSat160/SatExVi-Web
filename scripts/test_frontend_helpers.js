@@ -59,6 +59,8 @@ assert.ok(!html.includes("id=\"language\"") && !html.includes("audioLanguages(c)
 assert.ok(!html.includes("<th>SID</th>") && !html.includes("c.sid||"), "SID must not be displayed");
 assert.ok(html.includes("id=\"themeToggle\"") && html.includes("function applyTheme(theme)"), "Light/dark theme toggle must exist");
 assert.ok(html.includes("function tableView(rows)") && html.includes("id=\"tableView\""), "Hybrid table/card view must exist");
+assert.ok(!html.includes("target=\"_blank\"") && !html.includes("linkFor(c.url)"), "Source and channel links must not be exposed in the UI");
+assert.ok(!html.includes("LyngSat ↗") && !html.includes("Data source:"), "External source branding must not appear in the product UI");
 
 assert.ok(html.includes("renderAnalytics(catalog)"), "Analytics must reuse the already-loaded catalog");
 assert.ok(!html.includes("async function loadAnalytics()"), "Analytics must not fetch and decompress the catalog a second time");
