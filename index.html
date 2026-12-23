@@ -615,10 +615,10 @@ function showBrowserFallback(){
   help.hidden=false;$("onboardBrowserHelpTitle").textContent="لینک داخل مرورگر داخلی باز شده است";
   $("onboardBrowserHelpText").textContent=android?"برای نصب مطمئن‌تر، «باز کردن در مرورگر» را بزن. اگر باز نشد، لینک را کپی کن و در Chrome یا مرورگر اصلی گوشی باز کن.":"از منوی مرورگر داخلی گزینه Open in Browser / باز کردن در مرورگر را انتخاب کن؛ یا لینک را کپی و در Safari یا مرورگر اصلی باز کن.";
   $("onboardInstallIntro").textContent="مرورگر داخلی بعضی پیام‌رسان‌ها نصب برنامه و افزودن میانبر را پشتیبانی نمی‌کند. ابتدا SatExVi را در مرورگر اصلی باز کن.";
- }else{
-  help.hidden=false;$("onboardBrowserHelpTitle").textContent="اگر نصب یا افزودن میانبر در گوشی مسدود است";
-  $("onboardBrowserHelpText").textContent="این محدودیت از تنظیمات گوشی یا مرورگر است و SatExVi نمی‌تواند آن را دور بزند. می‌توانی بدون نصب از کاتالوگ استفاده کنی؛ برای نصب، اجازه افزودن به صفحه اصلی را در تنظیمات گوشی بررسی کن.";
- }
+ }else if(android){
+  help.hidden=false;$("onboardBrowserHelpTitle").textContent="اگر افزودن میانبر در گوشی مسدود است";
+  $("onboardBrowserHelpText").textContent="این محدودیت ممکن است از تنظیمات گوشی یا لانچر باشد و SatExVi نمی‌تواند آن را دور بزند. می‌توانی بدون نصب از کاتالوگ استفاده کنی؛ برای نصب، اجازه افزودن به صفحه اصلی را در تنظیمات گوشی بررسی کن.";
+ }else{help.hidden=true;}
 }
 function configureInstallGuide(){
  const ua=navigator.userAgent||"",ios=/iPad|iPhone|iPod/.test(ua)&&!window.MSStream,android=/Android/i.test(ua),embedded=isEmbeddedBrowser();
