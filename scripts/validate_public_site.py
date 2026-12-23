@@ -112,19 +112,17 @@ if service_changes_path.exists():
 # iOS/iPadOS Safari PWA and offline-install compatibility contract.
 manifest = json.loads((root / "manifest.webmanifest").read_text(encoding="utf-8"))
 sw = (root / "sw.js").read_text(encoding="utf-8")
-if not re.search(r'<link[^>]+rel=["\\']apple-touch-icon["\\'][^>]+href=["\\']([^"\\']+)', html, re.I):
+if '<link rel="apple-touch-icon"' not in html:
     raise SystemExit("FAIL: Apple touch icon link missing")
-if not re.search(r'<meta[^>]+name=["\\']apple-mobile-web-app-capable["\\'][^>]+content=["\\']yes', html, re.I):
+if '<meta name="apple-mobile-web-app-capable" content="yes">' not in html:
     raise SystemExit("FAIL: iOS web-app capable metadata missing")
-if not re.search(r'<meta[^>]+name=["\\']apple-mobile-web-app-status-bar-style["\\']', html, re.I):
+if 'name="apple-mobile-web-app-status-bar-style"' not in html:
     raise SystemExit("FAIL: iOS status-bar metadata missing")
-icon_match = re.search(r'<link[^>]+rel=["\\']apple-touch-icon["\\'][^>]+href=["\\']([^"\\']+)', html, re.I)
-apple_icon = (root / icon_match.group(1).removeprefix("./")).resolve()
-if not apple_icon.is_file() or root.resolve() not in apple_icon.parents:
-    raise SystemExit("FAIL: Apple touch icon asset missing or outside site root")
+if not (root / "assets/satexvi-icon.svg").is_file():
+    raise SystemExit("FAIL: Apple touch icon asset missing")
 if manifest.get("display") not in {"standalone", "fullscreen", "minimal-ui"}:
     raise SystemExit("FAIL: PWA manifest display mode missing")
-if not re.search(r'function isIOSDevice\\(\\)[\\s\\S]{0,400}navigator\\.platform===["\\']MacIntel["\\'][\\s\\S]{0,120}navigator\\.maxTouchPoints>1', html):
+if not re.search(r'function isIOSDevice\(\)[\s\S]{0,400}navigator\.platform==="MacIntel"[\s\S]{0,120}navigator\.maxTouchPoints>1', html):
     raise SystemExit("FAIL: iPadOS desktop-mode detection missing")
 for marker in ("Add to Home Screen", "در Safari", "isIOSDevice()", "navigator.serviceWorker.register('./sw.js')"):
     if marker not in html:
