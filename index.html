@@ -211,6 +211,13 @@ html[dir="rtl"] .barfill{margin-left:auto}
 :root[data-theme="light"] .onboard-ready{background:#edf7f5}
 :root[data-theme="light"] .onboard-ready p{color:#42645d}
 
+/* Embedded-browser and install-restriction fallbacks */
+.onboard-help{margin-top:12px;padding:12px;border:1px solid #80633a;border-radius:11px;background:#302515;color:#f6dba7;font-size:11px;line-height:1.9}
+.onboard-help strong{display:block;color:#ffe8b8;font-size:12px;margin-bottom:4px}
+.onboard-actions .onboard-secondary{flex:1}
+:root[data-theme="light"] .onboard-help{background:#fff7e8;border-color:#ead3a5;color:#735624}
+:root[data-theme="light"] .onboard-help strong{color:#684714}
+
 </style>
 </head>
 <body>
@@ -233,9 +240,12 @@ html[dir="rtl"] .barfill{margin-left:auto}
     <div class="onboard-step"><b>۳</b><span>نصب را تأیید کن؛ سپس SatExVi را از آیکون صفحه اصلی اجرا کن.</span></div>
    </div>
   </div>
+  <div class="onboard-help" id="onboardBrowserHelp" hidden aria-live="polite"><strong id="onboardBrowserHelpTitle">برای نصب، مرورگر اصلی را باز کن</strong><span id="onboardBrowserHelpText"></span></div>
   <div class="onboard-actions">
    <button class="onboard-primary" id="onboardInstallButton" type="button" hidden>نصب SatExVi</button>
-   <button class="onboard-secondary" id="onboardContinue" type="button" hidden>ورود به کاتالوگ</button>
+   <button class="onboard-secondary" id="onboardOpenBrowser" type="button" hidden>باز کردن در مرورگر</button>
+   <button class="onboard-secondary" id="onboardCopyLink" type="button" hidden>کپی لینک</button>
+   <button class="onboard-secondary" id="onboardContinue" type="button" hidden>استفاده بدون نصب</button>
    <button class="onboard-secondary" id="onboardRetry" type="button" hidden>تلاش دوباره</button>
   </div>
   <p class="onboard-note" id="onboardNote">این مرحله فقط برای راهنمایی نصب است؛ اطلاعات پس از بارگذاری در حافظه آفلاین مرورگر نیز نگهداری می‌شوند.</p>
@@ -593,20 +603,38 @@ function finishLoadingUI(){
   $("onboardStatusText").textContent="اطلاعات آماده است";
  }
 }
+function isEmbeddedBrowser(){
+ const ua=navigator.userAgent||"";
+ return /; wv\)|\bwv\b|Telegram|Instagram|FBAN|FBAV|FB_IAB|WhatsApp|Line\//i.test(ua)||!!(window.TelegramWebviewProxy||window.ReactNativeWebView||window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.inAppBrowser);
+}
+function showBrowserFallback(){
+ const ua=navigator.userAgent||"",android=/Android/i.test(ua),embedded=isEmbeddedBrowser();
+ $("onboardOpenBrowser").hidden=!embedded;$("onboardCopyLink").hidden=!embedded;
+ const help=$("onboardBrowserHelp");
+ if(embedded){
+  help.hidden=false;$("onboardBrowserHelpTitle").textContent="لینک داخل مرورگر داخلی باز شده است";
+  $("onboardBrowserHelpText").textContent=android?"برای نصب مطمئن‌تر، «باز کردن در مرورگر» را بزن. اگر باز نشد، لینک را کپی کن و در Chrome یا مرورگر اصلی گوشی باز کن.":"از منوی مرورگر داخلی گزینه Open in Browser / باز کردن در مرورگر را انتخاب کن؛ یا لینک را کپی و در Safari یا مرورگر اصلی باز کن.";
+  $("onboardInstallIntro").textContent="مرورگر داخلی بعضی پیام‌رسان‌ها نصب برنامه و افزودن میانبر را پشتیبانی نمی‌کند. ابتدا SatExVi را در مرورگر اصلی باز کن.";
+ }else if(android){
+  help.hidden=false;$("onboardBrowserHelpTitle").textContent="اگر افزودن میانبر در گوشی مسدود است";
+  $("onboardBrowserHelpText").textContent="این محدودیت ممکن است از تنظیمات گوشی یا لانچر باشد و SatExVi نمی‌تواند آن را دور بزند. می‌توانی بدون نصب از کاتالوگ استفاده کنی؛ برای نصب، اجازه افزودن به صفحه اصلی را در تنظیمات گوشی بررسی کن.";
+ }else{help.hidden=true;}
+}
 function configureInstallGuide(){
- const ua=navigator.userAgent||"",ios=/iPad|iPhone|iPod/.test(ua)&&!window.MSStream,android=/Android/i.test(ua);
+ const ua=navigator.userAgent||"",ios=/iPad|iPhone|iPod/.test(ua)&&!window.MSStream,android=/Android/i.test(ua),embedded=isEmbeddedBrowser();
  const steps=$("onboardSteps");
  if(ios){
   $("onboardInstallIntro").textContent="در آیفون یا آیپد، نصب از منوی اشتراک‌گذاری Safari انجام می‌شود.";
   steps.innerHTML='<div class="onboard-step"><b>۱</b><span>این صفحه را در مرورگر Safari باز کن.</span></div><div class="onboard-step"><b>۲</b><span>دکمه اشتراک‌گذاری (مربع و فلش رو به بالا) را بزن.</span></div><div class="onboard-step"><b>۳</b><span>گزینه «Add to Home Screen» یا «افزودن به صفحه اصلی» را انتخاب و تأیید کن.</span></div>';
   $("onboardInstallButton").textContent="راهنمای نصب در Safari";
  }else if(android){
-  $("onboardInstallIntro").textContent="در Android، نصب مستقیم در صورت پشتیبانی مرورگر فعال می‌شود؛ در غیر این صورت از منوی Chrome استفاده کن.";
+  $("onboardInstallIntro").textContent=embedded?"این صفحه داخل مرورگر داخلی باز شده؛ برای نصب آن را در Chrome یا مرورگر اصلی باز کن.":"در Android، نصب مستقیم در صورت پشتیبانی مرورگر فعال می‌شود؛ در غیر این صورت از منوی Chrome استفاده کن.";
   $("onboardInstallButton").textContent=deferredInstallPrompt?"نصب SatExVi":"نمایش راهنمای نصب";
  }else{
   $("onboardInstallIntro").textContent="در رایانه، از آیکون نصب در نوار آدرس یا منوی مرورگر گزینه Install SatExVi را انتخاب کن.";
   $("onboardInstallButton").textContent=deferredInstallPrompt?"نصب SatExVi":"راهنمای نصب در مرورگر";
  }
+ showBrowserFallback();
 }
 function closeInstallGuide(){
  try{localStorage.setItem(GUIDE_KEY,"1");}catch(_){}
@@ -633,6 +661,23 @@ window.addEventListener("appinstalled",()=>{
  $("onboardInstall").hidden=true;$("onboardInstallButton").hidden=true;$("onboardContinue").hidden=false;
  $("onboardContinue").textContent="شروع استفاده";
 });
+async function copyAppLink(){
+ const url=location.href;
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);}else{const input=document.createElement("textarea");input.value=url;input.style.position="fixed";input.style.opacity="0";document.body.appendChild(input);input.select();const ok=document.execCommand("copy");input.remove();if(!ok)throw new Error("copy unavailable");}
+  $("onboardCopyLink").textContent="لینک کپی شد ✓";$("onboardBrowserHelpText").textContent="لینک SatExVi کپی شد؛ آن را در Chrome یا مرورگر اصلی گوشی جای‌گذاری و باز کن.";
+ }catch(_){$("onboardBrowserHelpText").textContent="کپی خودکار در این مرورگر پشتیبانی نمی‌شود. از منوی اشتراک‌گذاری مرورگر گزینه Copy link را انتخاب کن.";}
+}
+function openInExternalBrowser(){
+ const ua=navigator.userAgent||"",android=/Android/i.test(ua);
+ if(android){
+  const target=location.href.replace(/^https:\/\//i,"").replace(/^http:\/\//i,"");
+  location.href="intent://"+target+"#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end";
+ }else{
+  $("onboardBrowserHelpText").textContent="از منوی مرورگر داخلی گزینه «Open in Safari» یا «Open in Browser» را انتخاب کن. اگر نبود، لینک را کپی و در مرورگر اصلی باز کن.";
+ }
+}
+$("onboardCopyLink").addEventListener("click",copyAppLink);
+$("onboardOpenBrowser").addEventListener("click",openInExternalBrowser);
 $("onboardInstallButton").addEventListener("click",async()=>{
  if(deferredInstallPrompt){
   const promptEvent=deferredInstallPrompt;deferredInstallPrompt=null;
