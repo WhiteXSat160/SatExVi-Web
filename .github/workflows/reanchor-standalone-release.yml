@@ -31,7 +31,7 @@ jobs:
         run: |
           set -euo pipefail
           test -s SatExVi.html
-          grep -q 'satexvi-embedded-catalog' SatExVi.html
+          grep -Eq 'satexvi-catalog|satexvi-embedded-catalog' SatExVi.html
       - name: Recreate release tag on the cleaned main history
         env:
           GH_TOKEN: ${{ github.token }}
