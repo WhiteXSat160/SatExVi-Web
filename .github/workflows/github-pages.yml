@@ -12,6 +12,7 @@ on:
       - "data/**"
       - "README.md"
       - ".github/workflows/github-pages.yml"
+      - ".github/workflows/reanchor-standalone-release.yml"
   pull_request:
     branches: [main]
     paths:

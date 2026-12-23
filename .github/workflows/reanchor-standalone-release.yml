@@ -27,6 +27,7 @@ jobs:
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           ref: main
+          persist-credentials: false
       - name: Validate standalone bundle
         run: |
           set -euo pipefail
@@ -41,7 +42,8 @@ jobs:
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes
           else
-            git push origin ":refs/tags/$tag" || true
+            auth_header="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+            git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${auth_header}" push origin ":refs/tags/$tag" || true
           fi
           gh release create "$tag" SatExVi.html \
             --repo "$GITHUB_REPOSITORY" \
