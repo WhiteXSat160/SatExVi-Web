@@ -160,7 +160,7 @@ const registrySource = extract("const ALLOWED_FIELDS=", "function buildRegistry(
 const registryContext = {};
 vm.runInNewContext(
   registrySource +
-    "\\nglobalThis.contract = { fields: ALLOWED_FIELDS, searchable: [...SEARCH_ALLOWED], excluded: [...SEARCH_EXCLUDED], allowedField };",
+    "\nglobalThis.contract = { fields: ALLOWED_FIELDS, searchable: [...SEARCH_ALLOWED], excluded: [...SEARCH_EXCLUDED], allowedField };",
   registryContext
 );
 const fieldContract = JSON.parse(JSON.stringify(registryContext.contract.fields));
