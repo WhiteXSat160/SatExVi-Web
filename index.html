@@ -420,6 +420,7 @@ $("addFieldFilter").addEventListener("click",()=>{const f=registry.find(x=>x.id=
 function renderServiceChanges(report){
  const metrics=$("changeMetrics"),date=$("changesDate"),list=$("changeList");
  if(!report||report.schema_version!==1||!report.summary){metrics.innerHTML='<div class="changeempty">گزارش تغییرات هنوز منتشر نشده است.</div>';date.textContent="گزارش در دسترس نیست";list.innerHTML="";return;}
+ if(report.status==="unavailable"){metrics.innerHTML='<div class="changeempty">گزارش تغییرات هنوز برای این کاتالوگ تولید نشده است؛ شمارش‌ها پس از اجرای مقایسه روزانه نمایش داده می‌شوند.</div>';date.textContent="در انتظار اولین گزارش";list.innerHTML="";return;}
  const s=report.summary;
  const values=[["افزوده‌شده",s.added||0],["حذف‌شده",s.removed||0],["اصلاح‌شده",s.modified||0],["بدون تغییر",s.unchanged||0]];
  metrics.innerHTML=values.map(([label,value])=>'<div class="changemetric"><strong>'+Number(value).toLocaleString("fa-IR")+'</strong><span>'+label+'</span></div>').join("");
