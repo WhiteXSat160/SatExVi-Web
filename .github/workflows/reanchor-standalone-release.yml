@@ -1,0 +1,51 @@
+name: Re-anchor public standalone release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "SatExVi.html"
+      - ".github/workflows/reanchor-standalone-release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: satexvi-public-standalone-release
+  cancel-in-progress: false
+
+jobs:
+  reanchor:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Check out current public main
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: main
+      - name: Validate standalone bundle
+        run: |
+          set -euo pipefail
+          test -s SatExVi.html
+          grep -q 'satexvi-embedded-catalog' SatExVi.html
+      - name: Recreate release tag on the cleaned main history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="standalone-latest"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes
+          else
+            git push origin ":refs/tags/$tag" || true
+          fi
+          gh release create "$tag" SatExVi.html \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "SatExVi Standalone — Latest" \
+            --notes "Re-anchored to the cleaned public main history. This single-file offline-capable HTML app contains the current sanitized catalog." \
+            --latest
