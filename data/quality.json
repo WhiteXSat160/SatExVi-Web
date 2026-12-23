@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "published_at": "2026-12-23T22:35:44+00:00",
+  "published_at": "2026-12-23T22:42:21+00:00",
   "status": "warning",
   "summary": {
-    "satellites": 140,
-    "transponders": 3379,
-    "services": 14722,
-    "empty_transponders": 1522,
+    "satellites": 138,
+    "transponders": 3329,
+    "services": 14460,
+    "empty_transponders": 1495,
     "unknown_services": 3,
     "service_count_mismatches": 0,
     "missing_or_unparsed_satellites": 0,
@@ -17,32 +17,32 @@
   "counts": {
     "page_status": {
       "no_detail_page": 1,
-      "parsed": 139
+      "parsed": 137
     },
     "service_types": {
       "Data": 3,
-      "Feed": 51,
-      "Radio": 4281,
-      "TV": 10384,
+      "Feed": 48,
+      "Radio": 4103,
+      "TV": 10303,
       "unknown": 3
     },
     "access_statuses": {
-      "CLEAR_HD": 3791,
-      "CLEAR_SD": 8199,
-      "ENCRYPTED_NON_SUBSCRIBABLE": 2678,
-      "UNKNOWN": 54
+      "CLEAR_HD": 3646,
+      "CLEAR_SD": 8126,
+      "ENCRYPTED_NON_SUBSCRIBABLE": 2637,
+      "UNKNOWN": 51
     },
     "bands": {
       "C": 754,
       "Ka": 1,
-      "Ku": 2416,
+      "Ku": 2366,
       "L": 198,
       "S": 10
     },
     "systems": {
       "": 182,
-      "DVB-S": 483,
-      "DVB-S2": 2708,
+      "DVB-S": 478,
+      "DVB-S2": 2663,
       "DVB-S2X": 6
     }
   },

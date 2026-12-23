@@ -1,17 +1,3948 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T22:35:14Z",
+  "generated_at": "2026-12-23T22:41:49Z",
   "status": "ok",
   "summary": {
     "before_services": 14722,
-    "after_services": 14722,
+    "after_services": 14460,
     "added": 0,
-    "removed": 0,
+    "removed": 262,
     "modified": 0,
-    "unchanged": 14722,
-    "details_included": 0,
+    "unchanged": 14460,
+    "details_included": 262,
     "details_limit": 500,
     "details_truncated": false
   },
-  "changes": []
+  "changes": [
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "(feeds)",
+      "tp_frequency": "10770",
+      "service": {
+        "name": "(feeds)",
+        "type": "Feed",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "(feeds)",
+      "tp_frequency": "10770",
+      "service": {
+        "name": "(feeds)",
+        "type": "Feed",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Telefónica Servicios Audiovisuales promo",
+      "tp_frequency": "10770",
+      "service": {
+        "name": "Telefónica Servicios Audiovisuales promo",
+        "type": "TV",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "(ICRT feeds)",
+      "tp_frequency": "12092",
+      "service": {
+        "name": "(ICRT feeds)",
+        "type": "Feed",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "",
+        "format": "",
+        "encryption": "BISS"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Telefónica Servicios Audiovisuales promo",
+      "tp_frequency": "12092",
+      "service": {
+        "name": "Telefónica Servicios Audiovisuales promo",
+        "type": "TV",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "[NOS test card]",
+      "tp_frequency": "12437",
+      "service": {
+        "name": "[NOS test card]",
+        "type": "TV",
+        "provider_name": "Nos",
+        "compression": "MPEG-2",
+        "format": "SD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Sharjah Radio",
+      "tp_frequency": "12132",
+      "service": {
+        "name": "Sharjah Radio",
+        "type": "Radio",
+        "provider_name": "ASBU Bouquet",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RQP Bolivia",
+      "tp_frequency": "12052",
+      "service": {
+        "name": "RQP Bolivia",
+        "type": "Radio",
+        "provider_name": "SES",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Radio Panorama",
+      "tp_frequency": "12108",
+      "service": {
+        "name": "Radio Panorama",
+        "type": "Radio",
+        "provider_name": "",
+        "compression": "",
+        "format": "",
+        "encryption": "BISS"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Aragón Radio Huesca",
+      "tp_frequency": "11330",
+      "service": {
+        "name": "Aragón Radio Huesca",
+        "type": "Radio",
+        "provider_name": "Aragón TV",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Aragón Radio Huesca",
+      "tp_frequency": "11515",
+      "service": {
+        "name": "Aragón Radio Huesca",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Aragón Radio Teruel",
+      "tp_frequency": "11330",
+      "service": {
+        "name": "Aragón Radio Teruel",
+        "type": "Radio",
+        "provider_name": "Aragón TV",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Aragón Radio Teruel",
+      "tp_frequency": "11515",
+      "service": {
+        "name": "Aragón Radio Teruel",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Aragón Radio Zaragoza",
+      "tp_frequency": "11330",
+      "service": {
+        "name": "Aragón Radio Zaragoza",
+        "type": "Radio",
+        "provider_name": "Aragón TV",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Aragón Radio Zaragoza",
+      "tp_frequency": "11515",
+      "service": {
+        "name": "Aragón Radio Zaragoza",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Bom Radio",
+      "tp_frequency": "10914",
+      "service": {
+        "name": "Bom Radio",
+        "type": "Radio",
+        "provider_name": "",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "COPE",
+      "tp_frequency": "11515",
+      "service": {
+        "name": "COPE",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "COPE",
+      "tp_frequency": "11515",
+      "service": {
+        "name": "COPE",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Cadena 100",
+      "tp_frequency": "11515",
+      "service": {
+        "name": "Cadena 100",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Canal Extremadura Radio",
+      "tp_frequency": "11515",
+      "service": {
+        "name": "Canal Extremadura Radio",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Es Radio",
+      "tp_frequency": "11515",
+      "service": {
+        "name": "Es Radio",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Europa FM (Spain)",
+      "tp_frequency": "11515",
+      "service": {
+        "name": "Europa FM (Spain)",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Hit FM (Spain)",
+      "tp_frequency": "11515",
+      "service": {
+        "name": "Hit FM (Spain)",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Kiss FM (Spain)",
+      "tp_frequency": "11515",
+      "service": {
+        "name": "Kiss FM (Spain)",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "MegaStar FM",
+      "tp_frequency": "11515",
+      "service": {
+        "name": "MegaStar FM",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "NorteRadio",
+      "tp_frequency": "12608",
+      "service": {
+        "name": "NorteRadio",
+        "type": "Radio",
+        "provider_name": "",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Onda Cero",
+      "tp_frequency": "11515",
+      "service": {
+        "name": "Onda Cero",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 3",
+      "tp_frequency": "11222",
+      "service": {
+        "name": "RNE Radio 3",
+        "type": "Radio",
+        "provider_name": "RTVE",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 3",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio 3",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 3",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio 3",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 3",
+      "tp_frequency": "11675",
+      "service": {
+        "name": "RNE Radio 3",
+        "type": "Radio",
+        "provider_name": "RTVE",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Ràdio 4",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Ràdio 4",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Ràdio 4",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Ràdio 4",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Andalucia",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio 5 Andalucia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Andalucia",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio 5 Andalucia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Andalucia",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio 5 Andalucia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Andalucia",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio 5 Andalucia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Andalucia",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio 5 Andalucia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Andalucia",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio 5 Andalucia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Andalucia",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio 5 Andalucia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Andalucia",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio 5 Andalucia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Aragón",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio 5 Aragón",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Aragón",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio 5 Aragón",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Aragón",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio 5 Aragón",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Asturias",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio 5 Asturias",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Asturias",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio 5 Asturias",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Asturias",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio 5 Asturias",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Cantabria",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio 5 Cantabria",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Cantabria",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio 5 Cantabria",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Cantabria",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio 5 Cantabria",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Castilla La Mancha",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio 5 Castilla La Mancha",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Castilla La Mancha",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio 5 Castilla La Mancha",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Castilla La Mancha",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio 5 Castilla La Mancha",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Castilla La Mancha",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio 5 Castilla La Mancha",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Castilla y León",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio 5 Castilla y León",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Castilla y León",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio 5 Castilla y León",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Castilla y León",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio 5 Castilla y León",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Castilla y León",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio 5 Castilla y León",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Castilla y León",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio 5 Castilla y León",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Castilla y León",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio 5 Castilla y León",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Castilla y León",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio 5 Castilla y León",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Castilla y León",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio 5 Castilla y León",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Castilla y León",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio 5 Castilla y León",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Cataluña",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio 5 Cataluña",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Cataluña",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio 5 Cataluña",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Cataluña",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio 5 Cataluña",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Cataluña",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio 5 Cataluña",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Extremadura",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio 5 Extremadura",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Extremadura",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio 5 Extremadura",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Galicia",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio 5 Galicia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Galicia",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio 5 Galicia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Galicia",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio 5 Galicia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Galicia",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio 5 Galicia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Galicia",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio 5 Galicia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Galicia",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio 5 Galicia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Islas Baleares",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio 5 Islas Baleares",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 La Rioja",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio 5 La Rioja",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Madrid",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio 5 Madrid",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Murcia",
+      "tp_frequency": "11222",
+      "service": {
+        "name": "RNE Radio 5 Murcia",
+        "type": "Radio",
+        "provider_name": "RTVE",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Murcia",
+      "tp_frequency": "11222",
+      "service": {
+        "name": "RNE Radio 5 Murcia",
+        "type": "Radio",
+        "provider_name": "RTVE",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Murcia",
+      "tp_frequency": "11222",
+      "service": {
+        "name": "RNE Radio 5 Murcia",
+        "type": "Radio",
+        "provider_name": "RTVE",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Murcia",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio 5 Murcia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Murcia",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio 5 Murcia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Navarra",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio 5 Navarra",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 País Vasco",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio 5 País Vasco",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Salamanca",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio 5 Salamanca",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5 Tenerife",
+      "tp_frequency": "11675",
+      "service": {
+        "name": "RNE Radio 5 Tenerife",
+        "type": "Radio",
+        "provider_name": "RTVE",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio 5",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio 5",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio 5",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Clásica",
+      "tp_frequency": "11222",
+      "service": {
+        "name": "RNE Radio Clásica",
+        "type": "Radio",
+        "provider_name": "RTVE",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Clásica",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio Clásica",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Clásica",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio Clásica",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Clásica",
+      "tp_frequency": "11675",
+      "service": {
+        "name": "RNE Radio Clásica",
+        "type": "Radio",
+        "provider_name": "RTVE",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Andalucia",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio Nacional Andalucia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Andalucia",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio Nacional Andalucia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Andalucia",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio Nacional Andalucia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Andalucia",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio Nacional Andalucia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Andalucia",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio Nacional Andalucia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Andalucia",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio Nacional Andalucia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Andalucia",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio Nacional Andalucia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Andalucia",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio Nacional Andalucia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Aragón",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio Nacional Aragón",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Aragón",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio Nacional Aragón",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Aragón",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio Nacional Aragón",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Asturias",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio Nacional Asturias",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Asturias",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio Nacional Asturias",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Cantabria",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio Nacional Cantabria",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Cantabria",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio Nacional Cantabria",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Cantabria",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio Nacional Cantabria",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Castilla La Mancha",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio Nacional Castilla La Mancha",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Castilla La Mancha",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio Nacional Castilla La Mancha",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Castilla La Mancha",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio Nacional Castilla La Mancha",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Castilla La Mancha",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio Nacional Castilla La Mancha",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Castilla y León",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio Nacional Castilla y León",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Castilla y León",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio Nacional Castilla y León",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Castilla y León",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio Nacional Castilla y León",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Castilla y León",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio Nacional Castilla y León",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Castilla y León",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio Nacional Castilla y León",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Castilla y León",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio Nacional Castilla y León",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Castilla y León",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio Nacional Castilla y León",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Castilla y León",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio Nacional Castilla y León",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Castilla y León",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio Nacional Castilla y León",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Castilla y León",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio Nacional Castilla y León",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Cataluña",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio Nacional Cataluña",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Cataluña",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio Nacional Cataluña",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Cataluña",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio Nacional Cataluña",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Cataluña",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio Nacional Cataluña",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Extremadura",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio Nacional Extremadura",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Extremadura",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio Nacional Extremadura",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Galicia",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio Nacional Galicia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Galicia",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio Nacional Galicia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Galicia",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio Nacional Galicia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Galicia",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio Nacional Galicia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Galicia",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio Nacional Galicia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Galicia",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio Nacional Galicia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Islas Baleares",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio Nacional Islas Baleares",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional La Rioja",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio Nacional La Rioja",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Madrid",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio Nacional Madrid",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Murcia",
+      "tp_frequency": "11222",
+      "service": {
+        "name": "RNE Radio Nacional Murcia",
+        "type": "Radio",
+        "provider_name": "RTVE",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Murcia",
+      "tp_frequency": "11222",
+      "service": {
+        "name": "RNE Radio Nacional Murcia",
+        "type": "Radio",
+        "provider_name": "RTVE",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Murcia",
+      "tp_frequency": "11222",
+      "service": {
+        "name": "RNE Radio Nacional Murcia",
+        "type": "Radio",
+        "provider_name": "RTVE",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Murcia",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio Nacional Murcia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Murcia",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio Nacional Murcia",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Navarra",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio Nacional Navarra",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional País Vasco",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio Nacional País Vasco",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Salamanca",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio Nacional Salamanca",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional Tenerife",
+      "tp_frequency": "11675",
+      "service": {
+        "name": "RNE Radio Nacional Tenerife",
+        "type": "Radio",
+        "provider_name": "RTVE",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional",
+      "tp_frequency": "11302",
+      "service": {
+        "name": "RNE Radio Nacional",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional",
+      "tp_frequency": "11382",
+      "service": {
+        "name": "RNE Radio Nacional",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RNE Radio Nacional",
+      "tp_frequency": "12052",
+      "service": {
+        "name": "RNE Radio Nacional",
+        "type": "Radio",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Radio C-LM Albacete",
+      "tp_frequency": "11491",
+      "service": {
+        "name": "Radio C-LM Albacete",
+        "type": "Radio",
+        "provider_name": "Telecom CLM",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Radio C-LM Ciudad Real",
+      "tp_frequency": "11491",
+      "service": {
+        "name": "Radio C-LM Ciudad Real",
+        "type": "Radio",
+        "provider_name": "Telecom CLM",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Radio C-LM Cuenca",
+      "tp_frequency": "11491",
+      "service": {
+        "name": "Radio C-LM Cuenca",
+        "type": "Radio",
+        "provider_name": "Telecom CLM",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Radio C-LM Guadalajara",
+      "tp_frequency": "11491",
+      "service": {
+        "name": "Radio C-LM Guadalajara",
+        "type": "Radio",
+        "provider_name": "Telecom CLM",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Radio C-LM Talavera",
+      "tp_frequency": "11491",
+      "service": {
+        "name": "Radio C-LM Talavera",
+        "type": "Radio",
+        "provider_name": "Telecom CLM",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Radio C-LM Toledo",
+      "tp_frequency": "11491",
+      "service": {
+        "name": "Radio C-LM Toledo",
+        "type": "Radio",
+        "provider_name": "Telecom CLM",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Radio Exterior",
+      "tp_frequency": "12052",
+      "service": {
+        "name": "Radio Exterior",
+        "type": "Radio",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Radio Galega Música",
+      "tp_frequency": "12052",
+      "service": {
+        "name": "Radio Galega Música",
+        "type": "Radio",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Radio Galega",
+      "tp_frequency": "12052",
+      "service": {
+        "name": "Radio Galega",
+        "type": "Radio",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Radio Voz",
+      "tp_frequency": "11515",
+      "service": {
+        "name": "Radio Voz",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Rock FM (Spain)",
+      "tp_frequency": "11515",
+      "service": {
+        "name": "Rock FM (Spain)",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RFI Español",
+      "tp_frequency": "12092",
+      "service": {
+        "name": "RFI Español",
+        "type": "Radio",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RFI Français",
+      "tp_frequency": "12092",
+      "service": {
+        "name": "RFI Français",
+        "type": "Radio",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RFI Latine",
+      "tp_frequency": "12092",
+      "service": {
+        "name": "RFI Latine",
+        "type": "Radio",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Radio María España",
+      "tp_frequency": "11515",
+      "service": {
+        "name": "Radio María España",
+        "type": "Radio",
+        "provider_name": "Cellnex",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Radio Mars",
+      "tp_frequency": "11695",
+      "service": {
+        "name": "Radio Mars",
+        "type": "Radio",
+        "provider_name": "",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Holy Quran Radio (Oman)",
+      "tp_frequency": "12132",
+      "service": {
+        "name": "Holy Quran Radio (Oman)",
+        "type": "Radio",
+        "provider_name": "ASBU Bouquet",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Radio Oman FM",
+      "tp_frequency": "12132",
+      "service": {
+        "name": "Radio Oman FM",
+        "type": "Radio",
+        "provider_name": "ASBU Bouquet",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Radio Oman",
+      "tp_frequency": "12132",
+      "service": {
+        "name": "Radio Oman",
+        "type": "Radio",
+        "provider_name": "ASBU Bouquet",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Cadena Radio Visión",
+      "tp_frequency": "12092",
+      "service": {
+        "name": "Cadena Radio Visión",
+        "type": "Radio",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RTP África",
+      "tp_frequency": "12519",
+      "service": {
+        "name": "RTP África",
+        "type": "Radio",
+        "provider_name": "",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RTP Antena 1 Açores",
+      "tp_frequency": "12519",
+      "service": {
+        "name": "RTP Antena 1 Açores",
+        "type": "Radio",
+        "provider_name": "",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RTP Antena 1 Madeira",
+      "tp_frequency": "12519",
+      "service": {
+        "name": "RTP Antena 1 Madeira",
+        "type": "Radio",
+        "provider_name": "",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RTP Antena 1",
+      "tp_frequency": "12519",
+      "service": {
+        "name": "RTP Antena 1",
+        "type": "Radio",
+        "provider_name": "",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RTP Antena 1",
+      "tp_frequency": "12519",
+      "service": {
+        "name": "RTP Antena 1",
+        "type": "Radio",
+        "provider_name": "",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RTP Antena 2",
+      "tp_frequency": "12519",
+      "service": {
+        "name": "RTP Antena 2",
+        "type": "Radio",
+        "provider_name": "",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RTP Antena 3 Madeira",
+      "tp_frequency": "12519",
+      "service": {
+        "name": "RTP Antena 3 Madeira",
+        "type": "Radio",
+        "provider_name": "",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RTP Antena 3",
+      "tp_frequency": "12519",
+      "service": {
+        "name": "RTP Antena 3",
+        "type": "Radio",
+        "provider_name": "",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "TSF Nacional",
+      "tp_frequency": "12437",
+      "service": {
+        "name": "TSF Nacional",
+        "type": "Radio",
+        "provider_name": "Nos",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Holly Quran Radio",
+      "tp_frequency": "12132",
+      "service": {
+        "name": "Holly Quran Radio",
+        "type": "Radio",
+        "provider_name": "ASBU Bouquet",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Jeddah Radio",
+      "tp_frequency": "12132",
+      "service": {
+        "name": "Jeddah Radio",
+        "type": "Radio",
+        "provider_name": "ASBU Bouquet",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Riyadh Radio",
+      "tp_frequency": "12132",
+      "service": {
+        "name": "Riyadh Radio",
+        "type": "Radio",
+        "provider_name": "ASBU Bouquet",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Saudia Radio",
+      "tp_frequency": "12132",
+      "service": {
+        "name": "Saudia Radio",
+        "type": "Radio",
+        "provider_name": "ASBU Bouquet",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Radio Vaticana Europa",
+      "tp_frequency": "12092",
+      "service": {
+        "name": "Radio Vaticana Europa",
+        "type": "Radio",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Sharjah TV",
+      "tp_frequency": "12132",
+      "service": {
+        "name": "Sharjah TV",
+        "type": "TV",
+        "provider_name": "ASBU Bouquet",
+        "compression": "MPEG-2",
+        "format": "SD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Zap Viva Internacional",
+      "tp_frequency": "12399",
+      "service": {
+        "name": "Zap Viva Internacional",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": "Nagravision"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Canal 7 Santiago del Estero",
+      "tp_frequency": "12108",
+      "service": {
+        "name": "Canal 7 Santiago del Estero",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": "BISS"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Canal Luz",
+      "tp_frequency": "12076",
+      "service": {
+        "name": "Canal Luz",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Bolivisión",
+      "tp_frequency": "12052",
+      "service": {
+        "name": "Bolivisión",
+        "type": "TV",
+        "provider_name": "SES",
+        "compression": "HEVC",
+        "format": "HD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Record News",
+      "tp_frequency": "10770",
+      "service": {
+        "name": "Record News",
+        "type": "TV",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "MPEG-2",
+        "format": "SD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Record TV Europa",
+      "tp_frequency": "10770",
+      "service": {
+        "name": "Record TV Europa",
+        "type": "TV",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Record TV Europa",
+      "tp_frequency": "12130",
+      "service": {
+        "name": "Record TV Europa",
+        "type": "TV",
+        "provider_name": "Meo",
+        "compression": "MPEG-4",
+        "format": "SD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "DW Español",
+      "tp_frequency": "12052",
+      "service": {
+        "name": "DW Español",
+        "type": "TV",
+        "provider_name": "SES",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Sophia TV Español",
+      "tp_frequency": "12052",
+      "service": {
+        "name": "Sophia TV Español",
+        "type": "TV",
+        "provider_name": "SES",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Antena 3 Internacional",
+      "tp_frequency": "12092",
+      "service": {
+        "name": "Antena 3 Internacional",
+        "type": "TV",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": "PowerVu"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Aragón TV",
+      "tp_frequency": "11330",
+      "service": {
+        "name": "Aragón TV",
+        "type": "TV",
+        "provider_name": "Aragón TV",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Atreseries",
+      "tp_frequency": "12092",
+      "service": {
+        "name": "Atreseries",
+        "type": "TV",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "MPEG-4",
+        "format": "SD",
+        "encryption": "PowerVu"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Bom Cine",
+      "tp_frequency": "10914",
+      "service": {
+        "name": "Bom Cine",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "CMM TV",
+      "tp_frequency": "11491",
+      "service": {
+        "name": "CMM TV",
+        "type": "TV",
+        "provider_name": "Telecom CLM",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Canal 24 Horas",
+      "tp_frequency": "12052",
+      "service": {
+        "name": "Canal 24 Horas",
+        "type": "TV",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "MPEG-2",
+        "format": "SD",
+        "encryption": "KeyFly"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Canal Parlamento",
+      "tp_frequency": "10770",
+      "service": {
+        "name": "Canal Parlamento",
+        "type": "TV",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "MPEG-2",
+        "format": "SD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Clan",
+      "tp_frequency": "12052",
+      "service": {
+        "name": "Clan",
+        "type": "TV",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": "KeyFly"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Hola! TV América Latina",
+      "tp_frequency": "12092",
+      "service": {
+        "name": "Hola! TV América Latina",
+        "type": "TV",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": "PowerVu"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "NorteVisión",
+      "tp_frequency": "12608",
+      "service": {
+        "name": "NorteVisión",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Star",
+      "tp_frequency": "12052",
+      "service": {
+        "name": "Star",
+        "type": "TV",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": "KeyFly"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "TV de Galicia",
+      "tp_frequency": "12052",
+      "service": {
+        "name": "TV de Galicia",
+        "type": "TV",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "MPEG-2",
+        "format": "SD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "TVE Internacional América",
+      "tp_frequency": "12052",
+      "service": {
+        "name": "TVE Internacional América",
+        "type": "TV",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "MPEG-4",
+        "format": "SD",
+        "encryption": "KeyFly"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "TVE Internacional América",
+      "tp_frequency": "12052",
+      "service": {
+        "name": "TVE Internacional América",
+        "type": "TV",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "MPEG-2",
+        "format": "SD",
+        "encryption": "KeyFly"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Eurosport 1",
+      "tp_frequency": "12399",
+      "service": {
+        "name": "Eurosport 1",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": "Nagravision"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "TV5Monde Europe",
+      "tp_frequency": "12399",
+      "service": {
+        "name": "TV5Monde Europe",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "SD",
+        "encryption": "Nagravision"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Trace Urban",
+      "tp_frequency": "12399",
+      "service": {
+        "name": "Trace Urban",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "SD",
+        "encryption": "Nagravision"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Bayyinat TV",
+      "tp_frequency": "10944",
+      "service": {
+        "name": "Bayyinat TV",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Hadi TV 3",
+      "tp_frequency": "10944",
+      "service": {
+        "name": "Hadi TV 3",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "SD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Hispan TV",
+      "tp_frequency": "10944",
+      "service": {
+        "name": "Hispan TV",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "SD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Hispan TV",
+      "tp_frequency": "12052",
+      "service": {
+        "name": "Hispan TV",
+        "type": "TV",
+        "provider_name": "SES",
+        "compression": "",
+        "format": "HD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Press TV",
+      "tp_frequency": "10944",
+      "service": {
+        "name": "Press TV",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Parole di Vita",
+      "tp_frequency": "12052",
+      "service": {
+        "name": "Parole di Vita",
+        "type": "TV",
+        "provider_name": "SES",
+        "compression": "MPEG-4",
+        "format": "SD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "KTV 1",
+      "tp_frequency": "12132",
+      "service": {
+        "name": "KTV 1",
+        "type": "TV",
+        "provider_name": "ASBU Bouquet",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "KTV Al-Akhbar",
+      "tp_frequency": "12132",
+      "service": {
+        "name": "KTV Al-Akhbar",
+        "type": "TV",
+        "provider_name": "ASBU Bouquet",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Alwatania TV",
+      "tp_frequency": "12132",
+      "service": {
+        "name": "Alwatania TV",
+        "type": "TV",
+        "provider_name": "ASBU Bouquet",
+        "compression": "MPEG-2",
+        "format": "SD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Oman TV",
+      "tp_frequency": "12132",
+      "service": {
+        "name": "Oman TV",
+        "type": "TV",
+        "provider_name": "ASBU Bouquet",
+        "compression": "MPEG-2",
+        "format": "SD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Palestine TV",
+      "tp_frequency": "12132",
+      "service": {
+        "name": "Palestine TV",
+        "type": "TV",
+        "provider_name": "ASBU Bouquet",
+        "compression": "MPEG-2",
+        "format": "SD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Canal Nos",
+      "tp_frequency": "12399",
+      "service": {
+        "name": "Canal Nos",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "SD",
+        "encryption": "Nagravision"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Casa e Cozinha",
+      "tp_frequency": "12399",
+      "service": {
+        "name": "Casa e Cozinha",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": "Nagravision"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Kuriakos TV",
+      "tp_frequency": "12437",
+      "service": {
+        "name": "Kuriakos TV",
+        "type": "TV",
+        "provider_name": "Nos",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RTP Notícias",
+      "tp_frequency": "10770",
+      "service": {
+        "name": "RTP Notícias",
+        "type": "TV",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "MPEG-4",
+        "format": "SD",
+        "encryption": "BISS 1"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "SIC K",
+      "tp_frequency": "12399",
+      "service": {
+        "name": "SIC K",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "SD",
+        "encryption": "Nagravision"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Sport TV +",
+      "tp_frequency": "12399",
+      "service": {
+        "name": "Sport TV +",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "SD",
+        "encryption": "Nagravision"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Sporting TV",
+      "tp_frequency": "12399",
+      "service": {
+        "name": "Sporting TV",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "SD",
+        "encryption": "Nagravision"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "TVCine Edition",
+      "tp_frequency": "12399",
+      "service": {
+        "name": "TVCine Edition",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": "Nagravision"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "TVCine Emotion",
+      "tp_frequency": "12399",
+      "service": {
+        "name": "TVCine Emotion",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": "Nagravision"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "TVI Reality",
+      "tp_frequency": "12399",
+      "service": {
+        "name": "TVI Reality",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "SD",
+        "encryption": "Nagravision"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Quran TV (Saudi Arabia)",
+      "tp_frequency": "12132",
+      "service": {
+        "name": "Quran TV (Saudi Arabia)",
+        "type": "TV",
+        "provider_name": "ASBU Bouquet",
+        "compression": "MPEG-2",
+        "format": "SD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Saudi TV",
+      "tp_frequency": "12132",
+      "service": {
+        "name": "Saudi TV",
+        "type": "TV",
+        "provider_name": "ASBU Bouquet",
+        "compression": "MPEG-2",
+        "format": "SD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Sunna TV (Saudi Arabia)",
+      "tp_frequency": "12132",
+      "service": {
+        "name": "Sunna TV (Saudi Arabia)",
+        "type": "TV",
+        "provider_name": "ASBU Bouquet",
+        "compression": "MPEG-2",
+        "format": "SD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Sudan TV",
+      "tp_frequency": "12132",
+      "service": {
+        "name": "Sudan TV",
+        "type": "TV",
+        "provider_name": "ASBU Bouquet",
+        "compression": "MPEG-2",
+        "format": "SD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Supreme Master TV",
+      "tp_frequency": "12092",
+      "service": {
+        "name": "Supreme Master TV",
+        "type": "TV",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "MPEG-4",
+        "format": "SD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "DAZN 1 Portugal",
+      "tp_frequency": "12399",
+      "service": {
+        "name": "DAZN 1 Portugal",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": "Nagravision"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "DAZN 2 Portugal",
+      "tp_frequency": "12399",
+      "service": {
+        "name": "DAZN 2 Portugal",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": "Nagravision"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "DAZN 3 Portugal",
+      "tp_frequency": "12399",
+      "service": {
+        "name": "DAZN 3 Portugal",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": "Nagravision"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "DAZN 4 Portugal",
+      "tp_frequency": "12399",
+      "service": {
+        "name": "DAZN 4 Portugal",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": "Nagravision"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "DAZN 5 Portugal",
+      "tp_frequency": "12399",
+      "service": {
+        "name": "DAZN 5 Portugal",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": "Nagravision"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "God TV United Kingdom",
+      "tp_frequency": "10770",
+      "service": {
+        "name": "God TV United Kingdom",
+        "type": "TV",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "MPEG-2",
+        "format": "SD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "MTA 1 World",
+      "tp_frequency": "12052",
+      "service": {
+        "name": "MTA 1 World",
+        "type": "TV",
+        "provider_name": "SES",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "24 Kitchen Portugal",
+      "tp_frequency": "12399",
+      "service": {
+        "name": "24 Kitchen Portugal",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": "Nagravision"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "AXN Movies",
+      "tp_frequency": "12399",
+      "service": {
+        "name": "AXN Movies",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": "Nagravision"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "AXN White Portugal",
+      "tp_frequency": "12399",
+      "service": {
+        "name": "AXN White Portugal",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": "Nagravision"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Daystar TV Español",
+      "tp_frequency": "12052",
+      "service": {
+        "name": "Daystar TV Español",
+        "type": "TV",
+        "provider_name": "SES",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "E! Europe",
+      "tp_frequency": "12399",
+      "service": {
+        "name": "E! Europe",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "SD",
+        "encryption": "Nagravision"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Investigation Discovery Europe",
+      "tp_frequency": "12399",
+      "service": {
+        "name": "Investigation Discovery Europe",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": "Nagravision"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "MTV Portugal",
+      "tp_frequency": "12399",
+      "service": {
+        "name": "MTV Portugal",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "SD",
+        "encryption": "Nagravision"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "National Geographic Wild Europe",
+      "tp_frequency": "12399",
+      "service": {
+        "name": "National Geographic Wild Europe",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "SD",
+        "encryption": "Nagravision"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "RTVi",
+      "tp_frequency": "10938",
+      "service": {
+        "name": "RTVi",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "SD",
+        "encryption": "BISS 1"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "SBN Domestic",
+      "tp_frequency": "12052",
+      "service": {
+        "name": "SBN Domestic",
+        "type": "TV",
+        "provider_name": "SES",
+        "compression": "",
+        "format": "",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "SBN International",
+      "tp_frequency": "10770",
+      "service": {
+        "name": "SBN International",
+        "type": "TV",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "MPEG-2",
+        "format": "SD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "SciFi Portugal",
+      "tp_frequency": "12399",
+      "service": {
+        "name": "SciFi Portugal",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "SD",
+        "encryption": "Nagravision"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Star Crime Portugal",
+      "tp_frequency": "12399",
+      "service": {
+        "name": "Star Crime Portugal",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": "Nagravision"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Star Life Portugal",
+      "tp_frequency": "12399",
+      "service": {
+        "name": "Star Life Portugal",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": "Nagravision"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "TLC Portugal",
+      "tp_frequency": "12399",
+      "service": {
+        "name": "TLC Portugal",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "SD",
+        "encryption": "Nagravision"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Travel Channel Europe",
+      "tp_frequency": "12399",
+      "service": {
+        "name": "Travel Channel Europe",
+        "type": "TV",
+        "provider_name": "",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": "Nagravision"
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Vatican Media",
+      "tp_frequency": "12092",
+      "service": {
+        "name": "Vatican Media",
+        "type": "TV",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "MPEG-4",
+        "format": "HD",
+        "encryption": ""
+      }
+    },
+    {
+      "change": "removed",
+      "satellite": "30.",
+      "position": "0.8°W",
+      "service_name": "Telesur (Venezuela)",
+      "tp_frequency": "10770",
+      "service": {
+        "name": "Telesur (Venezuela)",
+        "type": "TV",
+        "provider_name": "Telefónica Servicios Audiovisuales",
+        "compression": "MPEG-2",
+        "format": "HD",
+        "encryption": ""
+      }
+    }
+  ]
 }
