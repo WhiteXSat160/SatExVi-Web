@@ -434,13 +434,16 @@ function renderSavedQualityReport(report){
 function updateQualityPanel(){
  renderSavedQualityReport(qualityReport);
  const types={TV:0,Radio:0,Feed:0,Data:0,unknown:0},pages={},unknown=[],noDetail=[];
- let tpCount=0,serviceCount=0,missingUrls=0,emptyTps=0;
- catalog.forEach(s=>{const ps=s.page_status||"unknown";pages[ps]=(pages[ps]||0)+1;if(ps!=="parsed"&&ps!=="no_detail_page"){}if(ps==="no_detail_page")noDetail.push(s.name||"Unnamed satellite");(s.transponders||[]).forEach(t=>{tpCount++;const channels=Array.isArray(t.channels)?t.channels:[];if(!channels.length)emptyTps++;channels.forEach(c=>{serviceCount++;const type=Object.prototype.hasOwnProperty.call(types,c.type)?c.type:"unknown";types[type]++;if(!c.url)missingUrls++;if(type==="unknown"&&unknown.length<30)unknown.push({sat:s.name||"Unknown satellite",tp:t.tp||"—",frequency:t.frequency||"—",name:c.name||"Unnamed service",raw:Array.isArray(c.raw_cells)?c.raw_cells.join(" · "):""});});});});
- const metrics=[["Satellites",catalog.length],["Transponders",tpCount],["Services",serviceCount],["Unknown type",types.unknown],["Missing service URLs",missingUrls]];
+ let tpCount=0,serviceCount=0,emptyTps=0;
+ catalog.forEach(s=>{const ps=s.page_status||"unknown";pages[ps]=(pages[ps]||0)+1;if(ps!=="parsed"&&ps!=="no_detail_page"){}if(ps==="no_detail_page")noDetail.push(s.name||"Unnamed satellite");(s.transponders||[]).forEach(t=>{tpCount++;const channels=Array.isArray(t.channels)?t.channels:[];if(!channels.length)emptyTps++;channels.forEach(c=>{serviceCount++;const type=Object.prototype.hasOwnProperty.call(types,c.type)?c.type:"unknown";types[type]++;// Public sanitization intentionally omits source URLs; their absence is not a data-quality failure.if(type==="unknown"&&unknown.length<30)unknown.push({sat:s.name||"Unknown satellite",tp:t.tp||"—",frequency:t.frequency||"—",name:c.name||"Unnamed service",raw:Array.isArray(c.raw_cells)?c.raw_cells.join(" · "):""});});});});
+ const metrics=[["Satellites",catalog.length],["Transponders",tpCount],["Services",serviceCount],["Unknown type",types.unknown]];
  $("qualityCounts").innerHTML=metrics.map(([label,value])=>'<div class="qualitymetric"><strong>'+Number(value).toLocaleString()+'</strong><span>'+esc(label)+'</span></div>').join("")+'<div class="qualitymetric"><strong>'+types.TV.toLocaleString()+'</strong><span>TV services</span></div><div class="qualitymetric"><strong>'+types.Radio.toLocaleString()+'</strong><span>Radio services</span></div><div class="qualitymetric"><strong>'+types.Feed.toLocaleString()+'</strong><span>Feed services</span></div><div class="qualitymetric"><strong>'+types.Data.toLocaleString()+'</strong><span>Data services</span></div><div class="qualitymetric"><strong>'+emptyTps.toLocaleString()+'</strong><span>Empty transponders</span></div>';
- const warnings=types.unknown+missingUrls+emptyTps+(pages.missing||0)+(pages.invalid||0);
- $("qualityStatus").textContent=warnings?"Review recommended":"No basic exceptions";
- $("qualityStatus").classList.toggle("warn",!!warnings);
+ const liveWarnings=types.unknown+emptyTps+(pages.missing||0)+(pages.invalid||0);
+ // Include persisted source-audit warnings (for example duplicate identities) without exposing stripped metadata.
+ const savedWarnings=!!(qualityReport&&(qualityReport.status==="warning"||Number(qualityReport.warnings_count)>0||Number(qualityReport.errors_count)>0));
+ const needsReview=liveWarnings>0||savedWarnings;
+ $("qualityStatus").textContent=needsReview?"Review recommended":"No basic exceptions";
+ $("qualityStatus").classList.toggle("warn",needsReview);
  const pageText=Object.entries(pages).sort().map(([k,v])=>esc(k)+": "+v.toLocaleString()).join(" · ")||"No page-status metadata";
  const unknownHtml=unknown.length?'<div class="qualitylist">'+unknown.map(x=>'<div class="qualityitem"><strong>'+esc(x.name)+'</strong><div class="qualitysub">'+esc(x.sat)+' · TP '+esc(x.tp)+' · '+esc(x.frequency)+' MHz</div>'+(x.raw?'<div class="qualitysub">Source cells: '+esc(x.raw)+'</div>':"")+'</div>').join("")+'</div>':"No unclassified services.";
  const noDetailHtml=noDetail.length?'<div class="qualitylist">'+noDetail.map(x=>'<div class="qualityitem">'+esc(x)+'</div>').join("")+'</div>':"None";
