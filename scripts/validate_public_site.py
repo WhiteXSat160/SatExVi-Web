@@ -21,8 +21,11 @@ if quality_path.exists():
     counts = quality.get("counts")
     if not isinstance(summary, dict) or not isinstance(counts, dict):
         raise SystemExit("FAIL: invalid public quality report structure")
-    for key in ("satellites", "transponders", "services", "unknown_services", "missing_service_urls"):
-        if not isinstance(summary.get(key), int) or summary[key] < 0:
+    allowed_summary = {"satellites", "transponders", "services", "empty_transponders", "unknown_services", "service_count_mismatches", "missing_or_unparsed_satellites", "known_no_detail_satellites", "duplicate_transponder_identities", "duplicate_service_identities"}
+    if not set(summary).issubset(allowed_summary):
+        raise SystemExit("FAIL: unapproved public quality summary field")
+    for key, value in summary.items():
+        if not isinstance(value, int) or isinstance(value, bool) or value < 0:
             raise SystemExit("FAIL: invalid public quality summary count: " + key)
     for group in ("page_status", "service_types", "access_statuses", "bands", "systems"):
         values = counts.get(group)
@@ -56,39 +59,53 @@ for marker in ("Advanced field filters", "Custom output", "buildRegistry", "flat
 seen_positions = set()
 tp_count = service_count = 0
 service_type_counts = {}
+satellite_fields = {"name", "position", "position_deg", "page_status", "transponders"}
+tp_fields = {"tp", "frequency", "polarization", "band", "system", "modulation", "symbol_rate", "fec", "provider_name", "row_updated_at", "channels"}
+service_fields = {"name", "provider_name", "type", "compression", "format", "encryption", "access_status"}
+forbidden_fields = {"beam", "sid", "url", "audio", "audio_language", "audio_languages", "pid", "vpid", "apid", "pcr", "raw_cells", "row_data", "cn", "cn_audio_raw", "country", "category", "package", "source_regions", "source_provenance", "source_files", "page_error", "page_note", "contributor", "extra", "onid_tid", "video_raw", "system_raw", "row_updated_raw", "tp_label", "tp_label_type"}
+def check_keys(record, allowed, label):
+    if not isinstance(record, dict) or not set(record).issubset(allowed):
+        raise SystemExit("FAIL: unapproved fields in " + label)
+    if not set(record).issubset(allowed):
+        raise SystemExit("FAIL: invalid record structure in " + label)
 for sat in data:
-    if not isinstance(sat, dict) or not sat.get("name"):
+    check_keys(sat, satellite_fields, "satellite")
+    if not sat.get("name"):
         raise SystemExit("FAIL: invalid satellite record")
     if not isinstance(sat.get("position_deg"), (int, float)):
         raise SystemExit(f"FAIL: missing numeric position_deg for {sat.get('name')}")
     if not -30 <= sat["position_deg"] <= 130:
         raise SystemExit(f"FAIL: satellite outside requested orbital span: {sat['name']} ({sat['position_deg']})")
     seen_positions.add(sat["position_deg"])
-    sat_url = sat.get("url", "")
-    if sat_url and not sat_url.startswith(("https://www.lyngsat.com/", "https://lyngsat.com/")):
-        raise SystemExit(f"FAIL: unapproved satellite URL: {sat_url}")
     if not isinstance(sat.get("transponders"), list):
         raise SystemExit(f"FAIL: invalid transponders for {sat['name']}")
     for tp in sat["transponders"]:
-        required_tp_fields = {"system_raw", "tp_label_type", "row_data", "raw_cells"}
-        if not required_tp_fields.issubset(tp):
-            raise SystemExit("FAIL: transponder is missing extended searchable fields")
+        check_keys(tp, tp_fields, "transponder")
         tp_count += 1
         if not isinstance(tp.get("channels"), list):
             raise SystemExit("FAIL: invalid channels array")
         service_count += len(tp["channels"])
         for ch in tp["channels"]:
+            check_keys(ch, service_fields, "service")
             service_type = ch.get("type") or "unknown"
             service_type_counts[service_type] = service_type_counts.get(service_type, 0) + 1
             if service_type not in {"TV", "Radio", "Feed", "Data", "unknown"}:
                 raise SystemExit(f"FAIL: unexpected service type: {service_type}")
-            required_service_fields = {"access_status", "onid_tid", "video_raw", "vpid", "cn", "audio", "cn_audio_raw", "extra", "contributor", "raw_cells"}
-            if not required_service_fields.issubset(ch):
-                raise SystemExit("FAIL: service is missing extended searchable fields")
             if not ch.get("name"):
                 raise SystemExit("FAIL: service without name")
-            url = ch.get("url", "")
-            if url and not (url.startswith(("/tvchannels/", "/radiochannels/", "/feeds/", "/data/")) or url.startswith(("https://www.lyngsat.com/", "https://lyngsat.com/"))):
-                raise SystemExit(f"FAIL: unapproved service URL: {url}")
+def assert_no_forbidden(value, path="$"):
+    if isinstance(value, dict):
+        for key, child in value.items():
+            if str(key).lower() in forbidden_fields:
+                raise SystemExit(f"FAIL: forbidden public field {path}.{key}")
+            assert_no_forbidden(child, path + "." + str(key))
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            assert_no_forbidden(child, f"{path}[{index}]")
+assert_no_forbidden(data)
+if quality_path.exists():
+    assert_no_forbidden(quality)
+if service_changes_path.exists():
+    assert_no_forbidden(service_changes)
 (root / ".inline-app-check.js").unlink()
 print(f"PUBLIC_SITE_VALID satellites={len(data)} positions={len(seen_positions)} transponders={tp_count} services={service_count} service_types={service_type_counts}")
