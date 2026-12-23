@@ -620,8 +620,13 @@ function showBrowserFallback(){
   $("onboardBrowserHelpText").textContent="این محدودیت ممکن است از تنظیمات گوشی یا لانچر باشد و SatExVi نمی‌تواند آن را دور بزند. می‌توانی بدون نصب از کاتالوگ استفاده کنی؛ برای نصب، اجازه افزودن به صفحه اصلی را در تنظیمات گوشی بررسی کن.";
  }else{help.hidden=true;}
 }
+function isIOSDevice(){
+ const ua=navigator.userAgent||"";
+ // iPadOS may request desktop websites and identify itself as Macintosh.
+ return (/iPad|iPhone|iPod/.test(ua)&&!window.MSStream)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+}
 function configureInstallGuide(){
- const ua=navigator.userAgent||"",ios=/iPad|iPhone|iPod/.test(ua)&&!window.MSStream,android=/Android/i.test(ua),embedded=isEmbeddedBrowser();
+ const ua=navigator.userAgent||"",ios=isIOSDevice(),android=/Android/i.test(ua),embedded=isEmbeddedBrowser();
  const steps=$("onboardSteps");
  if(ios){
   $("onboardInstallIntro").textContent="در آیفون یا آیپد، نصب از منوی اشتراک‌گذاری Safari انجام می‌شود.";
@@ -687,7 +692,7 @@ $("onboardInstallButton").addEventListener("click",async()=>{
   }catch(_){$("onboardInstallIntro").textContent="منوی سه‌نقطه مرورگر را باز کن و گزینه «Install app» یا «Add to Home screen» را انتخاب کن.";}
  }else{
   const ua=navigator.userAgent||"";
-  if(/iPad|iPhone|iPod/.test(ua)&&!window.MSStream){$("onboardInstallIntro").textContent="در Safari دکمه اشتراک‌گذاری را بزن، سپس «Add to Home Screen» را انتخاب کن.";}
+  if(isIOSDevice()){$("onboardInstallIntro").textContent="در Safari دکمه اشتراک‌گذاری را بزن، سپس «Add to Home Screen» را انتخاب کن.";}
   else {$("onboardInstallIntro").textContent="منوی سه‌نقطه مرورگر را باز کن و «Install app» یا «Add to Home screen» را انتخاب کن. اگر گزینه نصب را نمی‌بینی، صفحه را با Chrome باز کن.";}
  }
 });

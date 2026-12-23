@@ -108,4 +108,27 @@ if quality_path.exists():
 if service_changes_path.exists():
     assert_no_forbidden(service_changes)
 (root / ".inline-app-check.js").unlink()
+
+# iOS/iPadOS Safari PWA and offline-install compatibility contract.
+manifest = json.loads((root / "manifest.webmanifest").read_text(encoding="utf-8"))
+sw = (root / "sw.js").read_text(encoding="utf-8")
+if '<link rel="apple-touch-icon"' not in html:
+    raise SystemExit("FAIL: Apple touch icon link missing")
+if '<meta name="apple-mobile-web-app-capable" content="yes">' not in html:
+    raise SystemExit("FAIL: iOS web-app capable metadata missing")
+if 'name="apple-mobile-web-app-status-bar-style"' not in html:
+    raise SystemExit("FAIL: iOS status-bar metadata missing")
+if not (root / "assets/satexvi-icon.svg").is_file():
+    raise SystemExit("FAIL: Apple touch icon asset missing")
+if manifest.get("display") not in {"standalone", "fullscreen", "minimal-ui"}:
+    raise SystemExit("FAIL: PWA manifest display mode missing")
+if not re.search(r'function isIOSDevice\(\)[\s\S]{0,400}navigator\.platform==="MacIntel"[\s\S]{0,120}navigator\.maxTouchPoints>1', html):
+    raise SystemExit("FAIL: iPadOS desktop-mode detection missing")
+for marker in ("Add to Home Screen", "در Safari", "isIOSDevice()", "navigator.serviceWorker.register('./sw.js')"):
+    if marker not in html:
+        raise SystemExit("FAIL: iOS install/offline flow missing: " + marker)
+if 'data/satellites.json' not in sw or 'await data.put("./data/satellites.json",catalogResponse)' not in sw:
+    raise SystemExit("FAIL: offline catalog is not mandatory in service-worker install")
+print("IOS_PWA_CONTRACT_VALID: Safari install guidance, iPadOS detection, Apple metadata and offline catalog")
+
 print(f"PUBLIC_SITE_VALID satellites={len(data)} positions={len(seen_positions)} transponders={tp_count} services={service_count} service_types={service_type_counts}")
