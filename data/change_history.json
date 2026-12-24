@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "retention_days": 30,
-  "generated_at": "2026-12-24T20:25:57Z",
+  "generated_at": "2026-12-24T20:40:07Z",
   "runs": [
     {
       "run_id": "51660276075",
@@ -17,6 +17,33 @@
         "unchanged": 14449,
         "details_included": 0,
         "details_limit": 54,
+        "details_truncated": false,
+        "satellites_added": 0,
+        "satellites_removed": 0,
+        "satellites_modified": 0,
+        "transponders_added": 0,
+        "transponders_removed": 0,
+        "transponders_modified": 0,
+        "services_added": 0,
+        "services_removed": 0,
+        "services_modified": 0
+      },
+      "changes": []
+    },
+    {
+      "run_id": "51661734964",
+      "generated_at": "2026-12-24T20:40:07Z",
+      "status": "ok",
+      "summary": {
+        "before_services": 14449,
+        "after_services": 14449,
+        "added": 0,
+        "removed": 0,
+        "deduplicated": 0,
+        "modified": 0,
+        "unchanged": 14449,
+        "details_included": 0,
+        "details_limit": 100000,
         "details_truncated": false,
         "satellites_added": 0,
         "satellites_removed": 0,

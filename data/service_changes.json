@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T20:25:57Z",
+  "generated_at": "2026-12-24T20:40:07Z",
   "status": "ok",
   "summary": {
     "before_services": 14449,
@@ -11,7 +11,7 @@
     "modified": 0,
     "unchanged": 14449,
     "details_included": 0,
-    "details_limit": 54,
+    "details_limit": 100000,
     "details_truncated": false,
     "satellites_added": 0,
     "satellites_removed": 0,
