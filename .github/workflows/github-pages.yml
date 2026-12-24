@@ -79,7 +79,7 @@ jobs:
           for (const file of ["index.html", "SatExVi.html"]) {
             if (!fs.existsSync(file)) continue;
             const html = fs.readFileSync(file, "utf8");
-            const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+            const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
               .map(match => match[1]).filter(source => source.trim());
             for (const [index, source] of scripts.entries()) {
               new vm.Script(source, { filename: `${file}:inline-script-${index + 1}` });
