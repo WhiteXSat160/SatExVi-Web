@@ -568,16 +568,16 @@ function allChangeRuns(report,history){
 function renderServiceChanges(report,history){
  const metrics=$("changeMetrics"),date=$("changesDate"),list=$("changeList");
  changeHistoryData={report,history,runs:allChangeRuns(report,history)};
- if(!report||report.status==="unavailable"){
-  metrics.innerHTML='<div class="changeempty">گزارش تغییرات هنوز تولید نشده است.</div>';
-  date.textContent="گزارش در دسترس نیست";list.innerHTML="";return;
+ if(!report||report.status!=="ok"){
+  metrics.innerHTML='<div class="changeempty">گزارش معتبر تغییرات در دسترس نیست؛ این وضعیت به‌معنای «بدون تغییر» نیست.</div>';
+  date.textContent="خطا در دریافت یا پردازش گزارش";list.innerHTML="";return;
  }
  const runs=changeHistoryData.runs,latest=runs[runs.length-1],summary=(latest&&latest.summary)||report.summary||{};
  const cutoff30=Date.now()-30*86400000,recent=runs.filter(r=>(Date.parse(r.generated_at)||0)>=cutoff30);
  const aggregate=recent.reduce((a,r)=>{const x=r.summary||{};for(const k of ["added","removed","modified","satellites_added","satellites_removed","satellites_modified","transponders_added","transponders_removed","transponders_modified"])a[k]=(a[k]||0)+Number(x[k]||0);return a;},{});
  const values=[["افزوده‌شده · ۳۰ روز",aggregate.added||0],["حذف‌شده · ۳۰ روز",aggregate.removed||0],["ویرایش‌شده · ۳۰ روز",aggregate.modified||0],["ماهواره‌های تغییرکرده",Number(aggregate.satellites_added||0)+Number(aggregate.satellites_removed||0)+Number(aggregate.satellites_modified||0)],["ترانسپوندرهای تغییرکرده",Number(aggregate.transponders_added||0)+Number(aggregate.transponders_removed||0)+Number(aggregate.transponders_modified||0)]];
  metrics.innerHTML=values.map(([label,value])=>'<div class="changemetric"><strong>'+Number(value).toLocaleString("fa-IR")+'</strong><span>'+label+'</span></div>').join("");
- date.textContent=(latest&&latest.generated_at?new Date(latest.generated_at).toLocaleString("fa-IR",{timeZone:"Asia/Tehran"}):"آخرین گزارش نامشخص")+" · "+runs.length.toLocaleString("fa-IR")+" نوبت ذخیره‌شده";
+ date.textContent=(latest&&latest.generated_at?new Date(latest.generated_at).toLocaleString("fa-IR",{timeZone:"Asia/Tehran"}):"آخرین گزارش نامشخص")+" · "+runs.length.toLocaleString("fa-IR")+" نوبت ذخیره‌شده"+((!history||history.schema_version!==1||!Array.isArray(history.runs))?" · آرشیو ۳۰ روزه در دسترس نیست؛ فقط آخرین گزارش نمایش داده می‌شود":"");
  const satSelect=$("changeSatellite"),known=new Set(Array.from(satSelect.options).map(x=>x.value));
  runs.flatMap(r=>r.changes||[]).forEach(x=>{const name=x.satellite||"";if(name&&!known.has(name)){known.add(name);const option=document.createElement("option");option.value=name;option.textContent=name;satSelect.append(option);}});
  const daySelect=$("changeDay"),days=[...new Set(runs.map(r=>changeDayKey(r.generated_at||"")).filter(Boolean))].sort().reverse();
