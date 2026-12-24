@@ -435,7 +435,7 @@ function updateQualityPanel(){
  renderSavedQualityReport(qualityReport);
  const types={TV:0,Radio:0,Feed:0,Data:0,unknown:0},pages={},unknown=[],noDetail=[];
  let tpCount=0,serviceCount=0,emptyTps=0;
- catalog.forEach(s=>{const ps=s.page_status||"unknown";pages[ps]=(pages[ps]||0)+1;if(ps!=="parsed"&&ps!=="no_detail_page"){}if(ps==="no_detail_page")noDetail.push(s.name||"Unnamed satellite");(s.transponders||[]).forEach(t=>{tpCount++;const channels=Array.isArray(t.channels)?t.channels:[];if(!channels.length)emptyTps++;channels.forEach(c=>{serviceCount++;const type=Object.prototype.hasOwnProperty.call(types,c.type)?c.type:"unknown";types[type]++;// Public sanitization intentionally omits source URLs; their absence is not a data-quality failure.if(type==="unknown"&&unknown.length<30)unknown.push({sat:s.name||"Unknown satellite",tp:t.tp||"—",frequency:t.frequency||"—",name:c.name||"Unnamed service",raw:Array.isArray(c.raw_cells)?c.raw_cells.join(" · "):""});});});});
+ catalog.forEach(s=>{const ps=s.page_status||"unknown";pages[ps]=(pages[ps]||0)+1;if(ps!=="parsed"&&ps!=="no_detail_page"){}if(ps==="no_detail_page")noDetail.push(s.name||"Unnamed satellite");(s.transponders||[]).forEach(t=>{tpCount++;const channels=Array.isArray(t.channels)?t.channels:[];if(!channels.length)emptyTps++;channels.forEach(c=>{serviceCount++;const type=Object.prototype.hasOwnProperty.call(types,c.type)?c.type:"unknown";types[type]++;/* Public sanitization intentionally omits source URLs; their absence is not a data-quality failure. */if(type==="unknown"&&unknown.length<30)unknown.push({sat:s.name||"Unknown satellite",tp:t.tp||"—",frequency:t.frequency||"—",name:c.name||"Unnamed service",raw:Array.isArray(c.raw_cells)?c.raw_cells.join(" · "):""});});});});
  const metrics=[["Satellites",catalog.length],["Transponders",tpCount],["Services",serviceCount],["Unknown type",types.unknown]];
  $("qualityCounts").innerHTML=metrics.map(([label,value])=>'<div class="qualitymetric"><strong>'+Number(value).toLocaleString()+'</strong><span>'+esc(label)+'</span></div>').join("")+'<div class="qualitymetric"><strong>'+types.TV.toLocaleString()+'</strong><span>TV services</span></div><div class="qualitymetric"><strong>'+types.Radio.toLocaleString()+'</strong><span>Radio services</span></div><div class="qualitymetric"><strong>'+types.Feed.toLocaleString()+'</strong><span>Feed services</span></div><div class="qualitymetric"><strong>'+types.Data.toLocaleString()+'</strong><span>Data services</span></div><div class="qualitymetric"><strong>'+emptyTps.toLocaleString()+'</strong><span>Empty transponders</span></div>';
  const liveWarnings=types.unknown+emptyTps+(pages.missing||0)+(pages.invalid||0);
@@ -553,7 +553,7 @@ function renderServiceChanges(report){
 async function init(){
  try{
   setLoadingState(18,"در حال دریافت فایل اصلی اطلاعات ماهواره‌ها…");
-  const catalogController=new AbortController();const catalogTimeout=setTimeout(()=>catalogController.abort(),30000);const r=await fetch("./data/satellites.json",{cache:"no-store",signal:catalogController.signal});clearTimeout(catalogTimeout);
+  const r=await fetch("./data/satellites.json",{cache:"no-store"});
   if(!r.ok)throw new Error("HTTP "+r.status);
   setLoadingState(48,"دریافت اطلاعات کامل شد؛ در حال پردازش کاتالوگ…");
   const d=await r.json();
@@ -676,8 +676,7 @@ function closeInstallGuide(){
 }
 function failLoadingUI(error){
  $("loadRibbon").hidden=true;
- // Surface a recoverable error even when the first-run guide was previously dismissed.
- $("onboarding").hidden=false;guideWasShown=true;
+ if(!guideWasShown)return;
  $("onboardTitle").textContent="بارگذاری اطلاعات کامل نشد";
  $("onboardIntro").textContent="برای اینکه نسخه آفلاین ناقص نصب نشود، ابتدا باید دریافت اطلاعات کامل شود.";
  $("onboardSpinner").hidden=true;$("onboardStatusText").textContent="خطا در بارگذاری: "+String(error&&error.message||error);
@@ -735,14 +734,13 @@ $("onboardInstallButton").addEventListener("click",async()=>{
 $("onboardContinue").addEventListener("click",closeInstallGuide);
 $("onboardRetry").addEventListener("click",()=>{ $("onboardRetry").hidden=true;$("onboardStatus").classList.remove("load-error");$("onboardSpinner").hidden=false;$("onboardProgress").style.background="";startLoadingUI();init();});
 startLoadingUI();
-// Start catalog loading immediately. Service-worker installation must never gate the UI/data.
-setLoadingState(12,"در حال شروع بارگذاری اطلاعات…");
-init();
+const startCatalog=()=>{setLoadingState(12,"در حال شروع بارگذاری اطلاعات…");init();};
 if('serviceWorker' in navigator && location.protocol!=='file:'){
- navigator.serviceWorker.register('./sw.js').catch(error=>{
-  console.warn('SatExVi offline worker registration failed; online catalog remains available.',error);
- });
-}
+ navigator.serviceWorker.register('./sw.js')
+  .then(()=>Promise.race([navigator.serviceWorker.ready,new Promise(resolve=>setTimeout(resolve,12000))]))
+  .catch(()=>null)
+  .finally(startCatalog);
+}else startCatalog();
 
 /* Localized labels and charts: independent of the catalog's filtering/export logic. */
 const faLabels={
