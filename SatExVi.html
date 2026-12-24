@@ -628,12 +628,12 @@ function renderChangeHistoryList(){
 }
 function exportChangeHistory(days){
  if(!changeHistoryData)return;
- const mode=$("changeReportMode").value,cutoff=days===1?0:Date.now()-days*86400000,todayKey=changeDayKey(Date.now());
+ const mode=$("changeReportMode").value,cutoff=days===1?0:Date.now()-days*86400000,todayKey=changeDayKey(Date.now()),dailyKey=$("changeDay").value||todayKey;
  const rows=[],counts={added:0,removed:0,modified:0};
  changeHistoryData.runs.forEach(run=>(run.changes||[]).forEach(x=>{
   const timestamp=x.timestamp||run.generated_at||"";
   if((Date.parse(timestamp)||0)<cutoff)return;
-  if(days===1&&changeDayKey(timestamp)!==todayKey)return;
+  if(days===1&&changeDayKey(timestamp)!==dailyKey)return;
   if($("changeType").value&&x.change!==$("changeType").value)return;
   if($("changeEntity").value&&(x.entity||"service")!==$("changeEntity").value)return;
   if($("changeSatellite").value&&x.satellite!==$("changeSatellite").value)return;
@@ -649,7 +649,8 @@ function exportChangeHistory(days){
   const fields=mode==="technical"?selected:selected.filter(key=>["timestamp","change","entity","satellite","name"].includes(key));
   rows.push(fields.map(key=>values[key]).join("\n"));
  }));
- const header="SatExVi - گزارش تغییرات ماهواره‌ای\nبازه: "+days+" روز اخیر\nتعداد تغییرات: "+rows.length+"\nافزوده‌شده: "+counts.added+" · حذف‌شده: "+counts.removed+" · ویرایش‌شده: "+counts.modified+"\n\n";
+ const periodLabel=days===1?"روز "+dailyKey:days===7?"۷ روز اخیر":"۳۰ روز اخیر";
+ const header="SatExVi - گزارش تغییرات ماهواره‌ای\nبازه: "+periodLabel+"\nتعداد تغییرات: "+rows.length+"\nافزوده‌شده: "+counts.added+" · حذف‌شده: "+counts.removed+" · ویرایش‌شده: "+counts.modified+"\n\n";
  const blob=new Blob(["\uFEFF"+header+rows.join("\n\n")],{type:"text/plain;charset=utf-8"});
  const url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="SatExVi-changes-"+days+"d-"+mode+".txt";a.click();URL.revokeObjectURL(url);
