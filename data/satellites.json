@@ -12281,6 +12281,15 @@
             "format": "SD",
             "encryption": "",
             "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "Elbeshara GTV",
+            "provider_name": "Eutelsat MENA",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
           }
         ]
       },
@@ -12381,6 +12390,24 @@
             "access_status": "CLEAR_SD"
           },
           {
+            "name": "[test card]",
+            "provider_name": "Eutelsat MENA",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "",
+            "access_status": "CLEAR_HD"
+          },
+          {
+            "name": "[test card]",
+            "provider_name": "Eutelsat MENA",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "",
+            "access_status": "CLEAR_HD"
+          },
+          {
             "name": "Aliraqi Drama Plus",
             "provider_name": "Eutelsat MENA",
             "type": "TV",
@@ -12400,15 +12427,6 @@
           },
           {
             "name": "Aleghathiah TV",
-            "provider_name": "Eutelsat MENA",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          },
-          {
-            "name": "Anmaz TV",
             "provider_name": "Eutelsat MENA",
             "type": "TV",
             "compression": "MPEG-4",
@@ -33299,103 +33317,12 @@
         "frequency": "11727",
         "polarization": "H",
         "band": "Ku",
-        "system": "DVB-S",
+        "system": "",
         "modulation": "",
-        "symbol_rate": "27500",
-        "fec": "3/4",
-        "provider_name": "NEP Connect",
-        "channels": [
-          {
-            "name": "William Hill TV",
-            "provider_name": "NEP Connect",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "Irdeto",
-            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
-          },
-          {
-            "name": "William Hill Two",
-            "provider_name": "NEP Connect",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "Irdeto",
-            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
-          },
-          {
-            "name": "SIS One",
-            "provider_name": "NEP Connect",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "Irdeto",
-            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
-          },
-          {
-            "name": "SIS Two",
-            "provider_name": "NEP Connect",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "Irdeto",
-            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
-          },
-          {
-            "name": "SIS Euro Racing",
-            "provider_name": "NEP Connect",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "Irdeto",
-            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
-          },
-          {
-            "name": "Boyle Sports",
-            "provider_name": "NEP Connect",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "Irdeto",
-            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
-          },
-          {
-            "name": "SIS Racing Spanish Channel",
-            "provider_name": "NEP Connect",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "Irdeto",
-            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
-          },
-          {
-            "name": "Betfred TV 1",
-            "provider_name": "NEP Connect",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "Irdeto",
-            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
-          },
-          {
-            "name": "Betfred TV 2",
-            "provider_name": "NEP Connect",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "Irdeto",
-            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
-          },
-          {
-            "name": "Betfred TV 3",
-            "provider_name": "NEP Connect",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "Irdeto",
-            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
-          }
-        ]
+        "symbol_rate": "",
+        "fec": "",
+        "provider_name": "",
+        "channels": []
       },
       {
         "tp": "B3",
@@ -33951,7 +33878,7 @@
             "provider_name": "NEP Connect",
             "type": "TV",
             "compression": "MPEG-4",
-            "format": "SD",
+            "format": "HD",
             "encryption": "Irdeto",
             "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
           },
@@ -33960,7 +33887,7 @@
             "provider_name": "NEP Connect",
             "type": "TV",
             "compression": "MPEG-4",
-            "format": "SD",
+            "format": "HD",
             "encryption": "Irdeto",
             "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
           },
@@ -33969,7 +33896,7 @@
             "provider_name": "NEP Connect",
             "type": "TV",
             "compression": "MPEG-4",
-            "format": "SD",
+            "format": "HD",
             "encryption": "Irdeto",
             "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
           },
@@ -33978,7 +33905,7 @@
             "provider_name": "NEP Connect",
             "type": "TV",
             "compression": "MPEG-4",
-            "format": "SD",
+            "format": "HD",
             "encryption": "Irdeto",
             "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
           },
@@ -33987,7 +33914,70 @@
             "provider_name": "NEP Connect",
             "type": "TV",
             "compression": "MPEG-4",
-            "format": "SD",
+            "format": "HD",
+            "encryption": "Irdeto",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "Boyle Sports",
+            "provider_name": "NEP Connect",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "Irdeto",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "SIS Racing Spanish Channel",
+            "provider_name": "NEP Connect",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "Irdeto",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "Betfred TV 1",
+            "provider_name": "NEP Connect",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "Irdeto",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "Betfred TV 2",
+            "provider_name": "NEP Connect",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "Irdeto",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "Betfred TV 3",
+            "provider_name": "NEP Connect",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "Irdeto",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "SIS One",
+            "provider_name": "NEP Connect",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "Irdeto",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "SIS Two",
+            "provider_name": "NEP Connect",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "HD",
             "encryption": "Irdeto",
             "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
           }
@@ -34278,7 +34268,7 @@
         "system": "DVB-S2",
         "modulation": "QPSK",
         "symbol_rate": "4800",
-        "fec": "3/5",
+        "fec": "2/3",
         "provider_name": "",
         "channels": [
           {
@@ -34314,6 +34304,46 @@
           },
           {
             "name": "FM Bahir Dar 96.9",
+            "provider_name": "",
+            "type": "Radio",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          }
+        ]
+      },
+      {
+        "tp": "HEL4",
+        "frequency": "3834",
+        "polarization": "L",
+        "band": "L",
+        "system": "DVB-S2",
+        "modulation": "QPSK",
+        "symbol_rate": "3585",
+        "fec": "2/3",
+        "provider_name": "",
+        "channels": [
+          {
+            "name": "Fana TV",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "",
+            "access_status": "CLEAR_HD"
+          },
+          {
+            "name": "FM Bahir Dar 96.9",
+            "provider_name": "",
+            "type": "Radio",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "Fana FM",
             "provider_name": "",
             "type": "Radio",
             "compression": "",
@@ -51369,15 +51399,6 @@
             "format": "HD",
             "encryption": "",
             "access_status": "CLEAR_HD"
-          },
-          {
-            "name": "[test card]",
-            "provider_name": "Du",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
           },
           {
             "name": "Alsharqiya TV",
@@ -79204,12 +79225,12 @@
       },
       {
         "tp": "8",
-        "frequency": "12647",
+        "frequency": "12648",
         "polarization": "V",
         "band": "Ku",
         "system": "DVB-S2",
-        "modulation": "8PSK",
-        "symbol_rate": "2220",
+        "modulation": "QPSK",
+        "symbol_rate": "1000",
         "fec": "5/6",
         "provider_name": "",
         "channels": []
@@ -86103,18 +86124,6 @@
         "modulation": "8PSK",
         "symbol_rate": "5000",
         "fec": "5/6",
-        "provider_name": "",
-        "channels": []
-      },
-      {
-        "tp": "13",
-        "frequency": "12679",
-        "polarization": "H",
-        "band": "Ku",
-        "system": "",
-        "modulation": "",
-        "symbol_rate": "",
-        "fec": "",
         "provider_name": "",
         "channels": []
       },
@@ -96802,49 +96811,12 @@
         "frequency": "11516",
         "polarization": "V",
         "band": "Ku",
-        "system": "DVB-S2",
-        "modulation": "8PSK",
-        "symbol_rate": "8000",
-        "fec": "5/6",
-        "provider_name": "TRT",
-        "channels": [
-          {
-            "name": "(TRT feeds)",
-            "provider_name": "TRT",
-            "type": "Feed",
-            "compression": "",
-            "format": "",
-            "encryption": "BISS 1",
-            "access_status": "UNKNOWN"
-          },
-          {
-            "name": "(TRT Spor feeds)",
-            "provider_name": "TRT",
-            "type": "Feed",
-            "compression": "",
-            "format": "",
-            "encryption": "BISS 1",
-            "access_status": "UNKNOWN"
-          },
-          {
-            "name": "(TRT Haber feeds)",
-            "provider_name": "TRT",
-            "type": "Feed",
-            "compression": "",
-            "format": "",
-            "encryption": "BISS 1",
-            "access_status": "UNKNOWN"
-          },
-          {
-            "name": "TRT 2",
-            "provider_name": "TRT",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "HD",
-            "encryption": "BISS 1",
-            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
-          }
-        ]
+        "system": "",
+        "modulation": "",
+        "symbol_rate": "",
+        "fec": "",
+        "provider_name": "",
+        "channels": []
       },
       {
         "tp": "5",
@@ -97154,15 +97126,52 @@
       },
       {
         "tp": "6",
-        "frequency": "11566",
+        "frequency": "11565",
         "polarization": "V",
         "band": "Ku",
         "system": "DVB-S2",
         "modulation": "8PSK",
-        "symbol_rate": "2500",
+        "symbol_rate": "8000",
         "fec": "5/6",
-        "provider_name": "",
-        "channels": []
+        "provider_name": "TRT",
+        "channels": [
+          {
+            "name": "(TRT feeds)",
+            "provider_name": "TRT",
+            "type": "Feed",
+            "compression": "",
+            "format": "",
+            "encryption": "BISS 1",
+            "access_status": "UNKNOWN"
+          },
+          {
+            "name": "(TRT Spor feeds)",
+            "provider_name": "TRT",
+            "type": "Feed",
+            "compression": "",
+            "format": "",
+            "encryption": "BISS 1",
+            "access_status": "UNKNOWN"
+          },
+          {
+            "name": "(TRT Haber feeds)",
+            "provider_name": "TRT",
+            "type": "Feed",
+            "compression": "",
+            "format": "",
+            "encryption": "BISS 1",
+            "access_status": "UNKNOWN"
+          },
+          {
+            "name": "TRT 2",
+            "provider_name": "TRT",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "BISS 1",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          }
+        ]
       },
       {
         "tp": "18",
@@ -107162,6 +107171,15 @@
         "provider_name": "Moreplex TV",
         "channels": [
           {
+            "name": "Moreplex Learn",
+            "provider_name": "Moreplex TV",
+            "type": "TV",
+            "compression": "HEVC",
+            "format": "HD",
+            "encryption": "",
+            "access_status": "CLEAR_HD"
+          },
+          {
             "name": "Moreplex TV promo",
             "provider_name": "Moreplex TV",
             "type": "TV",
@@ -107427,7 +107445,7 @@
             "access_status": "CLEAR_HD"
           },
           {
-            "name": "[Grand Cinema info card]",
+            "name": "Iran Shahr promo",
             "provider_name": "Wide Network Solutions",
             "type": "TV",
             "compression": "MPEG-4",
@@ -115265,40 +115283,12 @@
         "frequency": "3941",
         "polarization": "L",
         "band": "L",
-        "system": "DVB-S2",
-        "modulation": "QPSK",
-        "symbol_rate": "3585",
-        "fec": "2/3",
+        "system": "",
+        "modulation": "",
+        "symbol_rate": "",
+        "fec": "",
         "provider_name": "",
-        "channels": [
-          {
-            "name": "Fana TV",
-            "provider_name": "",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "HD",
-            "encryption": "",
-            "access_status": "CLEAR_HD"
-          },
-          {
-            "name": "FM Bahir Dar 96.9",
-            "provider_name": "",
-            "type": "Radio",
-            "compression": "",
-            "format": "",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          },
-          {
-            "name": "Fana FM",
-            "provider_name": "",
-            "type": "Radio",
-            "compression": "",
-            "format": "",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          }
-        ]
+        "channels": []
       },
       {
         "tp": "WHR8",
@@ -117964,8 +117954,8 @@
   },
   {
     "name": "Intelsat 36",
-    "position": "64.5°E",
-    "position_deg": 64.5,
+    "position": "64°E",
+    "position_deg": 64.0,
     "page_status": "parsed",
     "transponders": [
       {
@@ -130167,6 +130157,15 @@
             "access_status": "CLEAR_SD"
           },
           {
+            "name": "MV Mall Best",
+            "provider_name": "PSI",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
             "name": "MV Mall DD",
             "provider_name": "PSI",
             "type": "TV",
@@ -131651,6 +131650,15 @@
           },
           {
             "name": "Truth TV 75",
+            "provider_name": "Gulf Space Technology",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "MV Mall Best",
             "provider_name": "Gulf Space Technology",
             "type": "TV",
             "compression": "MPEG-4",
@@ -139383,98 +139391,7 @@
         "symbol_rate": "",
         "fec": "",
         "provider_name": "",
-        "channels": [
-          {
-            "name": "KTK",
-            "provider_name": "",
-            "type": "TV",
-            "compression": "",
-            "format": "",
-            "encryption": "Digicipher",
-            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
-          },
-          {
-            "name": "Perviy kanal Eurasia",
-            "provider_name": "",
-            "type": "TV",
-            "compression": "",
-            "format": "",
-            "encryption": "Digicipher",
-            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
-          },
-          {
-            "name": "31 Kanal",
-            "provider_name": "",
-            "type": "TV",
-            "compression": "",
-            "format": "",
-            "encryption": "Digicipher",
-            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
-          },
-          {
-            "name": "NTK",
-            "provider_name": "",
-            "type": "TV",
-            "compression": "",
-            "format": "",
-            "encryption": "Digicipher",
-            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
-          },
-          {
-            "name": "Qazaqstan",
-            "provider_name": "",
-            "type": "TV",
-            "compression": "",
-            "format": "",
-            "encryption": "Digicipher",
-            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
-          },
-          {
-            "name": "Balapan",
-            "provider_name": "",
-            "type": "TV",
-            "compression": "",
-            "format": "",
-            "encryption": "Digicipher",
-            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
-          },
-          {
-            "name": "Khabar",
-            "provider_name": "",
-            "type": "TV",
-            "compression": "",
-            "format": "",
-            "encryption": "Digicipher",
-            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
-          },
-          {
-            "name": "24KZ",
-            "provider_name": "",
-            "type": "TV",
-            "compression": "",
-            "format": "",
-            "encryption": "Digicipher",
-            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
-          },
-          {
-            "name": "Astana TV",
-            "provider_name": "",
-            "type": "TV",
-            "compression": "",
-            "format": "",
-            "encryption": "Digicipher",
-            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
-          },
-          {
-            "name": "7 Kanal (Kazakhstan)",
-            "provider_name": "",
-            "type": "TV",
-            "compression": "",
-            "format": "",
-            "encryption": "Digicipher",
-            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
-          }
-        ]
+        "channels": []
       },
       {
         "tp": "9",
@@ -139748,15 +139665,6 @@
             "format": "HD",
             "encryption": "",
             "access_status": "CLEAR_HD"
-          },
-          {
-            "name": "Dali TV",
-            "provider_name": "TAS",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
           }
         ]
       },
@@ -140333,8 +140241,8 @@
   },
   {
     "name": "Express AT1",
-    "position": "88.5°E",
-    "position_deg": 88.5,
+    "position": "89°E",
+    "position_deg": 89.0,
     "page_status": "parsed",
     "transponders": []
   },
@@ -160754,17 +160662,7 @@
         "symbol_rate": "31000",
         "fec": "2/3",
         "provider_name": "K-Vision",
-        "channels": [
-          {
-            "name": "Vision Prime",
-            "provider_name": "K-Vision",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "HD",
-            "encryption": "",
-            "access_status": "CLEAR_HD"
-          }
-        ]
+        "channels": []
       },
       {
         "tp": "",
