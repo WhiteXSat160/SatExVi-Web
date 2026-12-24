@@ -1,6 +1,1115 @@
 {
   "schema_version": 1,
   "retention_days": 30,
-  "generated_at": "2026-12-24T20:20:20.563862+00:00",
-  "runs": []
+  "generated_at": "2026-12-24T20:25:57Z",
+  "runs": [
+    {
+      "run_id": "51660276075",
+      "generated_at": "2026-12-24T20:25:57Z",
+      "status": "ok",
+      "summary": {
+        "before_services": 14449,
+        "after_services": 14449,
+        "added": 27,
+        "removed": 27,
+        "deduplicated": 0,
+        "modified": 0,
+        "unchanged": 14449,
+        "details_included": 54,
+        "details_limit": 54,
+        "details_truncated": false,
+        "satellites_added": 0,
+        "satellites_removed": 0,
+        "satellites_modified": 0,
+        "transponders_added": 27,
+        "transponders_removed": 27,
+        "transponders_modified": 0,
+        "services_added": 0,
+        "services_removed": 0,
+        "services_modified": 0
+      },
+      "changes": [
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "ABS 3A",
+          "position": "3°W",
+          "name": "TP 11008",
+          "tp_frequency": "11008",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "before": {
+            "tp": "",
+            "frequency": "11008",
+            "polarization": "V",
+            "band": "Ku",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "10000",
+            "fec": "3/5",
+            "provider_name": ""
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "ABS 3A",
+          "position": "3°W",
+          "name": "TP 11008",
+          "tp_frequency": "11008",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "before": {
+            "tp": "",
+            "frequency": "11008",
+            "polarization": "V",
+            "band": "Ku",
+            "system": "",
+            "modulation": "",
+            "symbol_rate": "",
+            "fec": "",
+            "provider_name": ""
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "ABS 3A",
+          "position": "3°W",
+          "name": "TP 11008",
+          "tp_frequency": "11008",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "after": {
+            "tp": "",
+            "frequency": "11008",
+            "polarization": "V",
+            "band": "Ku",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "10000",
+            "fec": "3/5",
+            "provider_name": ""
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "ABS 3A",
+          "position": "3°W",
+          "name": "TP 11008",
+          "tp_frequency": "11008",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "after": {
+            "tp": "",
+            "frequency": "11008",
+            "polarization": "V",
+            "band": "Ku",
+            "system": "",
+            "modulation": "",
+            "symbol_rate": "",
+            "fec": "",
+            "provider_name": ""
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Eutelsat 3B",
+          "position": "3°E",
+          "name": "TP 12C",
+          "tp_frequency": "4063",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "before": {
+            "tp": "12C",
+            "frequency": "4063",
+            "polarization": "L",
+            "band": "L",
+            "system": "DVB-S2",
+            "modulation": "QPSK",
+            "symbol_rate": "33900",
+            "fec": "2/3",
+            "provider_name": "TMT"
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Eutelsat 3B",
+          "position": "3°E",
+          "name": "TP 12C",
+          "tp_frequency": "4063",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "before": {
+            "tp": "12C",
+            "frequency": "4063",
+            "polarization": "L",
+            "band": "L",
+            "system": "DVB-S2",
+            "modulation": "QPSK",
+            "symbol_rate": "33900",
+            "fec": "2/3",
+            "provider_name": "TMT"
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Eutelsat 3B",
+          "position": "3°E",
+          "name": "TP 12C",
+          "tp_frequency": "4063",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "before": {
+            "tp": "12C",
+            "frequency": "4063",
+            "polarization": "L",
+            "band": "L",
+            "system": "DVB-S2",
+            "modulation": "QPSK",
+            "symbol_rate": "33900",
+            "fec": "2/3",
+            "provider_name": "TMT"
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Eutelsat 3B",
+          "position": "3°E",
+          "name": "TP 12C",
+          "tp_frequency": "4063",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "before": {
+            "tp": "12C",
+            "frequency": "4063",
+            "polarization": "L",
+            "band": "L",
+            "system": "DVB-S2",
+            "modulation": "QPSK",
+            "symbol_rate": "33900",
+            "fec": "2/3",
+            "provider_name": "TMT"
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Eutelsat 3B",
+          "position": "3°E",
+          "name": "TP 12C",
+          "tp_frequency": "4063",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "after": {
+            "tp": "12C",
+            "frequency": "4063",
+            "polarization": "L",
+            "band": "L",
+            "system": "DVB-S2",
+            "modulation": "QPSK",
+            "symbol_rate": "33900",
+            "fec": "2/3",
+            "provider_name": "TMT"
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Eutelsat 3B",
+          "position": "3°E",
+          "name": "TP 12C",
+          "tp_frequency": "4063",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "after": {
+            "tp": "12C",
+            "frequency": "4063",
+            "polarization": "L",
+            "band": "L",
+            "system": "DVB-S2",
+            "modulation": "QPSK",
+            "symbol_rate": "33900",
+            "fec": "2/3",
+            "provider_name": "TMT"
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Eutelsat 3B",
+          "position": "3°E",
+          "name": "TP 12C",
+          "tp_frequency": "4063",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "after": {
+            "tp": "12C",
+            "frequency": "4063",
+            "polarization": "L",
+            "band": "L",
+            "system": "DVB-S2",
+            "modulation": "QPSK",
+            "symbol_rate": "33900",
+            "fec": "2/3",
+            "provider_name": "TMT"
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Eutelsat 3B",
+          "position": "3°E",
+          "name": "TP 12C",
+          "tp_frequency": "4063",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "after": {
+            "tp": "12C",
+            "frequency": "4063",
+            "polarization": "L",
+            "band": "L",
+            "system": "DVB-S2",
+            "modulation": "QPSK",
+            "symbol_rate": "33900",
+            "fec": "2/3",
+            "provider_name": "TMT"
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Yamal 601",
+          "position": "49°E",
+          "name": "TP 3A",
+          "tp_frequency": "3627",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "before": {
+            "tp": "3A",
+            "frequency": "3627",
+            "polarization": "L",
+            "band": "L",
+            "system": "DVB-S2",
+            "modulation": "QPSK",
+            "symbol_rate": "20580",
+            "fec": "5/6",
+            "provider_name": "RTRS 1"
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Yamal 601",
+          "position": "49°E",
+          "name": "TP 3A",
+          "tp_frequency": "3627",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "before": {
+            "tp": "3A",
+            "frequency": "3627",
+            "polarization": "L",
+            "band": "L",
+            "system": "DVB-S2",
+            "modulation": "QPSK",
+            "symbol_rate": "20580",
+            "fec": "5/6",
+            "provider_name": "RTRS"
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Yamal 601",
+          "position": "49°E",
+          "name": "TP 3",
+          "tp_frequency": "3643",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "before": {
+            "tp": "3",
+            "frequency": "3643",
+            "polarization": "R",
+            "band": "C",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "15284",
+            "fec": "3/4",
+            "provider_name": "RTRS 1"
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Yamal 601",
+          "position": "49°E",
+          "name": "TP 3",
+          "tp_frequency": "3643",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "before": {
+            "tp": "3",
+            "frequency": "3643",
+            "polarization": "R",
+            "band": "C",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "15284",
+            "fec": "3/4",
+            "provider_name": "RTRS"
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Yamal 601",
+          "position": "49°E",
+          "name": "TP 4A",
+          "tp_frequency": "3704",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "before": {
+            "tp": "4A",
+            "frequency": "3704",
+            "polarization": "L",
+            "band": "L",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "15284",
+            "fec": "3/4",
+            "provider_name": "RTRS 1"
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Yamal 601",
+          "position": "49°E",
+          "name": "TP 4A",
+          "tp_frequency": "3704",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "before": {
+            "tp": "4A",
+            "frequency": "3704",
+            "polarization": "L",
+            "band": "L",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "15284",
+            "fec": "3/4",
+            "provider_name": "RTRS Sankt Peterburg"
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Yamal 601",
+          "position": "49°E",
+          "name": "TP 3A",
+          "tp_frequency": "3627",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "after": {
+            "tp": "3A",
+            "frequency": "3627",
+            "polarization": "L",
+            "band": "L",
+            "system": "DVB-S2",
+            "modulation": "QPSK",
+            "symbol_rate": "20580",
+            "fec": "5/6",
+            "provider_name": "RTRS 1"
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Yamal 601",
+          "position": "49°E",
+          "name": "TP 3A",
+          "tp_frequency": "3627",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "after": {
+            "tp": "3A",
+            "frequency": "3627",
+            "polarization": "L",
+            "band": "L",
+            "system": "DVB-S2",
+            "modulation": "QPSK",
+            "symbol_rate": "20580",
+            "fec": "5/6",
+            "provider_name": "RTRS"
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Yamal 601",
+          "position": "49°E",
+          "name": "TP 3",
+          "tp_frequency": "3643",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "after": {
+            "tp": "3",
+            "frequency": "3643",
+            "polarization": "R",
+            "band": "C",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "15284",
+            "fec": "3/4",
+            "provider_name": "RTRS 1"
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Yamal 601",
+          "position": "49°E",
+          "name": "TP 3",
+          "tp_frequency": "3643",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "after": {
+            "tp": "3",
+            "frequency": "3643",
+            "polarization": "R",
+            "band": "C",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "15284",
+            "fec": "3/4",
+            "provider_name": "RTRS"
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Yamal 601",
+          "position": "49°E",
+          "name": "TP 4A",
+          "tp_frequency": "3704",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "after": {
+            "tp": "4A",
+            "frequency": "3704",
+            "polarization": "L",
+            "band": "L",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "15284",
+            "fec": "3/4",
+            "provider_name": "RTRS 1"
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Yamal 601",
+          "position": "49°E",
+          "name": "TP 4A",
+          "tp_frequency": "3704",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "after": {
+            "tp": "4A",
+            "frequency": "3704",
+            "polarization": "L",
+            "band": "L",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "15284",
+            "fec": "3/4",
+            "provider_name": "RTRS Sankt Peterburg"
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Express AM6 (Eutelsat 53A)",
+          "position": "53°E",
+          "name": "TP E8",
+          "tp_frequency": "10909",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "before": {
+            "tp": "E8",
+            "frequency": "10909",
+            "polarization": "V",
+            "band": "Ku",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "28724",
+            "fec": "3/4",
+            "provider_name": "RTRS Bryansk"
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Express AM6 (Eutelsat 53A)",
+          "position": "53°E",
+          "name": "TP E8",
+          "tp_frequency": "10909",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "before": {
+            "tp": "E8",
+            "frequency": "10909",
+            "polarization": "V",
+            "band": "Ku",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "28724",
+            "fec": "3/4",
+            "provider_name": "RTRS Yaroslavl"
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Express AM6 (Eutelsat 53A)",
+          "position": "53°E",
+          "name": "TP E8",
+          "tp_frequency": "10909",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "before": {
+            "tp": "E8",
+            "frequency": "10909",
+            "polarization": "V",
+            "band": "Ku",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "28724",
+            "fec": "3/4",
+            "provider_name": "RTRS Rostov"
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Express AM6 (Eutelsat 53A)",
+          "position": "53°E",
+          "name": "TP E8",
+          "tp_frequency": "10909",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "before": {
+            "tp": "E8",
+            "frequency": "10909",
+            "polarization": "V",
+            "band": "Ku",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "28724",
+            "fec": "3/4",
+            "provider_name": "RTRS Krasnodar"
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Express AM6 (Eutelsat 53A)",
+          "position": "53°E",
+          "name": "TP E8",
+          "tp_frequency": "10909",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "after": {
+            "tp": "E8",
+            "frequency": "10909",
+            "polarization": "V",
+            "band": "Ku",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "28724",
+            "fec": "3/4",
+            "provider_name": "RTRS Bryansk"
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Express AM6 (Eutelsat 53A)",
+          "position": "53°E",
+          "name": "TP E8",
+          "tp_frequency": "10909",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "after": {
+            "tp": "E8",
+            "frequency": "10909",
+            "polarization": "V",
+            "band": "Ku",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "28724",
+            "fec": "3/4",
+            "provider_name": "RTRS Yaroslavl"
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Express AM6 (Eutelsat 53A)",
+          "position": "53°E",
+          "name": "TP E8",
+          "tp_frequency": "10909",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "after": {
+            "tp": "E8",
+            "frequency": "10909",
+            "polarization": "V",
+            "band": "Ku",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "28724",
+            "fec": "3/4",
+            "provider_name": "RTRS Rostov"
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Express AM6 (Eutelsat 53A)",
+          "position": "53°E",
+          "name": "TP E8",
+          "tp_frequency": "10909",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "after": {
+            "tp": "E8",
+            "frequency": "10909",
+            "polarization": "V",
+            "band": "Ku",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "28724",
+            "fec": "3/4",
+            "provider_name": "RTRS Krasnodar"
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Intelsat 22",
+          "position": "72.1°E",
+          "name": "TP 11C",
+          "tp_frequency": "4047",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "before": {
+            "tp": "11C",
+            "frequency": "4047",
+            "polarization": "R",
+            "band": "C",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "22000",
+            "fec": "2/3",
+            "provider_name": "GoTV Zambia"
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Intelsat 22",
+          "position": "72.1°E",
+          "name": "TP 11C",
+          "tp_frequency": "4047",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "before": {
+            "tp": "11C",
+            "frequency": "4047",
+            "polarization": "R",
+            "band": "C",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "22000",
+            "fec": "2/3",
+            "provider_name": "GoTV Zambia"
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Intelsat 22",
+          "position": "72.1°E",
+          "name": "TP 11C",
+          "tp_frequency": "4071",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "before": {
+            "tp": "11C",
+            "frequency": "4071",
+            "polarization": "R",
+            "band": "C",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "22000",
+            "fec": "2/3",
+            "provider_name": "GoTV Kenya"
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Intelsat 22",
+          "position": "72.1°E",
+          "name": "TP 11C",
+          "tp_frequency": "4071",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "before": {
+            "tp": "11C",
+            "frequency": "4071",
+            "polarization": "R",
+            "band": "C",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "22000",
+            "fec": "2/3",
+            "provider_name": "GoTV Kenya"
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Intelsat 22",
+          "position": "72.1°E",
+          "name": "TP 13C",
+          "tp_frequency": "4176",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "before": {
+            "tp": "13C",
+            "frequency": "4176",
+            "polarization": "R",
+            "band": "C",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "15980",
+            "fec": "5/6",
+            "provider_name": "GoTV Africa"
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Intelsat 22",
+          "position": "72.1°E",
+          "name": "TP 13C",
+          "tp_frequency": "4176",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "before": {
+            "tp": "13C",
+            "frequency": "4176",
+            "polarization": "R",
+            "band": "C",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "15980",
+            "fec": "5/6",
+            "provider_name": "GoTV Africa"
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Intelsat 22",
+          "position": "72.1°E",
+          "name": "TP 13C",
+          "tp_frequency": "4176",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "before": {
+            "tp": "13C",
+            "frequency": "4176",
+            "polarization": "R",
+            "band": "C",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "15980",
+            "fec": "5/6",
+            "provider_name": "GoTV Africa"
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Intelsat 22",
+          "position": "72.1°E",
+          "name": "TP 11C",
+          "tp_frequency": "4047",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "after": {
+            "tp": "11C",
+            "frequency": "4047",
+            "polarization": "R",
+            "band": "C",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "22000",
+            "fec": "2/3",
+            "provider_name": "GoTV Zambia"
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Intelsat 22",
+          "position": "72.1°E",
+          "name": "TP 11C",
+          "tp_frequency": "4047",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "after": {
+            "tp": "11C",
+            "frequency": "4047",
+            "polarization": "R",
+            "band": "C",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "22000",
+            "fec": "2/3",
+            "provider_name": "GoTV Zambia"
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Intelsat 22",
+          "position": "72.1°E",
+          "name": "TP 11C",
+          "tp_frequency": "4071",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "after": {
+            "tp": "11C",
+            "frequency": "4071",
+            "polarization": "R",
+            "band": "C",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "22000",
+            "fec": "2/3",
+            "provider_name": "GoTV Kenya"
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Intelsat 22",
+          "position": "72.1°E",
+          "name": "TP 11C",
+          "tp_frequency": "4071",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "after": {
+            "tp": "11C",
+            "frequency": "4071",
+            "polarization": "R",
+            "band": "C",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "22000",
+            "fec": "2/3",
+            "provider_name": "GoTV Kenya"
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Intelsat 22",
+          "position": "72.1°E",
+          "name": "TP 13C",
+          "tp_frequency": "4176",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "after": {
+            "tp": "13C",
+            "frequency": "4176",
+            "polarization": "R",
+            "band": "C",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "15980",
+            "fec": "5/6",
+            "provider_name": "GoTV Africa"
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Intelsat 22",
+          "position": "72.1°E",
+          "name": "TP 13C",
+          "tp_frequency": "4176",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "after": {
+            "tp": "13C",
+            "frequency": "4176",
+            "polarization": "R",
+            "band": "C",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "15980",
+            "fec": "5/6",
+            "provider_name": "GoTV Africa"
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Intelsat 22",
+          "position": "72.1°E",
+          "name": "TP 13C",
+          "tp_frequency": "4176",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "after": {
+            "tp": "13C",
+            "frequency": "4176",
+            "polarization": "R",
+            "band": "C",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "15980",
+            "fec": "5/6",
+            "provider_name": "GoTV Africa"
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Yamal 401",
+          "position": "90°E",
+          "name": "TP 3",
+          "tp_frequency": "3640",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "before": {
+            "tp": "3",
+            "frequency": "3640",
+            "polarization": "R",
+            "band": "C",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "15285",
+            "fec": "3/4",
+            "provider_name": "RTRS 1"
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Yamal 401",
+          "position": "90°E",
+          "name": "TP 3",
+          "tp_frequency": "3640",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "before": {
+            "tp": "3",
+            "frequency": "3640",
+            "polarization": "R",
+            "band": "C",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "15285",
+            "fec": "3/4",
+            "provider_name": "RTRS"
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Yamal 401",
+          "position": "90°E",
+          "name": "TP 5",
+          "tp_frequency": "3786",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "before": {
+            "tp": "5",
+            "frequency": "3786",
+            "polarization": "R",
+            "band": "C",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "15284",
+            "fec": "3/4",
+            "provider_name": "RTRS 1"
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Yamal 401",
+          "position": "90°E",
+          "name": "TP 5",
+          "tp_frequency": "3786",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "before": {
+            "tp": "5",
+            "frequency": "3786",
+            "polarization": "R",
+            "band": "C",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "15284",
+            "fec": "3/4",
+            "provider_name": "RTRS"
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Yamal 401",
+          "position": "90°E",
+          "name": "TP 3",
+          "tp_frequency": "3640",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "after": {
+            "tp": "3",
+            "frequency": "3640",
+            "polarization": "R",
+            "band": "C",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "15285",
+            "fec": "3/4",
+            "provider_name": "RTRS 1"
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Yamal 401",
+          "position": "90°E",
+          "name": "TP 3",
+          "tp_frequency": "3640",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "after": {
+            "tp": "3",
+            "frequency": "3640",
+            "polarization": "R",
+            "band": "C",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "15285",
+            "fec": "3/4",
+            "provider_name": "RTRS"
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Yamal 401",
+          "position": "90°E",
+          "name": "TP 5",
+          "tp_frequency": "3786",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "after": {
+            "tp": "5",
+            "frequency": "3786",
+            "polarization": "R",
+            "band": "C",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "15284",
+            "fec": "3/4",
+            "provider_name": "RTRS 1"
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Yamal 401",
+          "position": "90°E",
+          "name": "TP 5",
+          "tp_frequency": "3786",
+          "timestamp": "2026-12-24T20:25:57Z",
+          "after": {
+            "tp": "5",
+            "frequency": "3786",
+            "polarization": "R",
+            "band": "C",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "15284",
+            "fec": "3/4",
+            "provider_name": "RTRS"
+          }
+        }
+      ]
+    }
+  ]
 }
