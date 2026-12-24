@@ -52,7 +52,7 @@ jobs:
           root = Path(".")
           required = ["index.html", "manifest.webmanifest", "sw.js",
                       "assets/satexvi-icon.svg", "data/satellites.json",
-                      "data/quality.json", "data/service_changes.json"]
+                      "data/quality.json", "data/service_changes.json", "data/change_history.json"]
           missing = [p for p in required if not (root / p).is_file() or (root / p).stat().st_size == 0]
           if missing:
               raise SystemExit("Missing public runtime files: " + ", ".join(missing))
