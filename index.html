@@ -601,8 +601,8 @@ function renderChangeHistoryList(){
   const hay=[x.satellite,x.name,x.service_name,x.service_name_before,x.service_name_after,x.tp_frequency,(x.changed_fields||[]).join(" "),JSON.stringify(x.before||{}),JSON.stringify(x.after||{})].join(" ").toLocaleLowerCase();
   return !q||hay.includes(q);
  }).sort((a,b)=>(Date.parse(b.timestamp)||0)-(Date.parse(a.timestamp)||0));
- const daily={};filtered.forEach(x=>{const day=changeDayKey(x.timestamp||"")||"نامشخص";daily[day]=(daily[day]||0)+1;});
- const dailyHost=$("changeDailySummary");if(dailyHost){const top=Object.entries(daily).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,30);dailyHost.innerHTML=top.length?'<div class="changefields">خلاصه روزانه · تعداد تغییرات هر روز</div><div class="changedaygrid">'+top.map(([day,count])=>'<div class="changeday"><b>'+esc(day)+'</b><span>'+count.toLocaleString("fa-IR")+' تغییر</span></div>').join("")+'</div>':"";}
+ const daily={};filtered.forEach(x=>{const day=changeDayKey(x.timestamp||"")||"نامشخص";if(!daily[day])daily[day]={added:0,removed:0,modified:0};const kind=x.change||"modified";if(Object.prototype.hasOwnProperty.call(daily[day],kind))daily[day][kind]++;});
+ const dailyHost=$("changeDailySummary");if(dailyHost){const top=Object.entries(daily).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,30);dailyHost.innerHTML=top.length?'<div class="changefields">مقایسه روزانه · افزوده‌شده / حذف‌شده / ویرایش‌شده</div><div class="changedaygrid">'+top.map(([day,count])=>'<div class="changeday"><b>'+esc(day)+'</b><span>+'+count.added.toLocaleString("fa-IR")+' / −'+count.removed.toLocaleString("fa-IR")+' / ✎'+count.modified.toLocaleString("fa-IR")+'</span></div>').join("")+'</div>':"";}
  if(!filtered.length){host.innerHTML='<div class="changeempty">در این بازه و با فیلترهای انتخاب‌شده تغییری ثبت نشده است.</div>';return;}
  const labels={added:"اضافه‌شده",removed:"حذف‌شده",modified:"ویرایش‌شده"},entities={satellite:"ماهواره",transponder:"ترانسپوندر",service:"سرویس"};
  const rows=filtered.slice(0,1000).map(x=>{
@@ -617,7 +617,7 @@ function renderChangeHistoryList(){
 function exportChangeHistory(days){
  if(!changeHistoryData)return;
  const mode=$("changeReportMode").value,cutoff=days===1?0:Date.now()-days*86400000,todayKey=changeDayKey(Date.now());
- const rows=[];
+ const rows=[],counts={added:0,removed:0,modified:0};
  changeHistoryData.runs.forEach(run=>(run.changes||[]).forEach(x=>{
   const timestamp=x.timestamp||run.generated_at||"";
   if((Date.parse(timestamp)||0)<cutoff)return;
@@ -629,7 +629,7 @@ function exportChangeHistory(days){
   const search=$("changeSearch").value.trim().toLocaleLowerCase();
   const hay=[x.satellite,x.name,x.service_name,x.service_name_before,x.service_name_after,x.tp_frequency,JSON.stringify(x.before||{}),JSON.stringify(x.after||{})].join(" ").toLocaleLowerCase();
   if(search&&!hay.includes(search))return;
-  const entity=x.entity||"service",kind=x.change||"modified";
+  const entity=x.entity||"service",kind=x.change||"modified";if(Object.prototype.hasOwnProperty.call(counts,kind))counts[kind]++;
   const kindLabels={added:"اضافه‌شده",removed:"حذف‌شده",modified:"ویرایش‌شده"},entityLabels={satellite:"ماهواره",transponder:"ترانسپوندر",service:"سرویس"};
   const name=x.name||x.service_name_after||x.service_name_before||x.service_name||"";
   const values={timestamp:"زمان: "+formatChangeTime(timestamp),change:"نوع تغییر: "+(kindLabels[kind]||kind),entity:"موجودیت: "+(entityLabels[entity]||entity),satellite:"ماهواره: "+(x.satellite||""),name:"نام: "+name,changed_fields:"فیلدهای تغییرکرده: "+(x.changed_fields||[]).join(", "),before:"مقدار قبلی: "+JSON.stringify(x.before||{}),after:"مقدار جدید: "+JSON.stringify(x.after||{})};
@@ -637,7 +637,7 @@ function exportChangeHistory(days){
   const fields=mode==="technical"?selected:selected.filter(key=>["timestamp","change","entity","satellite","name"].includes(key));
   rows.push(fields.map(key=>values[key]).join("\n"));
  }));
- const header="SatExVi - گزارش تغییرات ماهواره‌ای\nبازه: "+days+" روز اخیر\nتعداد تغییرات: "+rows.length+"\n\n";
+ const header="SatExVi - گزارش تغییرات ماهواره‌ای\nبازه: "+days+" روز اخیر\nتعداد تغییرات: "+rows.length+"\nافزوده‌شده: "+counts.added+" · حذف‌شده: "+counts.removed+" · ویرایش‌شده: "+counts.modified+"\n\n";
  const blob=new Blob(["\uFEFF"+header+rows.join("\n\n")],{type:"text/plain;charset=utf-8"});
  const url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="SatExVi-changes-"+days+"d-"+mode+".txt";a.click();URL.revokeObjectURL(url);
