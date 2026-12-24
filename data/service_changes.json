@@ -1,6 +1,6 @@
 {
-  "schema_version": 1,
-  "generated_at": "2026-12-24T20:40:07Z",
+  "schema_version": 2,
+  "generated_at": "2026-12-24T20:47:19Z",
   "status": "ok",
   "summary": {
     "before_services": 14449,
