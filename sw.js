@@ -1,8 +1,8 @@
 /* SatExVi offline-first service worker */
-const SHELL_CACHE="satexvi-shell-v4";
-const DATA_CACHE="satexvi-data-v2";
+const SHELL_CACHE="satexvi-shell-v5";
+const DATA_CACHE="satexvi-data-v3";
 const SHELL=["./","./index.html","./manifest.webmanifest","./assets/satexvi-icon.svg"];
-const DATA=["./data/satellites.json","./data/quality.json","./data/service_changes.json"];
+const DATA=["./data/satellites.json","./data/quality.json","./data/service_changes.json","./data/change_history.json"];
 self.addEventListener("install",event=>event.waitUntil((async()=>{
  const shell=await caches.open(SHELL_CACHE);
  await shell.addAll(SHELL);
@@ -11,7 +11,7 @@ self.addEventListener("install",event=>event.waitUntil((async()=>{
  const catalogResponse=await fetch("./data/satellites.json",{cache:"no-store"});
  if(!catalogResponse.ok)throw new Error("Could not download the SatExVi catalog during offline setup");
  await data.put("./data/satellites.json",catalogResponse);
- await Promise.allSettled(["./data/quality.json","./data/service_changes.json"].map(async path=>{
+ await Promise.allSettled(["./data/quality.json","./data/service_changes.json","./data/change_history.json"].map(async path=>{
   const response=await fetch(path,{cache:"no-store"});
   if(response.ok)await data.put(path,response);
  }));
