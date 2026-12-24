@@ -82,11 +82,11 @@ jobs:
             const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
               .filter(match => !/application\/gzip-base64/i.test(match[1]))
               .map(match => match[2]).filter(source => source.trim());
-            if (!scripts.length) throw new Error(\`No executable inline scripts found in \${file}\`);
+            if (!scripts.length) throw new Error("No executable inline scripts found in " + file);
             for (const [index, source] of scripts.entries()) {
-              new vm.Script(source, { filename: \`\${file}:inline-script-\${index + 1}\` });
+              new vm.Script(source, { filename: file + ":inline-script-" + (index + 1) });
             }
-            console.log(\`INLINE_JS_PARSE_OK \${file} scripts=\${scripts.length}\`);
+            console.log("INLINE_JS_PARSE_OK " + file + " scripts=" + scripts.length);
           }
           NODE
       - name: Prepare Pages output
