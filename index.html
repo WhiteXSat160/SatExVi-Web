@@ -553,7 +553,7 @@ function renderServiceChanges(report){
 async function init(){
  try{
   setLoadingState(18,"در حال دریافت فایل اصلی اطلاعات ماهواره‌ها…");
-  const r=await fetch("./data/satellites.json",{cache:"no-store"});
+  const catalogController=new AbortController();const catalogTimeout=setTimeout(()=>catalogController.abort(),30000);const r=await fetch("./data/satellites.json",{cache:"no-store",signal:catalogController.signal});clearTimeout(catalogTimeout);
   if(!r.ok)throw new Error("HTTP "+r.status);
   setLoadingState(48,"دریافت اطلاعات کامل شد؛ در حال پردازش کاتالوگ…");
   const d=await r.json();
@@ -676,7 +676,8 @@ function closeInstallGuide(){
 }
 function failLoadingUI(error){
  $("loadRibbon").hidden=true;
- if(!guideWasShown)return;
+ // Surface a recoverable error even when the first-run guide was previously dismissed.
+ $("onboarding").hidden=false;guideWasShown=true;
  $("onboardTitle").textContent="بارگذاری اطلاعات کامل نشد";
  $("onboardIntro").textContent="برای اینکه نسخه آفلاین ناقص نصب نشود، ابتدا باید دریافت اطلاعات کامل شود.";
  $("onboardSpinner").hidden=true;$("onboardStatusText").textContent="خطا در بارگذاری: "+String(error&&error.message||error);
@@ -734,13 +735,14 @@ $("onboardInstallButton").addEventListener("click",async()=>{
 $("onboardContinue").addEventListener("click",closeInstallGuide);
 $("onboardRetry").addEventListener("click",()=>{ $("onboardRetry").hidden=true;$("onboardStatus").classList.remove("load-error");$("onboardSpinner").hidden=false;$("onboardProgress").style.background="";startLoadingUI();init();});
 startLoadingUI();
-const startCatalog=()=>{setLoadingState(12,"در حال شروع بارگذاری اطلاعات…");init();};
+// Start catalog loading immediately. Service-worker installation must never gate the UI/data.
+setLoadingState(12,"در حال شروع بارگذاری اطلاعات…");
+init();
 if('serviceWorker' in navigator && location.protocol!=='file:'){
- navigator.serviceWorker.register('./sw.js')
-  .then(()=>Promise.race([navigator.serviceWorker.ready,new Promise(resolve=>setTimeout(resolve,12000))]))
-  .catch(()=>null)
-  .finally(startCatalog);
-}else startCatalog();
+ navigator.serviceWorker.register('./sw.js').catch(error=>{
+  console.warn('SatExVi offline worker registration failed; online catalog remains available.',error);
+ });
+}
 
 /* Localized labels and charts: independent of the catalog's filtering/export logic. */
 const faLabels={
