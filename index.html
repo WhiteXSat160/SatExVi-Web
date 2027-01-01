@@ -752,7 +752,7 @@ async function buildChannelDirectory(){
      const searchText=[ch.name,provider,satellite.name,position,tp.frequency,tp.polarization,tp.band,tp.system,tp.modulation,tp.symbol_rate,tp.fec,ch.type,ch.format,ch.compression,ch.encryption].join(" ").toLocaleLowerCase();
      rows.push({s:satellite,tp,ch,si,ti,ci,position,provider,type,searchText,positionOrder});
      if(position)positions.add(position);if(provider)providers.add(provider);
-     if(++batch%400===0)await new Promise(resolve=>setTimeout(resolve,0));
+     if(++batch%120===0)await yieldToBrowser();
     }
    }
   }
@@ -952,6 +952,10 @@ function renderSatelliteRoute(){
   if(page==="output"){$("filter-disclosure").open=true;$("outputPanel").open=true;}
   if(page==="search")$("filter-disclosure").open=true;
   document.title="SatExVi — "+({home:"داشبورد",search:"جستجوی ماهواره‌ای",stats:"آمار و تحلیل",changes:"تغییرات ماهواره‌ای",output:"خروجی و گزارش‌گیری",services:"فهرست سرویس‌ها",quality:"کیفیت اطلاعات",orbit:"موقعیت‌های مداری"}[page]);
+  if(page==="services"&&!channelDirectoryReady&&!channelDirectoryBuilding){
+   // Let the route paint before starting any work on the full service index.
+   setTimeout(()=>{if(location.hash==="#services")buildChannelDirectory();},80);
+  }
   return;
  }
  main.classList.remove("app-page");main.classList.add("page-detail");
@@ -1165,11 +1169,8 @@ async function init(){
   updatePresetList();updateSearchProfileList();bind();bindChangeHistory();
   $("loadedAt").textContent="Dataset loaded "+new Date().toLocaleString()+" · ";render();
   finishLoadingUI();renderSatelliteRoute();
-  const directoryHost=$("channelDirectory");
-  if("IntersectionObserver" in window){
-   const directoryObserver=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){directoryObserver.disconnect();buildChannelDirectory();}},{rootMargin:"300px 0px"});
-   directoryObserver.observe(directoryHost);
-  }else setTimeout(()=>buildChannelDirectory(),0);
+  // The global service directory is intentionally not prepared during startup.
+  // It is built only after the user explicitly opens the Services section.
   // The main catalog is usable now; build secondary tools after first paint.
   scheduleIdleTask(()=>renderAnalytics(catalog));
   scheduleIdleTask(updateQualityPanel);
