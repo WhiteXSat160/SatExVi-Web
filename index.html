@@ -874,9 +874,52 @@ function stats(){
  positions.forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;$("position").append(o);});
  renderOrbitalRail(positions);
 }
-function renderOrbitalRail(positions){
+
+function buildCatalogIndexesAndFilters(){
+ const bands=new Set(),polarizations=new Set(),modulations=new Set(),positions=new Set(),positionCounts=new Map();
+ const providers=new Set(),encryptions=new Set(),rates=new Set(),fecs=new Set();
+ const directoryPositions=new Set(),directoryProviders=new Set();
+ let tpCount=0,serviceCount=0;
+ channelDirectoryRows=[];
+ catalog.forEach((s,si)=>{
+  const position=posLabel(s),positionOrder=num(s.position_deg);
+  if(position){positions.add(position);positionCounts.set(position,(positionCounts.get(position)||0)+1);}
+  (s.transponders||[]).forEach((tp,ti)=>{
+   tpCount++;if(tp.band)bands.add(String(tp.band));if(tp.polarization)polarizations.add(String(tp.polarization));if(tp.modulation)modulations.add(String(tp.modulation));
+   if(tp.provider_name)providers.add(String(tp.provider_name).trim());
+   if(tp.symbol_rate)rates.add(String(tp.symbol_rate));if(tp.fec)fecs.add(String(tp.fec));
+   (tp.channels||[]).forEach((ch,ci)=>{
+    serviceCount++;
+    if(ch.provider_name){providers.add(String(ch.provider_name).trim());}
+    if(ch.encryption)encryptions.add(String(ch.encryption));
+    const raw=String(ch.type||"").trim().toLowerCase(),type=["tv","radio","feed","data"].includes(raw)?raw[0].toUpperCase()+raw.slice(1):"Other";
+    const provider=String(ch.provider_name||tp.provider_name||"").trim();
+    const searchText=[ch.name,provider,s.name,position,tp.frequency,tp.polarization,tp.band,tp.system,tp.modulation,tp.symbol_rate,tp.fec,ch.type,ch.format,ch.compression,ch.encryption].join(" ").toLocaleLowerCase();
+    channelDirectoryRows.push({s,tp,ch,si,ti,ci,position,provider,type,searchText,positionOrder});
+    if(position)directoryPositions.add(position);if(provider)directoryProviders.add(provider);
+   });
+  });
+ });
+ $("satCount").textContent=catalog.length.toLocaleString();$("tpCount").textContent=tpCount.toLocaleString();$("serviceCount").textContent=serviceCount.toLocaleString();
+ const sortValues=values=>[...values].filter(Boolean).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+ const fill=(id,label,values)=>{$(id).innerHTML='<option value="">'+label+'</option>'+sortValues(values).map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join("");};
+ fill("provider","All providers",providers);fill("encryption","All encryption",encryptions);fill("symbolRate","All symbol rates",rates);fill("fec","All FEC values",fecs);
+ [["band",bands,v=>v+" band"],["polarization",polarizations,v=>v],["modulation",modulations,v=>v]].forEach(([id,values,label])=>{
+  const el=$(id);while(el.options.length>1)el.remove(1);
+  sortValues(values).forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=label(v);el.append(o);});
+ });
+ const positionList=sortValues(positions).sort((a,b)=>{const x=parseFloat(a)*(a.endsWith("W")?-1:1),y=parseFloat(b)*(b.endsWith("W")?-1:1);return x-y;});
+ const positionSelect=$("position");while(positionSelect.options.length>1)positionSelect.remove(1);
+ positionList.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;positionSelect.append(o);});
+ renderOrbitalRail(positionList,positionCounts);
+ const fillDirectory=(id,values)=>{const el=$(id);sortValues(values).forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;el.append(o);});};
+ fillDirectory("channelDirectoryPosition",directoryPositions);fillDirectory("channelDirectoryProvider",directoryProviders);
+ renderChannelDirectory();
+}
+
+function renderOrbitalRail(positions,counts){
  const host=$("orbitalPositionList");if(!host)return;
- const counts=new Map();catalog.forEach(s=>counts.set(posLabel(s),(counts.get(posLabel(s))||0)+1));
+ if(!counts){counts=new Map();catalog.forEach(s=>counts.set(posLabel(s),(counts.get(posLabel(s))||0)+1));}
  const items=[{value:"",label:"همه",count:catalog.length},...positions.map(p=>({value:p,label:p,count:counts.get(p)||0}))];
  host.innerHTML=items.map(x=>'<button type="button" class="orbit-position '+(x.value===$("position").value?"active":"")+'" data-orbit-position="'+esc(x.value)+'" aria-pressed="'+String(x.value===$("position").value)+'">'+esc(x.label)+'<small>'+Number(x.count).toLocaleString("fa-IR")+' ماهواره</small></button>').join("");
  $("orbitalPositionCount").textContent=$("position").value||("تمام "+positions.length.toLocaleString("fa-IR")+" موقعیت");
@@ -1261,7 +1304,7 @@ async function init(){
   if(!Array.isArray(d)||!d.length)throw new Error("Dataset is empty or invalid");
   catalog=d.filter(s=>s&&Array.isArray(s.transponders));
   setLoadingState(68,"در حال آماده‌سازی جستجو، فیلترها و آمار…");
-  buildDimensionFilters();stats();buildChannelDirectory();
+  buildCatalogIndexesAndFilters();
   updatePresetList();updateSearchProfileList();bind();bindChangeHistory();
   $("loadedAt").textContent="Dataset loaded "+new Date().toLocaleString()+" · ";render();
   finishLoadingUI();renderSatelliteRoute();
