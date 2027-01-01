@@ -598,6 +598,31 @@ main.wrap.detail-mode>#satelliteDetail{display:block}
  .detail-tp>summary{align-items:flex-start;flex-direction:column}
  .detail-tp-title{gap:5px}
 }
+
+/* Mobile channel directory: turn wide data rows into readable cards */
+@media(max-width:640px){
+ .directory-table-wrap{overflow:visible}
+ .directory-table{display:block;min-width:0;width:100%}
+ .directory-table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+ .directory-table tbody{display:grid;gap:9px;padding:10px}
+ .directory-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:9px;background:var(--surface2);overflow:hidden}
+ .directory-table tbody td{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-width:0;padding:9px 10px;white-space:normal;overflow-wrap:anywhere;border-bottom:1px solid var(--line);font-size:11px}
+ .directory-table tbody td:before{font-size:9px;font-weight:700;color:var(--muted)}
+ .directory-table tbody td:nth-child(1){grid-column:1/-1;background:var(--surface);border-bottom:1px solid var(--line)}
+ .directory-table tbody td:nth-child(1):before{content:"شبکه"}
+ .directory-table tbody td:nth-child(2):before{content:"نوع سرویس"}
+ .directory-table tbody td:nth-child(3):before{content:"ارائه‌دهنده"}
+ .directory-table tbody td:nth-child(4){grid-column:1/-1}
+ .directory-table tbody td:nth-child(4):before{content:"ماهواره و موقعیت مداری"}
+ .directory-table tbody td:nth-child(5):before{content:"فرکانس و قطبش"}
+ .directory-table tbody td:nth-child(6){grid-column:1/-1;border-bottom:0}
+ .directory-table tbody td:nth-child(6):before{content:"پارامترهای دریافت"}
+ .directory-table tbody td[colspan]{grid-column:1/-1;display:block;text-align:center;padding:18px}
+ .directory-table tbody td[colspan]:before{content:none}
+ .directory-channel-name{font-size:13px}
+ .directory-secondary{line-height:1.6}
+}
+
 </style>
 </head>
 <body>
