@@ -1,5 +1,5 @@
 /* SatExVi offline-first service worker */
-const SHELL_CACHE="satexvi-shell-v5";
+const SHELL_CACHE="satexvi-shell-v6";
 const DATA_CACHE="satexvi-data-v3";
 const SHELL=["./","./index.html","./manifest.webmanifest","./assets/satexvi-icon.svg"];
 const DATA=["./data/satellites.json","./data/quality.json","./data/service_changes.json","./data/change_history.json"];
