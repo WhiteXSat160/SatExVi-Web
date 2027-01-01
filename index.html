@@ -657,7 +657,7 @@ function renderSavedQualityReport(report){
  const s=report.summary||{},counts=report.counts||{},types=counts.service_types||{};
  const stamp=report.published_at?new Date(report.published_at).toLocaleString("fa-IR"):"زمان انتشار در دسترس نیست";
  const status=report.status||"unknown";
- const statusLabel=status==="warning"?"نیازمند بازبینی":status==="ok"?"سالم":status==="error"?"دارای خطا":status;
+ const statusLabel=({warning:"نیازمند بازبینی",ok:"سالم",success:"موفق",healthy:"سالم",error:"دارای خطا",failed:"ناموفق",unknown:"نامشخص"})[status]||status;
  el.innerHTML='<strong>آخرین گزارش ذخیره‌شده · انتشار: '+esc(stamp)+' · '+esc(statusLabel)+'</strong><span>'+Number(s.satellites||0).toLocaleString("fa-IR")+' ماهواره · '+Number(s.transponders||0).toLocaleString("fa-IR")+' ترانسپوندر · '+Number(s.services||0).toLocaleString("fa-IR")+' سرویس · '+Number(types.TV||0).toLocaleString("fa-IR")+' تلویزیون · '+Number(types.Radio||0).toLocaleString("fa-IR")+' رادیو · '+Number(types.Feed||0).toLocaleString("fa-IR")+' فید · '+Number(types.Data||0).toLocaleString("fa-IR")+' داده · '+Number(s.unknown_services||0).toLocaleString("fa-IR")+' نامشخص · '+Number(report.errors_count||0).toLocaleString("fa-IR")+' خطا · '+Number(report.warnings_count||0).toLocaleString("fa-IR")+' هشدار</span>';
 }
 function updateQualityPanel(){
@@ -1293,7 +1293,7 @@ const faLabels={
 "Public catalog":"کاتالوگ عمومی",
 "Position":"موقعیت مداری","Satellite":"ماهواره","Satellite Name":"نام ماهواره","TP":"ترانسپوندر","Frequency":"فرکانس","قطبش":"قطبش","Polarisation":"قطبش","Band":"باند","System":"سیستم","مدولاسیون":"مدولاسیون","SR":"نرخ سمبل","تصحیح خطا (FEC)":"تصحیح خطا (FEC)","ارائه‌دهنده Name":"نام ارائه‌دهنده","Channel Names":"نام سرویس‌ها",
 "ارائه‌دهنده name":"نام ارائه‌دهنده","Channel name":"نام شبکه","Access status":"وضعیت دسترسی","رمزگذاری":"رمزگذاری",
-"TV":"تلویزیون","Radio":"رادیو","FEED":"فید","DATA":"دیتا","OTHER":"سایر",
+"TV":"تلویزیون","RADIO":"رادیو","Radio":"رادیو","FEED":"فید","DATA":"داده","OTHER":"سایر","UNKNOWN":"نامشخص",
 "تمام رکوردهای کاتالوگ":"تمام رکوردهای کاتالوگ","No satellites match the current filters":"هیچ ماهواره‌ای با فیلترهای فعلی مطابقت ندارد",
 
  "Find satellite data":"جستجوی اطلاعات ماهواره‌ای",
