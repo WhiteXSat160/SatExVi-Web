@@ -218,6 +218,125 @@ html[dir="rtl"] .barfill{margin-left:auto}
 :root[data-theme="light"] .onboard-help{background:#fff7e8;border-color:#ead3a5;color:#735624}
 :root[data-theme="light"] .onboard-help strong{color:#684714}
 
+.credit{margin-top:12px;color:var(--muted);font-size:13px;line-height:1.7}.credit a{color:var(--teal);font-weight:700;text-decoration:none;text-underline-offset:3px}.credit a:hover,.credit a:focus-visible{text-decoration:underline}.credit a:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+
+/* SatExVi workspace redesign — navigation, hierarchy and mobile-first density */
+main.wrap{display:flex;flex-direction:column;gap:0}
+#dashboard{order:0}
+#stats{order:1}
+#toolbar{order:2;scroll-margin-top:76px}
+.resultsbar{order:3}
+.comparebar{order:4}
+#comparePanel{order:5}
+#catalog{order:6}
+#pagination{order:7}
+#analytics{order:8}
+#qualityPanel{order:9}
+#changesPanel{order:10}
+.hero{grid-template-columns:minmax(0,1.35fr) minmax(250px,.65fr);padding-top:30px}
+.hero h1{font-size:clamp(30px,4.3vw,48px);line-height:1.18;letter-spacing:0}
+.hero h1 br{display:none}
+.hero h1 span{display:inline-block;margin-inline-start:6px}
+.heroaside{border-inline-start:3px solid var(--teal)}
+.stats{margin-top:8px;margin-bottom:18px}
+.stat{position:relative;overflow:hidden}
+.stat strong{font-variant-numeric:tabular-nums}
+.toolbar{scroll-margin-top:76px}
+.toolbarhead h2{font-size:17px}
+.filters{grid-template-columns:repeat(4,minmax(0,1fr))}
+.filters .field:first-child{grid-column:span 2}
+.resultsbar{padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:var(--surface-glass)}
+.resultsbar strong{font-size:16px}
+.sortrow{flex-wrap:wrap}
+.catalog{scroll-margin-top:76px}
+.satcard{border-radius:14px}
+.satmain{padding:15px 17px}
+.tpgroup summary{gap:10px}
+.tpname{flex:1;min-width:0}
+.tpcount{font-variant-numeric:tabular-nums}
+.analytics,.qualitypanel,.changespanel{margin-top:18px}
+.analyticshead h2,.qualityhead h2,.changeshead h2{font-size:16px}
+.chartcard,.qualitymetric,.changemetric{border-radius:11px}
+.quicknav{gap:5px}
+.quicknav .navlink{padding:7px 10px}
+.navright{min-width:0}
+.nav{min-width:0}
+:where(.toolbar,.analytics,.qualitypanel,.changespanel,.comparebar,.comparepanel){scroll-margin-top:76px}
+html[data-theme="light"] .resultsbar{background:#ffffffd9}
+html[data-theme="light"] .heroaside{background:linear-gradient(135deg,#f0faf8,#fff)}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr}
+ .heroaside{max-width:none}
+ .filters{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .filters .field:first-child{grid-column:span 3}
+}
+@media(max-width:620px){
+ .topbar{height:auto;min-height:56px;padding:7px 0}
+ .nav{align-items:center;gap:7px}
+ .brand{font-size:11px;gap:7px;letter-spacing:0}
+ .brandmark{width:30px;height:30px;flex:0 0 30px}
+ .navright{flex:1;justify-content:flex-end;gap:6px;flex-wrap:nowrap}
+ .quicknav{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;scrollbar-width:none;justify-content:flex-start;padding:2px 0}
+ .quicknav::-webkit-scrollbar{display:none}
+ .quicknav .navlink{font-size:10px;padding:7px 9px;flex:0 0 auto}
+ #themeToggle{font-size:0;width:36px;height:36px;padding:0;display:grid;place-items:center;flex:0 0 36px}
+ #themeToggle:after{content:"◐";font-size:16px}
+ .statuspill{display:none}
+ .hero{padding:22px 0 13px;gap:12px}
+ .hero h1{font-size:30px;line-height:1.35;margin:7px 0}
+ .hero p{font-size:13px;line-height:1.8}
+ .heroaside{padding:12px 14px}
+ .heroaside strong{font-size:12px}
+ .heroaside span{font-size:11px;line-height:1.7}
+ .stats{gap:7px;margin:8px 0 13px}
+ .stat{padding:10px 11px;border-radius:11px}
+ .stathead{font-size:10px}
+ .stat strong{font-size:23px}
+ .stat small{font-size:9px}
+ .toolbar{padding:11px;border-radius:13px}
+ .toolbarhead{align-items:flex-start;flex-direction:column;gap:3px}
+ .toolbarhead h2{font-size:15px}
+ .filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .filters .field:first-child{grid-column:1/-1}
+ .morefilters{align-items:stretch;gap:7px}
+ .morefilters .check{font-size:11px;flex-wrap:wrap}
+ .morefilters .textbtn{margin-inline-start:auto}
+ .resultsbar{padding:10px;gap:9px;margin:12px 0 9px}
+ .sortrow{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%}
+ .sortrow .muted{display:none}
+ .sortrow #sort{grid-column:1/-1;width:100%;height:40px}
+ .sortrow .exportbtn{min-height:40px}
+ .catalog{gap:8px}
+ .satmain{gap:8px;padding:11px}
+ .satname h3{font-size:13px;line-height:1.5}
+ .satmeta{font-size:10px}
+ .expand{padding:8px 9px;font-size:11px;white-space:nowrap}
+ .satright{gap:5px}
+ .tpgroup summary{align-items:flex-start;flex-wrap:wrap;padding:10px}
+ .tpname{gap:5px}
+ .tpname .chip{font-size:9px}
+ .tpcount{width:100%;text-align:left}
+ .analytics,.qualitypanel,.changespanel{padding:12px;margin-top:13px}
+ .analyticshead,.qualityhead,.changeshead{gap:8px}
+ .analyticsgrid{grid-template-columns:1fr}
+ .chartwide{grid-column:auto}
+ .orbitbars{grid-template-columns:1fr}
+ .qualitycounts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .changefilters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .changefilters .changeSearch{grid-column:1/-1}
+ .changeexport{flex-wrap:wrap}
+ .changefieldselect{gap:9px}
+ .comparebar{align-items:flex-start}
+ .compareactions{width:100%}
+ .compareactions>*{flex:1}
+ footer{font-size:10px;padding:16px 0 25px}
+}
+@media(min-width:1100px){
+ main.wrap{display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
+ .hero{padding-top:34px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
 </style>
 </head>
 <body>
@@ -891,7 +1010,52 @@ const faLabels={
 "Position":"موقعیت مداری","Satellite":"ماهواره","Satellite Name":"نام ماهواره","TP":"ترانسپوندر","Frequency":"فرکانس","Polarization":"قطبش","Polarisation":"قطبش","Band":"باند","System":"سیستم","Modulation":"مدولاسیون","SR":"نرخ سمبل","FEC":"FEC","Provider Name":"نام ارائه‌دهنده","Channel Names":"نام سرویس‌ها",
 "Provider name":"نام ارائه‌دهنده","Channel name":"نام شبکه","Access status":"وضعیت دسترسی","Encryption":"رمزگذاری",
 "TV":"تلویزیون","Radio":"رادیو","FEED":"فید","DATA":"دیتا","OTHER":"سایر",
-"All catalog entries":"تمام رکوردهای کاتالوگ","No satellites match the current filters":"هیچ ماهواره‌ای با فیلترهای فعلی مطابقت ندارد"
+"All catalog entries":"تمام رکوردهای کاتالوگ","No satellites match the current filters":"هیچ ماهواره‌ای با فیلترهای فعلی مطابقت ندارد",
+
+ "Find satellite data":"جستجوی اطلاعات ماهواره‌ای",
+ "All catalog entries":"تمام رکوردهای کاتالوگ",
+ "Satellite catalog":"کاتالوگ ماهواره‌ای",
+ "Loading catalog data…":"در حال بارگذاری اطلاعات کاتالوگ…",
+ "Satellite intelligence · Global catalog":"کاوشگر ماهواره‌ای · کاتالوگ جهانی",
+ "Explore the":"کاوش در",
+ "orbital landscape.":"جهان مداری",
+ "Search satellite positions, compare transponders and discover TV, radio, feed and data services across the catalog.":"موقعیت‌های مداری را جستجو کنید، ترانسپوندرها را مقایسه کنید و سرویس‌های تلویزیونی، رادیویی، فید و دیتا را بیابید.",
+ "One catalog. Every service type.":"یک کاتالوگ؛ تمام انواع سرویس",
+ "Browse orbital positions from 30°W to 130°E. Filter by frequency, band, polarization, transmission system and service.":"موقعیت‌های مداری از ۳۰ درجه غربی تا ۱۳۰ درجه شرقی را مرور کنید و بر اساس فرکانس، باند، قطبش، سیستم انتقال و نوع سرویس فیلتر کنید.",
+ "Satellites":"ماهواره‌ها","Orbital spacecraft entries":"ماهواره‌های ثبت‌شده",
+ "Transponders":"ترانسپوندرها","Frequency records":"رکوردهای فرکانسی",
+ "Services":"سرویس‌ها","TV · Radio · Feed · Data":"تلویزیون · رادیو · فید · دیتا",
+ "Orbital span":"پوشش مداری","30°W through 130°E":"از ۳۰° غربی تا ۱۳۰° شرقی",
+ "Search everything":"جستجو در همه اطلاعات",
+ "Satellite, channel, provider, frequency…":"ماهواره، شبکه، ارائه‌دهنده یا فرکانس…",
+ "Service type":"نوع سرویس","All services":"همه سرویس‌ها","Television":"تلویزیون","Feeds":"فیدها",
+ "Orbital position":"موقعیت مداری","All positions":"همه موقعیت‌ها","Frequency band":"باند فرکانسی","All bands":"همه باندها",
+ "Transmission":"سیستم انتقال","All systems":"همه سیستم‌ها","Polarization":"قطبش",
+ "All modulation":"همه مدولاسیون‌ها","Provider":"ارائه‌دهنده","All providers":"همه ارائه‌دهندگان",
+ "Encryption":"رمزگذاری","All encryption":"همه انواع رمزگذاری","Symbol rate":"نرخ سمبل",
+ "All symbol rates":"همه نرخ‌ها","All FEC values":"همه مقادیر FEC",
+ "Free-to-air only":"فقط شبکه‌های آزاد (FTA)","Only transponders with services":"فقط ترانسپوندرهای دارای سرویس",
+ "Hide empty service lists":"پنهان‌کردن فهرست‌های خالی","Reset all filters ↺":"بازنشانی همه فیلترها ↺",
+ "Cards":"کارت‌ها","Table":"جدول","Export TXT":"خروجی TXT","Sort":"مرتب‌سازی",
+ "Most services":"بیشترین سرویس","Most transponders":"بیشترین ترانسپوندر",
+ "Transponder comparison":"مقایسه ترانسپوندرها","Clear selection":"پاک‌کردن انتخاب",
+ "↓ Compare TXT":"↓ مقایسه TXT","↓ Compare CSV":"↓ مقایسه CSV",
+ "← Previous":"→ قبلی","Next →":"بعدی ←",
+ "Satellite":"ماهواره","Position":"موقعیت مداری","Bands":"باندها","TPs":"ترانسپوندرها",
+ "Details":"جزئیات","Open details":"نمایش جزئیات","Explore ↓":"مشاهده جزئیات ↓",
+ "Total services":"مجموع سرویس‌ها","matching services":"سرویس منطبق",
+ "Service":"سرویس","Type":"نوع","Provider":"ارائه‌دهنده","Format":"قالب","Codec":"کُدک",
+ "No matching entries":"موردی مطابق فیلترها پیدا نشد",
+ "Try a broader search or reset one or more filters.":"عبارت جستجو را کوتاه‌تر کنید یا بخشی از فیلترها را بازنشانی کنید.",
+ "Page ":"صفحه "," of ":" از ","Showing ":"نمایش ",
+ "CATALOG ANALYTICS":"تحلیل کاتالوگ","DATA QUALITY · LIVE CATALOG AUDIT":"کیفیت داده · ارزیابی زنده کاتالوگ",
+ "Catalog integrity":"سلامت و یکپارچگی کاتالوگ","Calculating…":"در حال محاسبه…",
+ "Latest saved audit":"آخرین ارزیابی ذخیره‌شده","Loading persisted validation report…":"در حال بارگذاری گزارش اعتبارسنجی…",
+ "Review unclassified services and source-page exceptions":"بررسی سرویس‌های دسته‌بندی‌نشده و استثناهای صفحات منبع",
+ "Satellite change history · 30 days":"تاریخچه تغییرات ماهواره‌ای · ۳۰ روز",
+ "Prepared by the ":"تهیه‌شده توسط تیم ","EPGnews team":"تیم EPGnews",
+ "English":"فارسی"
+
 };
 function translateNode(node){
  if(node.nodeType===Node.TEXT_NODE){const raw=node.nodeValue,trim=raw.trim();if(!trim)return;const translated=faLabels[trim];if(translated)node.nodeValue=raw.replace(trim,translated);}
