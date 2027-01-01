@@ -607,21 +607,23 @@ function stats(){
 async function buildCatalogIndexesAndFilters(){
  const bands=new Set(),polarizations=new Set(),modulations=new Set(),positions=new Set(),positionCounts=new Map();
  const providers=new Set(),encryptions=new Set(),rates=new Set(),fecs=new Set();
- let tpCount=0,serviceCount=0;
+ let tpCount=0,serviceCount=0,workSinceYield=0;
  for(let si=0;si<catalog.length;si++){
   const s=catalog[si],position=posLabel(s);
   if(position){positions.add(position);positionCounts.set(position,(positionCounts.get(position)||0)+1);}
   for(const tp of (s.transponders||[])){
-   tpCount++;if(tp.band)bands.add(String(tp.band));if(tp.polarization)polarizations.add(String(tp.polarization));if(tp.modulation)modulations.add(String(tp.modulation));
+   tpCount++;workSinceYield++;
+   if(tp.band)bands.add(String(tp.band));if(tp.polarization)polarizations.add(String(tp.polarization));if(tp.modulation)modulations.add(String(tp.modulation));
    if(tp.provider_name)providers.add(String(tp.provider_name).trim());
    if(tp.symbol_rate)rates.add(String(tp.symbol_rate));if(tp.fec)fecs.add(String(tp.fec));
    for(const ch of (tp.channels||[])){
-    serviceCount++;
+    serviceCount++;workSinceYield++;
     if(ch.provider_name)providers.add(String(ch.provider_name).trim());
     if(ch.encryption)encryptions.add(String(ch.encryption));
+    if(workSinceYield>=800){workSinceYield=0;await new Promise(resolve=>setTimeout(resolve,0));}
    }
+   if(workSinceYield>=800){workSinceYield=0;await new Promise(resolve=>setTimeout(resolve,0));}
   }
-  if(si%4===3)await yieldToBrowser();
  }
  $("satCount").textContent=catalog.length.toLocaleString();$("tpCount").textContent=tpCount.toLocaleString();$("serviceCount").textContent=serviceCount.toLocaleString();
  const sortValues=values=>[...values].filter(Boolean).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
