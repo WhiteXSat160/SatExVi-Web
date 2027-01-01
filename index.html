@@ -566,6 +566,7 @@ main.app-page.page-detail>#satelliteDetail{display:block}
 "use strict";
 const $=id=>document.getElementById(id),PAGE_SIZE=12;
 let catalog=[],filtered=[],page=1,viewMode="cards",qualityReport=null,advanced=[],registry=[],selectedFields=[],searchTextCache=new WeakMap(),visibleChannelCache=new WeakMap(),visibleTPsCache=new WeakMap(),serviceCountCache=new WeakMap(),activeQuery="",searchDebounce=null,channelDirectoryRows=[],channelDirectoryFiltered=[],channelDirectoryReady=false,channelDirectoryBuilding=false,channelDirectoryPage=1,channelDirectorySearchTimer=null,channelDirectoryLastQuery=null,channelDirectoryLastFilters=null,channelDirectoryLastSort=null,satelliteDetailSearchCache=new WeakMap(),satelliteDetailSearchTimer=null,transponderPage=1,transponderPageKey="",transponderSummaryCache=new WeakMap();
+let analyticsReady=false,qualityReady=false,changesReady=false,registryReady=false,registryBuilding=false;
 const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=v=>{const n=Number(v);return v!==""&&v!=null&&Number.isFinite(n)?n:NaN};
 const posLabel=s=>{const d=num(s.position_deg)||0;return d===0?"0°":Math.abs(d)+"°"+(d<0?"W":"E")};
@@ -604,6 +605,16 @@ async function buildRegistry(){
  $("fieldKey").innerHTML=registry.map(f=>'<option value="'+esc(f.id)+'">'+esc(LEVEL_LABELS[f.level]+" · "+f.label+" ("+f.values.length+")")+'</option>').join("");
  renderOutputFields();
  refreshFieldValues();
+}
+async function ensureRegistry(){
+ if(registryReady||registryBuilding)return;
+ registryBuilding=true;
+ try{
+  await buildRegistry();
+  selectedFields=registry.filter(f=>["satellite.name","satellite.position","transponder.band","transponder.tp","transponder.system","transponder.modulation","transponder.frequency","transponder.symbol_rate","transponder.polarization","transponder.fec","transponder.provider_name","service.name","service.provider_name","service.compression","service.format","service.encryption"].includes(f.id)).map(f=>f.id);
+  renderOutputFields();registryReady=true;
+ }catch(error){console.warn("Deferred SatExVi field registry failed",error);}
+ finally{registryBuilding=false;}
 }
 function fieldObject(f,s,t,c){return f.level==="satellite"?s:f.level==="transponder"?t:c;}
 function valueOf(f,s,t,c){const o=fieldObject(f,s,t,c);return o?scalar(getKey(o,f.key)):"";}
@@ -724,7 +735,7 @@ function updateQualityPanel(){
  $("qualityExceptions").innerHTML='<div class="qualityexceptions"><strong>نوع سرویس:</strong> '+Object.entries(types).map(([k,v])=>esc(({TV:"تلویزیون",Radio:"رادیو",Feed:"فید",Data:"داده",unknown:"نامشخص"})[k]||k)+" "+v.toLocaleString("fa-IR")).join(" · ")+'<br><strong>وضعیت صفحه منبع:</strong> '+pageText+'<br><strong>ماهواره‌های فاقد صفحه جزئیات:</strong> '+noDetailHtml+'<br><strong>سرویس‌های دسته‌بندی‌نشده:</strong> '+unknownHtml+'<p>رکوردهای نامشخص با همین وضعیت نگهداری می‌شوند و بدون شواهد به تلویزیون، رادیو، فید یا داده تبدیل نمی‌شوند.</p></div>';
 }
 function card(s){
- const tps=visibleTPs(s),chCount=tps.reduce((n,t)=>n+visibleChannels(s,t).length,0),index=catalog.indexOf(s),id="sat-"+index,p=posLabel(s),bands=[...new Set((s.transponders||[]).map(t=>t.band).filter(Boolean))].sort();
+ const tps=visibleTPs(s),hasAnyFilters=!!($("q").value.trim()||$("band").value||$("system").value||$("polarization").value||$("modulation").value||$("symbolRate").value||$("fec").value||$("provider").value||$("type").value||$("encryption").value||$("minFreq").value||$("maxFreq").value||$("withServices").checked||$("hideEmpty").checked||$("fta").checked||advanced.length),chCount=hasAnyFilters?tps.reduce((n,t)=>n+visibleChannels(s,t).length,0):services(s),index=catalog.indexOf(s),id="sat-"+index,p=posLabel(s),bands=[...new Set((s.transponders||[]).map(t=>t.band).filter(Boolean))].sort();
  return '<article class="satcard"><div class="satmain"><div class="satname"><div class="orbiticon">◉</div><div><h3>'+esc(s.name)+'</h3><div class="satmeta"><span class="pos">'+esc(p)+'</span><span>·</span><span>'+tps.length+' ترانسپوندر</span><span>·</span><span>'+chCount+' سرویس منطبق</span></div><div class="sat-bandlist">'+bands.map(b=>'<span class="chip">'+esc(b)+' باند</span>').join("")+'</div></div></div><div class="satright"><div class="mini"><b>'+services(s).toLocaleString()+'</b><small>کل سرویس‌ها</small></div><button class="expand" type="button" data-open="'+id+'">جزئیات سریع ↓</button><button class="expand detail-open" type="button" data-detail-satellite="'+index+'">صفحه ماهواره ↗</button></div></div><div class="satdetails" id="'+id+'" data-loaded="false" hidden></div></article>';
 }
 function satelliteQuickDetails(s){
@@ -952,6 +963,11 @@ function renderSatelliteRoute(){
   if(page==="output"){$("filter-disclosure").open=true;$("outputPanel").open=true;}
   if(page==="search")$("filter-disclosure").open=true;
   document.title="SatExVi — "+({home:"داشبورد",search:"جستجوی ماهواره‌ای",stats:"آمار و تحلیل",changes:"تغییرات ماهواره‌ای",output:"خروجی و گزارش‌گیری",services:"فهرست سرویس‌ها",quality:"کیفیت اطلاعات",orbit:"موقعیت‌های مداری"}[page]);
+  // Expensive secondary views are prepared only when the user opens them.
+  if(page==="stats"&&!analyticsReady){analyticsReady=true;scheduleIdleTask(()=>{if(location.hash==="#stats")renderAnalytics(catalog);});}
+  if(page==="quality"&&!qualityReady){qualityReady=true;scheduleIdleTask(async()=>{try{const qr=await fetch("./data/quality.json",{cache:"no-store"});if(qr.ok){const qd=await qr.json();if(qd&&qd.schema_version===1&&qd.summary&&qd.counts)qualityReport=qd;}}catch(_){}if(location.hash==="#quality")updateQualityPanel();});}
+  if(page==="changes"&&!changesReady){changesReady=true;scheduleIdleTask(async()=>{try{const cr=await fetch("./data/service_changes.json",{cache:"no-store"});if(!cr.ok)throw new Error("latest change report HTTP "+cr.status);const cd=await cr.json();let hd=null;try{const hr=await fetch("./data/change_history.json",{cache:"no-store"});if(hr.ok)hd=await hr.json();}catch(_){}if(location.hash==="#changes")renderServiceChanges(cd,hd);}catch(_){if(location.hash==="#changes")renderServiceChanges(null,null);}});}
+  if((page==="search"||page==="output")&&!registryReady&&!registryBuilding){setTimeout(()=>ensureRegistry(),60);}
   if(page==="services"&&!channelDirectoryReady&&!channelDirectoryBuilding){
    // Let the route paint before starting any work on the full service index.
    setTimeout(()=>{if(location.hash==="#services")buildChannelDirectory();},80);
@@ -1169,20 +1185,8 @@ async function init(){
   updatePresetList();updateSearchProfileList();bind();bindChangeHistory();
   $("loadedAt").textContent="Dataset loaded "+new Date().toLocaleString()+" · ";render();
   finishLoadingUI();renderSatelliteRoute();
-  // The global service directory is intentionally not prepared during startup.
-  // It is built only after the user explicitly opens the Services section.
-  // The main catalog is usable now; build secondary tools after first paint.
-  scheduleIdleTask(()=>renderAnalytics(catalog));
-  scheduleIdleTask(updateQualityPanel);
-  scheduleIdleTask(()=>{buildRegistry().then(()=>{
-   selectedFields=registry.filter(f=>["satellite.name","satellite.position","transponder.band","transponder.tp","transponder.system","transponder.modulation","transponder.frequency","transponder.symbol_rate","transponder.polarization","transponder.fec","transponder.provider_name","service.name","service.provider_name","service.compression","service.format","service.encryption"].includes(f.id)).map(f=>f.id);
-   renderOutputFields();
-  }).catch(error=>console.warn("Deferred SatExVi field registry failed",error));});
-  scheduleIdleTask(async()=>{
-   try{const qr=await fetch("./data/quality.json",{cache:"no-store"});if(qr.ok){const qd=await qr.json();if(qd&&qd.schema_version===1&&qd.summary&&qd.counts)qualityReport=qd;}}catch(_){}
-   try{const cr=await fetch("./data/service_changes.json",{cache:"no-store"});if(!cr.ok)throw new Error("latest change report HTTP "+cr.status);const cd=await cr.json();let hd=null;try{const hr=await fetch("./data/change_history.json",{cache:"no-store"});if(hr.ok)hd=await hr.json();}catch(_){}renderServiceChanges(cd,hd);}catch(_){renderServiceChanges(null,null);}
-   updateQualityPanel();
-  });
+  // Secondary views are intentionally deferred until the user opens them.
+  // This keeps the catalog responsive instead of scanning all services in the background.
  }catch(e){
   $("catalog").innerHTML='<div class="empty error"><strong>بارگذاری کاتالوگ ناموفق بود</strong>'+esc(e.message)+'</div>';
   $("resultMeta").textContent="بارگذاری داده‌ها با خطا مواجه شد";
