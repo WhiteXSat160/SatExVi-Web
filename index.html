@@ -1061,13 +1061,37 @@ function bindChangeHistory(){
  $("exportChangesWeek").addEventListener("click",()=>exportChangeHistory(7));
  $("exportChangesMonth").addEventListener("click",()=>exportChangeHistory(30));
 }
+function loadCatalogData(){
+ return new Promise(resolve=>{
+  if(!("Worker" in window)){fetchCatalogOnMainThread().then(resolve).catch(error=>{throw error;});return;}
+  let worker;
+  try{worker=new Worker("./catalog-worker.js");}catch(_){fetchCatalogOnMainThread().then(resolve).catch(error=>{throw error;});return;}
+  let settled=false;
+  const finish=(value,error)=>{
+   if(settled)return;settled=true;worker.terminate();
+   if(error){fetchCatalogOnMainThread().then(resolve).catch(()=>resolve(null));}
+   else resolve(value);
+  };
+  worker.onmessage=event=>{
+   const data=event.data||{};
+   if(data.type==="progress"){setLoadingState(32,data.message||"در حال دریافت و تجزیه اطلاعات ماهواره‌ها…");return;}
+   if(data.type==="catalog")finish(data.catalog);
+   else if(data.type==="error")finish(null,new Error(data.message||"Catalog worker failed"));
+  };
+  worker.onerror=()=>finish(null,new Error("Catalog worker unavailable"));
+  worker.postMessage({type:"load",url:"./data/satellites.json"});
+ });
+}
+async function fetchCatalogOnMainThread(){
+ const response=await fetch("./data/satellites.json",{cache:"no-store"});
+ if(!response.ok)throw new Error("HTTP "+response.status);
+ return response.json();
+}
 async function init(){
  try{
   setLoadingState(18,"در حال دریافت فایل اصلی اطلاعات ماهواره‌ها…");
-  const r=await fetch("./data/satellites.json",{cache:"no-store"});
-  if(!r.ok)throw new Error("HTTP "+r.status);
-  setLoadingState(48,"دریافت اطلاعات کامل شد؛ در حال پردازش کاتالوگ…");
-  const d=await r.json();
+  const d=await loadCatalogData();
+  setLoadingState(48,"دریافت و تجزیه اطلاعات کامل شد؛ در حال آماده‌سازی کاتالوگ…");
   if(!Array.isArray(d)||!d.length)throw new Error("Dataset is empty or invalid");
   catalog=d.filter(s=>s&&Array.isArray(s.transponders));
   setLoadingState(68,"در حال آماده‌سازی جستجو، فیلترها و آمار…");
