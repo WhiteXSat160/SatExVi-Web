@@ -1580,7 +1580,7 @@
             "name": "Hispan TV",
             "provider_name": "SES",
             "type": "TV",
-            "compression": "",
+            "compression": "MPEG-4",
             "format": "HD",
             "encryption": "",
             "access_status": "CLEAR_HD"
@@ -1601,7 +1601,7 @@
             "compression": "",
             "format": "",
             "encryption": "",
-            "access_status": "CLEAR_SD"
+            "access_status": "CLEAR_HD"
           }
         ]
       },
@@ -1613,7 +1613,7 @@
         "system": "DVB-S2",
         "modulation": "QPSK",
         "symbol_rate": "4000",
-        "fec": "5/6",
+        "fec": "3/4",
         "provider_name": "",
         "channels": [
           {
@@ -1666,7 +1666,7 @@
             "name": "Supreme Master TV",
             "provider_name": "Telefónica Servicios Audiovisuales",
             "type": "TV",
-            "compression": "MPEG-4",
+            "compression": "MPEG-2",
             "format": "SD",
             "encryption": "",
             "access_status": "CLEAR_SD"
@@ -1741,7 +1741,7 @@
             "compression": "",
             "format": "",
             "encryption": "",
-            "access_status": "CLEAR_SD"
+            "access_status": "CLEAR_HD"
           },
           {
             "name": "RFI Español",
@@ -1802,7 +1802,7 @@
         "polarization": "V",
         "band": "Ku",
         "system": "DVB-S2",
-        "modulation": "",
+        "modulation": "8PSK",
         "symbol_rate": "4200",
         "fec": "2/3",
         "provider_name": "",
@@ -10306,6 +10306,15 @@
             "access_status": "CLEAR_SD"
           },
           {
+            "name": "Tanasuh Quran",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "",
+            "access_status": "CLEAR_HD"
+          },
+          {
             "name": "FR",
             "provider_name": "",
             "type": "TV",
@@ -12673,10 +12682,10 @@
             "name": "Falestinona Channel",
             "provider_name": "Palsat",
             "type": "TV",
-            "compression": "MPEG-2",
-            "format": "SD",
+            "compression": "MPEG-4",
+            "format": "HD",
             "encryption": "",
-            "access_status": "CLEAR_SD"
+            "access_status": "CLEAR_HD"
           },
           {
             "name": "Alaraby TV",
@@ -16617,6 +16626,28 @@
         "channels": []
       },
       {
+        "tp": "E25",
+        "frequency": "12188",
+        "polarization": "H",
+        "band": "Ku",
+        "system": "DVB-S2",
+        "modulation": "8PSK",
+        "symbol_rate": "27500",
+        "fec": "3/4",
+        "provider_name": "",
+        "channels": [
+          {
+            "name": "Amman TV",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "",
+            "access_status": "CLEAR_HD"
+          }
+        ]
+      },
+      {
         "tp": "E28",
         "frequency": "12245",
         "polarization": "V",
@@ -17566,24 +17597,6 @@
             "format": "HD",
             "encryption": "",
             "access_status": "CLEAR_HD"
-          },
-          {
-            "name": "[test card]",
-            "provider_name": "Nilesat",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          },
-          {
-            "name": "[test card]",
-            "provider_name": "Nilesat",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
           }
         ]
       },
@@ -26027,11 +26040,146 @@
         "modulation": "",
         "symbol_rate": "28000",
         "fec": "7/8",
-        "provider_name": "One",
+        "provider_name": "",
         "channels": [
           {
+            "name": "Minimax Hungary",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "Conax Cryptoworks Irdeto Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "M1 (Hungary)",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "Conax Cryptoworks Irdeto Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "Investigation Discovery Hungary",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "Conax Cryptoworks Irdeto Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "Eurosport 2",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "Conax Cryptoworks Irdeto Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "Viasat Explore East",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "Conax Cryptoworks Irdeto Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "Sport 1 Hungary",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "Conax Cryptoworks Irdeto Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "Sport 2 Hungary",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "Conax Cryptoworks Irdeto Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "HBO 2 Central Europe",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "Conax Cryptoworks Irdeto Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "HBO Hungary",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "Conax Cryptoworks Irdeto Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "Travel Channel Europe",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "Conax Cryptoworks Irdeto Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "M2",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "Conax Cryptoworks Irdeto Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "Spektrum Home",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "Conax Cryptoworks Irdeto Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "FashionTV Europe",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "Conax Cryptoworks Irdeto Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "Duna TV",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "Conax Cryptoworks Irdeto Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "Discovery Channel Hungary",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "Conax Cryptoworks Irdeto Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
             "name": "Petöfi Rádió",
-            "provider_name": "One",
+            "provider_name": "",
             "type": "Radio",
             "compression": "",
             "format": "",
@@ -26040,7 +26188,7 @@
           },
           {
             "name": "Kossuth Rádió",
-            "provider_name": "One",
+            "provider_name": "",
             "type": "Radio",
             "compression": "",
             "format": "",
@@ -26049,7 +26197,7 @@
           },
           {
             "name": "Bartók Rádió",
-            "provider_name": "One",
+            "provider_name": "",
             "type": "Radio",
             "compression": "",
             "format": "",
@@ -27965,11 +28113,146 @@
         "modulation": "",
         "symbol_rate": "28000",
         "fec": "7/8",
-        "provider_name": "One",
+        "provider_name": "",
         "channels": [
           {
+            "name": "Minimax Hungary",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "Conax Cryptoworks Irdeto Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "M1 (Hungary)",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "Conax Cryptoworks Irdeto Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "Investigation Discovery Hungary",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "Conax Cryptoworks Irdeto Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "Eurosport 2",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "Conax Cryptoworks Irdeto Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "Viasat Explore East",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "Conax Cryptoworks Irdeto Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "Sport 1 Hungary",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "Conax Cryptoworks Irdeto Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "Sport 2 Hungary",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "Conax Cryptoworks Irdeto Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "HBO 2 Central Europe",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "Conax Cryptoworks Irdeto Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "HBO Hungary",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "Conax Cryptoworks Irdeto Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "Travel Channel Europe",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "Conax Cryptoworks Irdeto Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "M2",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "Conax Cryptoworks Irdeto Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "Spektrum Home",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "Conax Cryptoworks Irdeto Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "FashionTV Europe",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "Conax Cryptoworks Irdeto Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "Duna TV",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "Conax Cryptoworks Irdeto Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "Discovery Channel Hungary",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "Conax Cryptoworks Irdeto Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
             "name": "Petöfi Rádió",
-            "provider_name": "One",
+            "provider_name": "",
             "type": "Radio",
             "compression": "",
             "format": "",
@@ -27978,7 +28261,7 @@
           },
           {
             "name": "Kossuth Rádió",
-            "provider_name": "One",
+            "provider_name": "",
             "type": "Radio",
             "compression": "",
             "format": "",
@@ -27987,7 +28270,7 @@
           },
           {
             "name": "Bartók Rádió",
-            "provider_name": "One",
+            "provider_name": "",
             "type": "Radio",
             "compression": "",
             "format": "",
@@ -30800,16 +31083,44 @@
         "frequency": "3846",
         "polarization": "R",
         "band": "C",
-        "system": "DVB-S2",
-        "modulation": "8PSK",
-        "symbol_rate": "30000",
-        "fec": "2/3",
-        "provider_name": "",
-        "channels": []
+        "system": "DVB-S",
+        "modulation": "",
+        "symbol_rate": "8160",
+        "fec": "3/4",
+        "provider_name": "Addis Media Network",
+        "channels": [
+          {
+            "name": "Addis Media Network",
+            "provider_name": "Addis Media Network",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "",
+            "access_status": "CLEAR_HD"
+          },
+          {
+            "name": "Addis Media Network Plus",
+            "provider_name": "Addis Media Network",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "",
+            "access_status": "CLEAR_HD"
+          },
+          {
+            "name": "Addis FM 96.3",
+            "provider_name": "Addis Media Network",
+            "type": "Radio",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          }
+        ]
       },
       {
         "tp": "7C",
-        "frequency": "3878",
+        "frequency": "3873",
         "polarization": "R",
         "band": "C",
         "system": "DVB-S2",
@@ -30818,15 +31129,6 @@
         "fec": "3/4",
         "provider_name": "StarTimes TV Nigeria",
         "channels": [
-          {
-            "name": "StarTimes TV Guide English",
-            "provider_name": "StarTimes TV Nigeria",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          },
           {
             "name": "Wakaati TV",
             "provider_name": "StarTimes TV Nigeria",
@@ -30855,15 +31157,6 @@
             "access_status": "CLEAR_SD"
           },
           {
-            "name": "Saira Movies TV",
-            "provider_name": "StarTimes TV Nigeria",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          },
-          {
             "name": "Ulaff TV",
             "provider_name": "StarTimes TV Nigeria",
             "type": "TV",
@@ -30873,34 +31166,7 @@
             "access_status": "CLEAR_SD"
           },
           {
-            "name": "Tambarin Hausa TV",
-            "provider_name": "StarTimes TV Nigeria",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          },
-          {
             "name": "Advocate Broadcasting Network",
-            "provider_name": "StarTimes TV Nigeria",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          },
-          {
-            "name": "3rd Eye Africa TV",
-            "provider_name": "StarTimes TV Nigeria",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          },
-          {
-            "name": "Wazobia TV",
             "provider_name": "StarTimes TV Nigeria",
             "type": "TV",
             "compression": "MPEG-4",
@@ -30921,6 +31187,18 @@
       },
       {
         "tp": "7C",
+        "frequency": "3878",
+        "polarization": "R",
+        "band": "C",
+        "system": "",
+        "modulation": "",
+        "symbol_rate": "",
+        "fec": "",
+        "provider_name": "",
+        "channels": []
+      },
+      {
+        "tp": "7C",
         "frequency": "3889",
         "polarization": "R",
         "band": "C",
@@ -30930,6 +31208,15 @@
         "fec": "3/4",
         "provider_name": "StarTimes TV Nigeria",
         "channels": [
+          {
+            "name": "Brekete Family TV",
+            "provider_name": "StarTimes TV Nigeria",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
           {
             "name": "NTA Sports 24",
             "provider_name": "StarTimes TV Nigeria",
@@ -31189,15 +31476,6 @@
             "format": "SD",
             "encryption": "Conax",
             "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
-          },
-          {
-            "name": "Arise & Shine TV",
-            "provider_name": "StarTimes TV Tanzania",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
           },
           {
             "name": "ST Novela E Plus",
@@ -31465,6 +31743,15 @@
             "access_status": "CLEAR_SD"
           },
           {
+            "name": "Top TV",
+            "provider_name": "StarTimes TV Uganda",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
             "name": "BBS TV",
             "provider_name": "StarTimes TV Uganda",
             "type": "TV",
@@ -31511,6 +31798,15 @@
           },
           {
             "name": "KBS TV",
+            "provider_name": "StarTimes TV Uganda",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "Nyce TV",
             "provider_name": "StarTimes TV Uganda",
             "type": "TV",
             "compression": "MPEG-4",
@@ -32419,7 +32715,7 @@
         "system": "DVB-S2",
         "modulation": "8PSK",
         "symbol_rate": "2476",
-        "fec": "3/4",
+        "fec": "8/9",
         "provider_name": "",
         "channels": [
           {
@@ -32568,7 +32864,7 @@
             "access_status": "CLEAR_SD"
           },
           {
-            "name": "Digital Congo TV",
+            "name": "[test card]",
             "provider_name": "",
             "type": "TV",
             "compression": "MPEG-2",
@@ -32586,7 +32882,7 @@
             "access_status": "CLEAR_SD"
           },
           {
-            "name": "RTNC 3",
+            "name": "[test card]",
             "provider_name": "",
             "type": "TV",
             "compression": "MPEG-2",
@@ -32600,78 +32896,6 @@
             "type": "TV",
             "compression": "MPEG-2",
             "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          },
-          {
-            "name": "[test card]",
-            "provider_name": "",
-            "type": "TV",
-            "compression": "MPEG-2",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          },
-          {
-            "name": "10'ème Rue TV",
-            "provider_name": "",
-            "type": "TV",
-            "compression": "MPEG-2",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          },
-          {
-            "name": "RTVS 1",
-            "provider_name": "",
-            "type": "TV",
-            "compression": "MPEG-2",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          },
-          {
-            "name": "[test card]",
-            "provider_name": "",
-            "type": "TV",
-            "compression": "MPEG-2",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          },
-          {
-            "name": "[test card]",
-            "provider_name": "",
-            "type": "TV",
-            "compression": "MPEG-2",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          },
-          {
-            "name": "RTNC Radio",
-            "provider_name": "",
-            "type": "Radio",
-            "compression": "",
-            "format": "",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          },
-          {
-            "name": "Digital Congo FM",
-            "provider_name": "",
-            "type": "Radio",
-            "compression": "",
-            "format": "",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          },
-          {
-            "name": "RTGA Radio",
-            "provider_name": "",
-            "type": "Radio",
-            "compression": "",
-            "format": "",
             "encryption": "",
             "access_status": "CLEAR_SD"
           },
@@ -32867,9 +33091,9 @@
         "polarization": "R",
         "band": "C",
         "system": "DVB-S2",
-        "modulation": "QPSK",
+        "modulation": "8PSK",
         "symbol_rate": "1666",
-        "fec": "3/4",
+        "fec": "5/6",
         "provider_name": "",
         "channels": [
           {
@@ -34320,7 +34544,7 @@
         "band": "L",
         "system": "DVB-S2",
         "modulation": "QPSK",
-        "symbol_rate": "3585",
+        "symbol_rate": "3500",
         "fec": "2/3",
         "provider_name": "",
         "channels": [
@@ -44932,7 +45156,7 @@
             "access_status": "CLEAR_SD"
           },
           {
-            "name": "BFBS Christmas",
+            "name": "BFBS Party",
             "provider_name": "BFBS",
             "type": "Radio",
             "compression": "",
@@ -50073,6 +50297,15 @@
             "format": "SD",
             "encryption": "",
             "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "AL 24 News International",
+            "provider_name": "Globecast",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "",
+            "access_status": "CLEAR_HD"
           },
           {
             "name": "National Prison Radio",
@@ -58304,18 +58537,6 @@
             "access_status": "CLEAR_HD"
           }
         ]
-      },
-      {
-        "tp": "J2",
-        "frequency": "21638",
-        "polarization": "H",
-        "band": "C",
-        "system": "",
-        "modulation": "",
-        "symbol_rate": "",
-        "fec": "",
-        "provider_name": "",
-        "channels": []
       }
     ]
   },
@@ -62909,7 +63130,7 @@
         "provider_name": "ARD Digital",
         "channels": [
           {
-            "name": "Tagesschau 24",
+            "name": "Tagesschau Live promo",
             "provider_name": "ARD Digital",
             "type": "TV",
             "compression": "MPEG-4",
@@ -66687,6 +66908,15 @@
             "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
           },
           {
+            "name": "Dragon TV International",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "HEVC",
+            "format": "HD",
+            "encryption": "Topwell VisionCrypt",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
             "name": "Hunan TV International",
             "provider_name": "",
             "type": "TV",
@@ -66733,15 +66963,6 @@
           },
           {
             "name": "Phoenix InfoNews Channel",
-            "provider_name": "",
-            "type": "TV",
-            "compression": "HEVC",
-            "format": "HD",
-            "encryption": "",
-            "access_status": "CLEAR_HD"
-          },
-          {
-            "name": "Dragon TV International",
             "provider_name": "",
             "type": "TV",
             "compression": "HEVC",
@@ -73948,9 +74169,9 @@
             "provider_name": "Asharq",
             "type": "TV",
             "compression": "MPEG-4",
-            "format": "HD",
+            "format": "SD",
             "encryption": "",
-            "access_status": "CLEAR_HD"
+            "access_status": "CLEAR_SD"
           },
           {
             "name": "Radio Asharq",
@@ -74207,10 +74428,10 @@
             "name": "Falestinona Channel",
             "provider_name": "Palsat",
             "type": "TV",
-            "compression": "MPEG-2",
-            "format": "SD",
+            "compression": "MPEG-4",
+            "format": "HD",
             "encryption": "",
-            "access_status": "CLEAR_SD"
+            "access_status": "CLEAR_HD"
           },
           {
             "name": "(PBC feeds)",
@@ -74536,8 +74757,8 @@
             "type": "TV",
             "compression": "HEVC",
             "format": "HD",
-            "encryption": "",
-            "access_status": "CLEAR_HD"
+            "encryption": "Nagravision",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
           },
           {
             "name": "Thmanyah.1",
@@ -74941,6 +75162,15 @@
             "format": "SD",
             "encryption": "",
             "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "Pixetra TV",
+            "provider_name": "Profen",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "",
+            "access_status": "CLEAR_HD"
           }
         ]
       },
@@ -75871,6 +76101,24 @@
           },
           {
             "name": "Candy TV",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "Apinto TV",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "Doctor 3 Days TV",
             "provider_name": "",
             "type": "TV",
             "compression": "MPEG-4",
@@ -83252,12 +83500,24 @@
       },
       {
         "tp": "73",
-        "frequency": "12505",
+        "frequency": "12503",
         "polarization": "H",
         "band": "Ku",
         "system": "DVB-S2",
-        "modulation": "8PSK",
-        "symbol_rate": "4937",
+        "modulation": "",
+        "symbol_rate": "4285",
+        "fec": "3/4",
+        "provider_name": "",
+        "channels": []
+      },
+      {
+        "tp": "73",
+        "frequency": "12508",
+        "polarization": "H",
+        "band": "Ku",
+        "system": "DVB-S2",
+        "modulation": "",
+        "symbol_rate": "4285",
         "fec": "3/4",
         "provider_name": "",
         "channels": []
@@ -84603,7 +84863,7 @@
             "access_status": "CLEAR_SD"
           },
           {
-            "name": "Now Christmas",
+            "name": "Clubland",
             "provider_name": "Sky UK",
             "type": "TV",
             "compression": "MPEG-4",
@@ -88197,18 +88457,6 @@
         "channels": []
       },
       {
-        "tp": "",
-        "frequency": "11494",
-        "polarization": "H",
-        "band": "Ku",
-        "system": "DVB-S2",
-        "modulation": "",
-        "symbol_rate": "4937",
-        "fec": "3/4",
-        "provider_name": "",
-        "channels": []
-      },
-      {
         "tp": "DEE2",
         "frequency": "11498",
         "polarization": "V",
@@ -88299,18 +88547,6 @@
         "system": "DVB-S2",
         "modulation": "8PSK",
         "symbol_rate": "4937",
-        "fec": "3/4",
-        "provider_name": "",
-        "channels": []
-      },
-      {
-        "tp": "DEE4",
-        "frequency": "11556",
-        "polarization": "V",
-        "band": "Ku",
-        "system": "DVB-S2",
-        "modulation": "8PSK",
-        "symbol_rate": "3333",
         "fec": "3/4",
         "provider_name": "",
         "channels": []
@@ -92603,12 +92839,12 @@
       },
       {
         "tp": "",
-        "frequency": "12511",
+        "frequency": "12509",
         "polarization": "H",
         "band": "Ku",
         "system": "DVB-S2",
-        "modulation": "8PSK",
-        "symbol_rate": "9600",
+        "modulation": "",
+        "symbol_rate": "7200",
         "fec": "3/4",
         "provider_name": "",
         "channels": []
@@ -93201,26 +93437,7 @@
         "symbol_rate": "30000",
         "fec": "5/6",
         "provider_name": "Tring",
-        "channels": [
-          {
-            "name": "[Big Brother VIP Albania 1 info card]",
-            "provider_name": "Tring",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          },
-          {
-            "name": "[Big Brother VIP Albania 2 info card]",
-            "provider_name": "Tring",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          }
-        ]
+        "channels": []
       },
       {
         "tp": "",
@@ -95688,7 +95905,7 @@
         "band": "L",
         "system": "DVB-S2",
         "modulation": "8PSK",
-        "symbol_rate": "15484",
+        "symbol_rate": "15284",
         "fec": "3/4",
         "provider_name": "RTRS 1",
         "channels": [
@@ -95698,8 +95915,8 @@
             "type": "TV",
             "compression": "MPEG-4",
             "format": "SD",
-            "encryption": "GoSTcrypt",
-            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+            "encryption": "",
+            "access_status": "CLEAR_SD"
           },
           {
             "name": "Match!",
@@ -95707,8 +95924,8 @@
             "type": "TV",
             "compression": "MPEG-4",
             "format": "SD",
-            "encryption": "GoSTcrypt",
-            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+            "encryption": "",
+            "access_status": "CLEAR_SD"
           },
           {
             "name": "NTV",
@@ -95782,7 +95999,7 @@
         "band": "L",
         "system": "DVB-S2",
         "modulation": "8PSK",
-        "symbol_rate": "15484",
+        "symbol_rate": "15284",
         "fec": "3/4",
         "provider_name": "RTRS",
         "channels": [
@@ -95792,8 +96009,8 @@
             "type": "TV",
             "compression": "MPEG-4",
             "format": "SD",
-            "encryption": "GoSTcrypt",
-            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+            "encryption": "",
+            "access_status": "CLEAR_SD"
           },
           {
             "name": "Rossiya 24",
@@ -97578,18 +97795,6 @@
         "channels": []
       },
       {
-        "tp": "32",
-        "frequency": "11822",
-        "polarization": "H",
-        "band": "Ku",
-        "system": "",
-        "modulation": "",
-        "symbol_rate": "",
-        "fec": "",
-        "provider_name": "",
-        "channels": []
-      },
-      {
         "tp": "33",
         "frequency": "11825",
         "polarization": "V",
@@ -98567,6 +98772,15 @@
           },
           {
             "name": "Rumeli TV",
+            "provider_name": "D-Smart",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "Anadolum TV",
             "provider_name": "D-Smart",
             "type": "TV",
             "compression": "MPEG-4",
@@ -100374,7 +100588,7 @@
             "access_status": "CLEAR_SD"
           },
           {
-            "name": "Pixetra TV promo",
+            "name": "Pixetra TV",
             "provider_name": "",
             "type": "TV",
             "compression": "MPEG-4",
@@ -100562,7 +100776,7 @@
             "access_status": "CLEAR_SD"
           },
           {
-            "name": "Pixetra TV promo",
+            "name": "Pixetra TV",
             "provider_name": "",
             "type": "TV",
             "compression": "MPEG-4",
@@ -101790,7 +102004,7 @@
             "access_status": "CLEAR_HD"
           },
           {
-            "name": "Pixetra TV promo",
+            "name": "Pixetra TV",
             "provider_name": "",
             "type": "TV",
             "compression": "MPEG-4",
@@ -102966,6 +103180,15 @@
             "access_status": "CLEAR_SD"
           },
           {
+            "name": "[Dharti TV test card]",
+            "provider_name": "Azercosmos",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "",
+            "access_status": "CLEAR_HD"
+          },
+          {
             "name": "Sun News (Pakistan)",
             "provider_name": "Azercosmos",
             "type": "TV",
@@ -102976,15 +103199,6 @@
           },
           {
             "name": "K21 News",
-            "provider_name": "Azercosmos",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          },
-          {
-            "name": "Ocean News UK",
             "provider_name": "Azercosmos",
             "type": "TV",
             "compression": "MPEG-4",
@@ -103036,15 +103250,6 @@
             "format": "HD",
             "encryption": "",
             "access_status": "CLEAR_HD"
-          },
-          {
-            "name": "Jeet Sports",
-            "provider_name": "Azercosmos",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
           },
           {
             "name": "14 News HD",
@@ -106734,18 +106939,6 @@
       },
       {
         "tp": "",
-        "frequency": "3624",
-        "polarization": "R",
-        "band": "C",
-        "system": "DVB-S",
-        "modulation": "",
-        "symbol_rate": "4808",
-        "fec": "5/6",
-        "provider_name": "",
-        "channels": []
-      },
-      {
-        "tp": "",
         "frequency": "3634",
         "polarization": "R",
         "band": "C",
@@ -107104,7 +107297,7 @@
             "access_status": "CLEAR_HD"
           },
           {
-            "name": "Cinemachi Bolly",
+            "name": "Cinemachi Telenovela",
             "provider_name": "Moreplex TV",
             "type": "TV",
             "compression": "HEVC",
@@ -107189,7 +107382,7 @@
             "access_status": "CLEAR_HD"
           },
           {
-            "name": "SuperSport Africa",
+            "name": "Flame",
             "provider_name": "Moreplex TV",
             "type": "TV",
             "compression": "HEVC",
@@ -107198,7 +107391,7 @@
             "access_status": "CLEAR_HD"
           },
           {
-            "name": "RT News",
+            "name": "SuperSport Africa Africa",
             "provider_name": "Moreplex TV",
             "type": "TV",
             "compression": "HEVC",
@@ -107252,6 +107445,15 @@
         "fec": "3/4",
         "provider_name": "Tuta TV",
         "channels": [
+          {
+            "name": "Belarus 24",
+            "provider_name": "Tuta TV",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "",
+            "access_status": "CLEAR_HD"
+          },
           {
             "name": "Belarus 24",
             "provider_name": "Tuta TV",
@@ -107445,7 +107647,7 @@
             "access_status": "CLEAR_HD"
           },
           {
-            "name": "Iran Shahr promo",
+            "name": "Iran Shahr",
             "provider_name": "Wide Network Solutions",
             "type": "TV",
             "compression": "MPEG-4",
@@ -113409,6 +113611,37 @@
         ]
       },
       {
+        "tp": "A2",
+        "frequency": "12504",
+        "polarization": "V",
+        "band": "Ku",
+        "system": "DVB-S2",
+        "modulation": "8PSK",
+        "symbol_rate": "1100",
+        "fec": "5/6",
+        "provider_name": "",
+        "channels": [
+          {
+            "name": "Allahdhah TV",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "Allahdhah FM",
+            "provider_name": "",
+            "type": "Radio",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          }
+        ]
+      },
+      {
         "tp": "A1",
         "frequency": "12508",
         "polarization": "H",
@@ -113476,7 +113709,7 @@
         "system": "DVB-S",
         "modulation": "",
         "symbol_rate": "27500",
-        "fec": "2/3",
+        "fec": "3/4",
         "provider_name": "Menasat",
         "channels": [
           {
@@ -113586,6 +113819,28 @@
             "format": "",
             "encryption": "",
             "access_status": "CLEAR_SD"
+          }
+        ]
+      },
+      {
+        "tp": "A6",
+        "frequency": "12628",
+        "polarization": "V",
+        "band": "Ku",
+        "system": "DVB-S2",
+        "modulation": "8PSK",
+        "symbol_rate": "1665",
+        "fec": "5/6",
+        "provider_name": "",
+        "channels": [
+          {
+            "name": "Rojava TV (Germany)",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "",
+            "access_status": "CLEAR_HD"
           }
         ]
       },
@@ -113731,22 +113986,12 @@
         "frequency": "12679",
         "polarization": "V",
         "band": "Ku",
-        "system": "DVB-S2",
-        "modulation": "8PSK",
-        "symbol_rate": "1665",
-        "fec": "5/6",
+        "system": "",
+        "modulation": "",
+        "symbol_rate": "",
+        "fec": "",
         "provider_name": "",
-        "channels": [
-          {
-            "name": "Rojava TV (Germany)",
-            "provider_name": "",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "HD",
-            "encryption": "",
-            "access_status": "CLEAR_HD"
-          }
-        ]
+        "channels": []
       },
       {
         "tp": "A5",
@@ -113765,31 +114010,12 @@
         "frequency": "12683",
         "polarization": "V",
         "band": "Ku",
-        "system": "DVB-S2",
-        "modulation": "8PSK",
-        "symbol_rate": "1100",
-        "fec": "5/6",
+        "system": "",
+        "modulation": "",
+        "symbol_rate": "",
+        "fec": "",
         "provider_name": "",
-        "channels": [
-          {
-            "name": "Allahdhah TV",
-            "provider_name": "",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          },
-          {
-            "name": "Allahdhah FM",
-            "provider_name": "",
-            "type": "Radio",
-            "compression": "",
-            "format": "",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          }
-        ]
+        "channels": []
       }
     ]
   },
@@ -115417,6 +115643,15 @@
             "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
           },
           {
+            "name": "Sky News International",
+            "provider_name": "Anuvu",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "PowerVu",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
             "name": "BBC News",
             "provider_name": "Anuvu",
             "type": "TV",
@@ -115625,6 +115860,15 @@
           },
           {
             "name": "Mediaset Italia",
+            "provider_name": "Anuvu",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "PowerVu",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "Rai News 24",
             "provider_name": "Anuvu",
             "type": "TV",
             "compression": "MPEG-4",
@@ -117150,6 +117394,146 @@
     ]
   },
   {
+    "name": "Intelsat 36",
+    "position": "61°E",
+    "position_deg": 61.0,
+    "page_status": "parsed",
+    "transponders": [
+      {
+        "tp": "SF13K",
+        "frequency": "11728",
+        "polarization": "V",
+        "band": "Ku",
+        "system": "",
+        "modulation": "",
+        "symbol_rate": "",
+        "fec": "",
+        "provider_name": "",
+        "channels": []
+      },
+      {
+        "tp": "SF14K",
+        "frequency": "11728",
+        "polarization": "H",
+        "band": "Ku",
+        "system": "",
+        "modulation": "",
+        "symbol_rate": "",
+        "fec": "",
+        "provider_name": "",
+        "channels": []
+      },
+      {
+        "tp": "SF15K",
+        "frequency": "11768",
+        "polarization": "V",
+        "band": "Ku",
+        "system": "",
+        "modulation": "",
+        "symbol_rate": "",
+        "fec": "",
+        "provider_name": "",
+        "channels": []
+      },
+      {
+        "tp": "SF16K",
+        "frequency": "11768",
+        "polarization": "H",
+        "band": "Ku",
+        "system": "",
+        "modulation": "",
+        "symbol_rate": "",
+        "fec": "",
+        "provider_name": "",
+        "channels": []
+      },
+      {
+        "tp": "SF17K",
+        "frequency": "11808",
+        "polarization": "V",
+        "band": "Ku",
+        "system": "",
+        "modulation": "",
+        "symbol_rate": "",
+        "fec": "",
+        "provider_name": "",
+        "channels": []
+      },
+      {
+        "tp": "SF18K",
+        "frequency": "11808",
+        "polarization": "H",
+        "band": "Ku",
+        "system": "",
+        "modulation": "",
+        "symbol_rate": "",
+        "fec": "",
+        "provider_name": "",
+        "channels": []
+      },
+      {
+        "tp": "SF19K",
+        "frequency": "11848",
+        "polarization": "V",
+        "band": "Ku",
+        "system": "",
+        "modulation": "",
+        "symbol_rate": "",
+        "fec": "",
+        "provider_name": "",
+        "channels": []
+      },
+      {
+        "tp": "SF20K",
+        "frequency": "11848",
+        "polarization": "H",
+        "band": "Ku",
+        "system": "",
+        "modulation": "",
+        "symbol_rate": "",
+        "fec": "",
+        "provider_name": "",
+        "channels": []
+      },
+      {
+        "tp": "SF21K",
+        "frequency": "11888",
+        "polarization": "V",
+        "band": "Ku",
+        "system": "",
+        "modulation": "",
+        "symbol_rate": "",
+        "fec": "",
+        "provider_name": "",
+        "channels": []
+      },
+      {
+        "tp": "SF22K",
+        "frequency": "11888",
+        "polarization": "H",
+        "band": "Ku",
+        "system": "",
+        "modulation": "",
+        "symbol_rate": "",
+        "fec": "",
+        "provider_name": "",
+        "channels": []
+      },
+      {
+        "tp": "SF23K",
+        "frequency": "11928",
+        "polarization": "V",
+        "band": "Ku",
+        "system": "",
+        "modulation": "",
+        "symbol_rate": "",
+        "fec": "",
+        "provider_name": "",
+        "channels": []
+      }
+    ]
+  },
+  {
     "name": "Intelsat 39",
     "position": "62°E",
     "position_deg": 62.0,
@@ -117946,146 +118330,6 @@
         "system": "DVB-S2",
         "modulation": "8PSK",
         "symbol_rate": "2112",
-        "fec": "",
-        "provider_name": "",
-        "channels": []
-      }
-    ]
-  },
-  {
-    "name": "Intelsat 36",
-    "position": "64°E",
-    "position_deg": 64.0,
-    "page_status": "parsed",
-    "transponders": [
-      {
-        "tp": "SF13K",
-        "frequency": "11728",
-        "polarization": "V",
-        "band": "Ku",
-        "system": "",
-        "modulation": "",
-        "symbol_rate": "",
-        "fec": "",
-        "provider_name": "",
-        "channels": []
-      },
-      {
-        "tp": "SF14K",
-        "frequency": "11728",
-        "polarization": "H",
-        "band": "Ku",
-        "system": "",
-        "modulation": "",
-        "symbol_rate": "",
-        "fec": "",
-        "provider_name": "",
-        "channels": []
-      },
-      {
-        "tp": "SF15K",
-        "frequency": "11768",
-        "polarization": "V",
-        "band": "Ku",
-        "system": "",
-        "modulation": "",
-        "symbol_rate": "",
-        "fec": "",
-        "provider_name": "",
-        "channels": []
-      },
-      {
-        "tp": "SF16K",
-        "frequency": "11768",
-        "polarization": "H",
-        "band": "Ku",
-        "system": "",
-        "modulation": "",
-        "symbol_rate": "",
-        "fec": "",
-        "provider_name": "",
-        "channels": []
-      },
-      {
-        "tp": "SF17K",
-        "frequency": "11808",
-        "polarization": "V",
-        "band": "Ku",
-        "system": "",
-        "modulation": "",
-        "symbol_rate": "",
-        "fec": "",
-        "provider_name": "",
-        "channels": []
-      },
-      {
-        "tp": "SF18K",
-        "frequency": "11808",
-        "polarization": "H",
-        "band": "Ku",
-        "system": "",
-        "modulation": "",
-        "symbol_rate": "",
-        "fec": "",
-        "provider_name": "",
-        "channels": []
-      },
-      {
-        "tp": "SF19K",
-        "frequency": "11848",
-        "polarization": "V",
-        "band": "Ku",
-        "system": "",
-        "modulation": "",
-        "symbol_rate": "",
-        "fec": "",
-        "provider_name": "",
-        "channels": []
-      },
-      {
-        "tp": "SF20K",
-        "frequency": "11848",
-        "polarization": "H",
-        "band": "Ku",
-        "system": "",
-        "modulation": "",
-        "symbol_rate": "",
-        "fec": "",
-        "provider_name": "",
-        "channels": []
-      },
-      {
-        "tp": "SF21K",
-        "frequency": "11888",
-        "polarization": "V",
-        "band": "Ku",
-        "system": "",
-        "modulation": "",
-        "symbol_rate": "",
-        "fec": "",
-        "provider_name": "",
-        "channels": []
-      },
-      {
-        "tp": "SF22K",
-        "frequency": "11888",
-        "polarization": "H",
-        "band": "Ku",
-        "system": "",
-        "modulation": "",
-        "symbol_rate": "",
-        "fec": "",
-        "provider_name": "",
-        "channels": []
-      },
-      {
-        "tp": "SF23K",
-        "frequency": "11928",
-        "polarization": "V",
-        "band": "Ku",
-        "system": "",
-        "modulation": "",
-        "symbol_rate": "",
         "fec": "",
         "provider_name": "",
         "channels": []
@@ -126763,7 +127007,7 @@
             "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
           },
           {
-            "name": "BFBS Christmas",
+            "name": "BFBS Party",
             "provider_name": "BFBS",
             "type": "Radio",
             "compression": "",
@@ -128090,7 +128334,7 @@
             "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
           },
           {
-            "name": "BFBS Christmas",
+            "name": "BFBS Party",
             "provider_name": "BFBS",
             "type": "Radio",
             "compression": "",
@@ -129671,6 +129915,46 @@
             "access_status": "CLEAR_SD"
           }
         ]
+      },
+      {
+        "tp": "",
+        "frequency": "12632",
+        "polarization": "V",
+        "band": "Ku",
+        "system": "DVB-S2",
+        "modulation": "QPSK",
+        "symbol_rate": "6000",
+        "fec": "3/4",
+        "provider_name": "TAS",
+        "channels": [
+          {
+            "name": "Hwazan TV",
+            "provider_name": "TAS",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "World TV",
+            "provider_name": "TAS",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "Wei Xin TV",
+            "provider_name": "TAS",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "",
+            "access_status": "CLEAR_HD"
+          }
+        ]
       }
     ]
   },
@@ -130462,7 +130746,7 @@
             "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
           },
           {
-            "name": "[Muslim FM info card]",
+            "name": "[Voice of Islam info card]",
             "provider_name": "National Telecom",
             "type": "TV",
             "compression": "MPEG-4",
@@ -130804,7 +131088,7 @@
         "provider_name": "PSI",
         "channels": [
           {
-            "name": "Monomax Sports",
+            "name": "Mono 29",
             "provider_name": "PSI",
             "type": "TV",
             "compression": "MPEG-4",
@@ -138535,33 +138819,6 @@
             "access_status": "CLEAR_SD"
           },
           {
-            "name": "Naaptol Tamil",
-            "provider_name": "Lamhas",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          },
-          {
-            "name": "Naaptol Malayalam",
-            "provider_name": "Lamhas",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          },
-          {
-            "name": "Naaptol Telugu",
-            "provider_name": "Lamhas",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          },
-          {
             "name": "Bansal News",
             "provider_name": "Lamhas",
             "type": "TV",
@@ -138644,6 +138901,15 @@
           },
           {
             "name": "FGN Channel",
+            "provider_name": "Lamhas",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "Tabbar Hits",
             "provider_name": "Lamhas",
             "type": "TV",
             "compression": "MPEG-4",
@@ -140241,8 +140507,8 @@
   },
   {
     "name": "Express AT1",
-    "position": "89°E",
-    "position_deg": 89.0,
+    "position": "89.5°E",
+    "position_deg": 89.5,
     "page_status": "parsed",
     "transponders": []
   },
@@ -144111,6 +144377,15 @@
           },
           {
             "name": "& pictures",
+            "provider_name": "Encompass",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "Conax",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "Zee Café",
             "provider_name": "Encompass",
             "type": "TV",
             "compression": "MPEG-4",
@@ -148909,7 +149184,7 @@
             "access_status": "CLEAR_SD"
           },
           {
-            "name": "[test card]",
+            "name": "Living India News",
             "provider_name": "DD Free Dish",
             "type": "TV",
             "compression": "MPEG-4",
@@ -153307,6 +153582,18 @@
         ]
       },
       {
+        "tp": "8",
+        "frequency": "4019",
+        "polarization": "H",
+        "band": "C",
+        "system": "DVB-S",
+        "modulation": "",
+        "symbol_rate": "4250",
+        "fec": "3/4",
+        "provider_name": "",
+        "channels": []
+      },
+      {
         "tp": "9",
         "frequency": "4029",
         "polarization": "H",
@@ -154439,6 +154726,15 @@
             "access_status": "CLEAR_SD"
           },
           {
+            "name": "Living India News",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
             "name": "Vip News",
             "provider_name": "",
             "type": "TV",
@@ -155159,76 +155455,12 @@
         "frequency": "11293",
         "polarization": "V",
         "band": "Ku",
-        "system": "DVB-S2",
-        "modulation": "QPSK",
-        "symbol_rate": "9000",
-        "fec": "3/4",
+        "system": "",
+        "modulation": "",
+        "symbol_rate": "",
+        "fec": "",
         "provider_name": "",
-        "channels": [
-          {
-            "name": "Bharat 24",
-            "provider_name": "",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          },
-          {
-            "name": "ISRO Nepal promo",
-            "provider_name": "",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          },
-          {
-            "name": "ISRO Bangladesh promo",
-            "provider_name": "",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          },
-          {
-            "name": "ISRO Maldives promo",
-            "provider_name": "",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          },
-          {
-            "name": "[BBS Radio 1 test card]",
-            "provider_name": "",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          },
-          {
-            "name": "DD Sports",
-            "provider_name": "",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          },
-          {
-            "name": "[BBS Radio 2 test card]",
-            "provider_name": "",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          }
-        ]
+        "channels": []
       },
       {
         "tp": "",
@@ -155473,12 +155705,85 @@
         "frequency": "11328",
         "polarization": "V",
         "band": "Ku",
-        "system": "",
-        "modulation": "",
-        "symbol_rate": "",
-        "fec": "",
+        "system": "DVB-S2",
+        "modulation": "8PSK",
+        "symbol_rate": "9000",
+        "fec": "3/4",
         "provider_name": "",
-        "channels": []
+        "channels": [
+          {
+            "name": "Bharat 24",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "ISRO Nepal promo",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "ISRO Bangladesh promo",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "ISRO Sri Lanka promo",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "ISRO Maldives promo",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "[BBS Radio 1 test card]",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "DD Sports",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "[BBS Radio 2 test card]",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          }
+        ]
       },
       {
         "tp": "",
@@ -158813,6 +159118,15 @@
             "access_status": "CLEAR_SD"
           },
           {
+            "name": "Jesus Christ TV Pakistan",
+            "provider_name": "AsiaSat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
             "name": "Zindagi TV",
             "provider_name": "AsiaSat",
             "type": "TV",
@@ -158867,18 +159181,6 @@
             "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
           }
         ]
-      },
-      {
-        "tp": "7V",
-        "frequency": "3900",
-        "polarization": "V",
-        "band": "C",
-        "system": "",
-        "modulation": "",
-        "symbol_rate": "",
-        "fec": "",
-        "provider_name": "",
-        "channels": []
       },
       {
         "tp": "9H",
@@ -165328,6 +165630,73 @@
       },
       {
         "tp": "",
+        "frequency": "4048",
+        "polarization": "H",
+        "band": "C",
+        "system": "DVB-S",
+        "modulation": "",
+        "symbol_rate": "11066",
+        "fec": "3/4",
+        "provider_name": "",
+        "channels": [
+          {
+            "name": "Fujian South East TV",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "AVS",
+            "format": "HD",
+            "encryption": "Irdeto",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          {
+            "name": "Fujian Urban Radio",
+            "provider_name": "",
+            "type": "Radio",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "Fujian News Radio",
+            "provider_name": "",
+            "type": "Radio",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "Fujian Economic Radio",
+            "provider_name": "",
+            "type": "Radio",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "Fujian South East Radio",
+            "provider_name": "",
+            "type": "Radio",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "Fujian Traffic Radio",
+            "provider_name": "",
+            "type": "Radio",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          }
+        ]
+      },
+      {
+        "tp": "",
         "frequency": "4053",
         "polarization": "V",
         "band": "C",
@@ -168137,7 +168506,16 @@
         "provider_name": "AsiaSat",
         "channels": [
           {
-            "name": "TVRI World",
+            "name": "TVRI Jakarta",
+            "provider_name": "AsiaSat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "",
+            "access_status": "CLEAR_HD"
+          },
+          {
+            "name": "TVRI Yogyakarta",
             "provider_name": "AsiaSat",
             "type": "TV",
             "compression": "MPEG-4",
@@ -168156,6 +168534,15 @@
           },
           {
             "name": "TVRI Sumatera Utara",
+            "provider_name": "AsiaSat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "",
+            "access_status": "CLEAR_HD"
+          },
+          {
+            "name": "TVRI Bali",
             "provider_name": "AsiaSat",
             "type": "TV",
             "compression": "MPEG-4",
@@ -168386,6 +168773,46 @@
         ]
       },
       {
+        "tp": "C5H",
+        "frequency": "3785",
+        "polarization": "H",
+        "band": "C",
+        "system": "DVB-S2",
+        "modulation": "8PSK",
+        "symbol_rate": "6500",
+        "fec": "2/3",
+        "provider_name": "TVRI",
+        "channels": [
+          {
+            "name": "TVRI Nasional",
+            "provider_name": "TVRI",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "",
+            "access_status": "CLEAR_HD"
+          },
+          {
+            "name": "TVRI World",
+            "provider_name": "TVRI",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "",
+            "access_status": "CLEAR_HD"
+          },
+          {
+            "name": "TVRI Sport",
+            "provider_name": "TVRI",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "Xcrypt",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          }
+        ]
+      },
+      {
         "tp": "C5V",
         "frequency": "3807",
         "polarization": "V",
@@ -168467,24 +168894,6 @@
           },
           {
             "name": "TVRI Bengkulu",
-            "provider_name": "AsiaSat",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "HD",
-            "encryption": "",
-            "access_status": "CLEAR_HD"
-          },
-          {
-            "name": "TVRI Jakarta",
-            "provider_name": "AsiaSat",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "HD",
-            "encryption": "",
-            "access_status": "CLEAR_HD"
-          },
-          {
-            "name": "TVRI Yogyakarta",
             "provider_name": "AsiaSat",
             "type": "TV",
             "compression": "MPEG-4",
@@ -168584,15 +168993,6 @@
           },
           {
             "name": "TVRI Jawa Timur",
-            "provider_name": "AsiaSat",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "HD",
-            "encryption": "",
-            "access_status": "CLEAR_HD"
-          },
-          {
-            "name": "TVRI Bali",
             "provider_name": "AsiaSat",
             "type": "TV",
             "compression": "MPEG-4",
@@ -170636,22 +171036,12 @@
         "frequency": "3886",
         "polarization": "V",
         "band": "C",
-        "system": "DVB-S2",
-        "modulation": "8PSK",
-        "symbol_rate": "5960",
-        "fec": "3/4",
+        "system": "",
+        "modulation": "",
+        "symbol_rate": "",
+        "fec": "",
         "provider_name": "",
-        "channels": [
-          {
-            "name": "Tianjin TV",
-            "provider_name": "",
-            "type": "TV",
-            "compression": "AVS",
-            "format": "HD",
-            "encryption": "Irdeto",
-            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
-          }
-        ]
+        "channels": []
       },
       {
         "tp": "9",

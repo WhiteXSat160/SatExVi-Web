@@ -587,17 +587,16 @@ function renderServiceChanges(report,history){
 }
 function renderChangeHistoryList(){
  const host=$("changeList");if(!host||!changeHistoryData)return;
- const period=$("changePeriod").value,type=$("changeType").value,entity=$("changeEntity").value,satellite=$("changeSatellite").value,q=$("changeSearch").value.trim().toLocaleLowerCase();
- const cutoff=period==="all"?0:Date.now()-Number(period)*86400000;
+ const period=$("changePeriod").value,type=$("changeType").value,entity=$("changeEntity").value,satellite=$("changeSatellite").value,day=$("changeDay").value,q=$("changeSearch").value.trim().toLocaleLowerCase();
+ const cutoff=period==="all"?0:Date.now()-Number(period)*86400000,todayKey=changeDayKey(Date.now());
  const records=[];
  changeHistoryData.runs.forEach(run=>(run.changes||[]).forEach(item=>records.push({...item,timestamp:item.timestamp||run.generated_at||""})));
  const filtered=records.filter(x=>{
-  const time=Date.parse(x.timestamp||"")||0;
-  if(time<cutoff)return false;
+  const time=Date.parse(x.timestamp||"")||0,dayKey=changeDayKey(x.timestamp||"");
+  if(day?dayKey!==day:(period==="1"?dayKey!==todayKey:time<cutoff))return false;
   if(type&&x.change!==type)return false;
   if(entity&&(x.entity||"service")!==entity)return false;
   if(satellite&&x.satellite!==satellite)return false;
-  if($("changeDay").value&&changeDayKey(x.timestamp||"")!==$("changeDay").value)return false;
   const hay=[x.satellite,x.name,x.service_name,x.service_name_before,x.service_name_after,x.tp_frequency,(x.changed_fields||[]).join(" "),JSON.stringify(x.before||{}),JSON.stringify(x.after||{})].join(" ").toLocaleLowerCase();
   return !q||hay.includes(q);
  }).sort((a,b)=>(Date.parse(b.timestamp)||0)-(Date.parse(a.timestamp)||0));
@@ -616,16 +615,15 @@ function renderChangeHistoryList(){
 }
 function exportChangeHistory(days){
  if(!changeHistoryData)return;
- const mode=$("changeReportMode").value,cutoff=days===1?0:Date.now()-days*86400000,todayKey=changeDayKey(Date.now()),dailyKey=$("changeDay").value||todayKey;
+ const mode=$("changeReportMode").value,cutoff=days===1?0:Date.now()-days*86400000,todayKey=changeDayKey(Date.now()),dailyKey=$("changeDay").value||todayKey,selectedDay=$("changeDay").value;
  const rows=[],counts={added:0,removed:0,modified:0};
  changeHistoryData.runs.forEach(run=>(run.changes||[]).forEach(x=>{
   const timestamp=x.timestamp||run.generated_at||"";
-  if((Date.parse(timestamp)||0)<cutoff)return;
-  if(days===1&&changeDayKey(timestamp)!==dailyKey)return;
+  const time=Date.parse(timestamp)||0,dayKey=changeDayKey(timestamp);
+  if(selectedDay?dayKey!==selectedDay:(days===1?dayKey!==todayKey:time<cutoff))return;
   if($("changeType").value&&x.change!==$("changeType").value)return;
   if($("changeEntity").value&&(x.entity||"service")!==$("changeEntity").value)return;
   if($("changeSatellite").value&&x.satellite!==$("changeSatellite").value)return;
-  if($("changeDay").value&&changeDayKey(timestamp)!==$("changeDay").value)return;
   const search=$("changeSearch").value.trim().toLocaleLowerCase();
   const hay=[x.satellite,x.name,x.service_name,x.service_name_before,x.service_name_after,x.tp_frequency,JSON.stringify(x.before||{}),JSON.stringify(x.after||{})].join(" ").toLocaleLowerCase();
   if(search&&!hay.includes(search))return;
@@ -637,11 +635,11 @@ function exportChangeHistory(days){
   const fields=mode==="technical"?selected:selected.filter(key=>["timestamp","change","entity","satellite","name"].includes(key));
   rows.push(fields.map(key=>values[key]).join("\n"));
  }));
- const periodLabel=days===1?"روز "+dailyKey:days===7?"۷ روز اخیر":"۳۰ روز اخیر";
- const header="SatExVi - گزارش تغییرات ماهواره‌ای\nبازه: "+periodLabel+"\nتعداد تغییرات: "+rows.length+"\nافزوده‌شده: "+counts.added+" · حذف‌شده: "+counts.removed+" · ویرایش‌شده: "+counts.modified+"\n\n";
+ const rangeLabel=days===1?"روز "+dailyKey:days+" روز اخیر";
+ const header="SatExVi - گزارش تغییرات ماهواره‌ای\nبازه: "+rangeLabel+"\nتعداد تغییرات: "+rows.length+"\nافزوده‌شده: "+counts.added+" · حذف‌شده: "+counts.removed+" · ویرایش‌شده: "+counts.modified+"\n\n";
  const blob=new Blob(["\uFEFF"+header+rows.join("\n\n")],{type:"text/plain;charset=utf-8"});
  const url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download="SatExVi-changes-"+days+"d-"+mode+".txt";a.click();URL.revokeObjectURL(url);
+ a.href=url;a.download="SatExVi-changes-"+(days===1?dailyKey:days+"d")+"-"+mode+".txt";a.click();URL.revokeObjectURL(url);
 }
 function bindChangeHistory(){
  ["changePeriod","changeType","changeEntity","changeSatellite","changeDay","changeSearch"].forEach(id=>$(id).addEventListener(id==="changeSearch"?"input":"change",renderChangeHistoryList));
