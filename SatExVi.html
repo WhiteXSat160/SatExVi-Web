@@ -1070,7 +1070,7 @@ const faLabels={
 };
 function translateNode(node){
  if(node.nodeType===Node.TEXT_NODE){const raw=node.nodeValue,trim=raw.trim();if(!trim)return;const translated=faLabels[trim];if(translated)node.nodeValue=raw.replace(trim,translated);}
- else if(node.nodeType===Node.ELEMENT_NODE){for(const a of ["placeholder","aria-label","title"]){const v=node.getAttribute(a);if(v&&faLabels[v])node.setAttribute(a,faLabels[v]);}}
+ else if(node.nodeType===Node.ELEMENT_NODE){for(const a of ["placeholder","aria-label","title","data-label"]){const v=node.getAttribute(a);if(v&&faLabels[v])node.setAttribute(a,faLabels[v]);}}
 }
 function localizeTree(root){
  if(root.nodeType===Node.TEXT_NODE){translateNode(root);return;}
