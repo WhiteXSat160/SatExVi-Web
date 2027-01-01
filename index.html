@@ -1195,8 +1195,9 @@ async function init(){
   // Secondary views are intentionally deferred until the user opens them.
   // This keeps the catalog responsive instead of scanning all services in the background.
  }catch(e){
-  $("catalog").innerHTML='<div class="empty error"><strong>بارگذاری کاتالوگ ناموفق بود</strong>'+esc(e.message)+'</div>';
+  $("catalog").innerHTML='<div class="empty error"><strong>بارگذاری کاتالوگ ناموفق بود</strong><p>'+esc(e&&e.message?e.message:"خطای نامشخص در دریافت اطلاعات")+'</p><button class="exportbtn" id="retryCatalogLoad" type="button">تلاش دوباره برای بارگذاری</button></div>';
   $("resultMeta").textContent="بارگذاری داده‌ها با خطا مواجه شد";
+  const retry=$("retryCatalogLoad");if(retry)retry.addEventListener("click",()=>{retry.disabled=true;retry.textContent="در حال تلاش دوباره…";location.reload();});
   failLoadingUI(e);
  }
 }
