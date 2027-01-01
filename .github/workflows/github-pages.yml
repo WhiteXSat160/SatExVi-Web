@@ -5,19 +5,16 @@ on:
     branches: [main]
     paths:
       - "index.html"
-      - "SatExVi.html"
       - "manifest.webmanifest"
       - "sw.js"
       - "assets/**"
       - "data/**"
       - "README.md"
       - ".github/workflows/github-pages.yml"
-      - ".github/workflows/reanchor-standalone-release.yml"
   pull_request:
     branches: [main]
     paths:
       - "index.html"
-      - "SatExVi.html"
       - "manifest.webmanifest"
       - "sw.js"
       - "assets/**"
@@ -47,7 +44,6 @@ jobs:
         run: |
           python - <<'PY'
           import json
-          import os
           from pathlib import Path
           root = Path(".")
           required = ["index.html", "manifest.webmanifest", "sw.js",
@@ -62,21 +58,14 @@ jobs:
           manifest = json.loads(Path("manifest.webmanifest").read_text(encoding="utf-8"))
           if manifest.get("display") not in {"standalone", "fullscreen", "minimal-ui"}:
               raise SystemExit("Invalid PWA display mode")
-          standalone = Path("SatExVi.html")
-          if standalone.is_file():
-              html = standalone.read_text(encoding="utf-8")
-              if "satexvi-catalog" not in html and "satexvi-embedded-catalog" not in html:
-                  raise SystemExit("Standalone bundle is missing its embedded catalog")
-          elif os.environ.get("GITHUB_EVENT_NAME") != "pull_request":
-              raise SystemExit("Standalone bundle is required for deployment")
-          print(f"PUBLIC_RUNTIME_VALID satellites={len(catalog)} standalone_bytes={standalone.stat().st_size if standalone.exists() else 0}")
+          print(f"PUBLIC_RUNTIME_VALID satellites={len(catalog)}")
           PY
       - name: Parse-check all executable inline JavaScript
         run: |
           node <<'NODE'
           const fs = require("node:fs");
           const vm = require("node:vm");
-          for (const file of ["index.html", "SatExVi.html"]) {
+          for (const file of ["index.html"]) {
             if (!fs.existsSync(file)) continue;
             const html = fs.readFileSync(file, "utf8");
             const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
@@ -93,7 +82,6 @@ jobs:
         run: |
           mkdir -p dist
           cp index.html manifest.webmanifest sw.js README.md dist/
-          if test -s SatExVi.html; then cp SatExVi.html dist/; fi
           cp -R assets data dist/
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
