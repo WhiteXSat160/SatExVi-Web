@@ -895,8 +895,8 @@ function exportSatelliteDetail(s){
  const host=$("satelliteDetail"),query=(host.querySelector("#satelliteSearch")?.value||"").trim().toLocaleLowerCase(),type=host.querySelector("#satelliteType")?.value||"";
  const rows=[];
  (s.transponders||[]).forEach(tp=>(tp.channels||[]).forEach(c=>{
-  const hay=[tp.frequency,tp.polarization,tp.band,tp.system,tp.modulation,tp.symbol_rate,tp.fec,tp.provider_name,c.name,c.type,c.provider_name,c.format,c.compression,c.encryption].join(" ").toLocaleLowerCase();
-  if(query&&!hay.includes(query))return;
+  const meta=[tp.frequency,tp.polarization,tp.band,tp.system,tp.modulation,tp.symbol_rate,tp.fec,tp.provider_name].join(" ").toLocaleLowerCase(),serviceText=[c.name,c.type,c.provider_name,c.format,c.compression,c.encryption].join(" ").toLocaleLowerCase();
+  if(query&&!meta.includes(query)&&!serviceText.includes(query))return;
   if(type&&String(c.type||"").toLowerCase()!==type.toLowerCase())return;
   rows.push([posLabel(s),s.name,tp.band,tp.frequency,tp.system,tp.modulation,tp.symbol_rate,tp.polarization,tp.fec,tp.provider_name||"",c.name||"",c.type||"",c.provider_name||tp.provider_name||"",c.compression||"",c.format||"",c.encryption||""]);
  }));
