@@ -354,6 +354,45 @@ html[data-theme="light"] .heroaside{background:linear-gradient(135deg,#f0faf8,#f
  .tpgroup .tablewrap tbody td:first-child{grid-column:1/-1;font-weight:800;padding:8px;border-radius:7px;background:var(--surface3)}
  .tpgroup .tablewrap tbody td[colspan]{grid-column:1/-1}
 }
+
+/* Satellite cards: clearer hierarchy and compact touch layout */
+.satcard{box-shadow:0 5px 18px #00000012}
+.satcard:hover{transform:translateY(-1px)}
+.satmain{min-width:0}
+.satname>div:last-child{min-width:0}
+.satname h3{line-height:1.35;overflow-wrap:anywhere}
+.satmeta{align-items:center;gap:6px;margin-top:5px}
+.satmeta>span:nth-child(2),.satmeta>span:nth-child(4){opacity:.45}
+.satmeta .pos{display:inline-flex;align-items:center;padding:2px 7px;border:1px solid #2d716d66;border-radius:999px;background:#1c62551c}
+.satright{gap:12px}
+.mini{min-width:76px}
+.expand{min-height:38px;white-space:nowrap;transition:background .15s,border-color .15s}
+.expand:focus-visible,.fieldaction:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.satdetails{scroll-margin-top:80px}
+:root[data-theme="light"] .orbiticon{background:#e5f2f2;color:#087f78}
+:root[data-theme="light"] .expand{background:#edf4f8;border-color:#c4d5e2;color:#18344b}
+:root[data-theme="light"] .expand:hover{background:#e2f3f1;border-color:#087f78;color:#076d67}
+:root[data-theme="light"] .satmeta .pos{background:#e5f4f1;border-color:#b8ddd6}
+@media(max-width:620px){
+ .satmain{display:grid;grid-template-columns:minmax(0,1fr);gap:11px;padding:13px}
+ .satname{width:100%;align-items:flex-start}
+ .satname h3{font-size:15px;line-height:1.4}
+ .satmeta{font-size:10px;gap:5px}
+ .satmeta>span:nth-child(2),.satmeta>span:nth-child(4){display:none}
+ .satmeta>span:nth-child(3),.satmeta>span:nth-child(5){display:inline-flex;align-items:center;padding:2px 6px;border-radius:6px;background:var(--surface2);border:1px solid var(--line)}
+ .satright{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:9px;border-top:1px solid var(--line)}
+ .mini{display:block;min-width:0;text-align:right}
+ .mini b{font-size:15px;line-height:1.2}
+ .mini small{font-size:10px}
+ .expand{min-width:126px;min-height:42px;padding:9px 12px}
+ .satdetails{padding:9px}
+}
+@media(max-width:380px){
+ .satright{gap:7px}
+ .expand{min-width:112px;padding-inline:8px}
+ .satmeta{gap:4px}
+}
+
 </style>
 </head>
 <body>
