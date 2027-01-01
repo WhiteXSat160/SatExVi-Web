@@ -802,7 +802,7 @@ main.wrap.detail-mode>#satelliteDetail{display:block}
 (function(){
 "use strict";
 const $=id=>document.getElementById(id),PAGE_SIZE=12;
-let catalog=[],filtered=[],page=1,viewMode="cards",qualityReport=null,advanced=[],registry=[],selectedFields=[],searchTextCache=new WeakMap(),visibleChannelCache=new WeakMap(),visibleTPsCache=new WeakMap(),serviceCountCache=new WeakMap(),activeQuery="",searchDebounce=null,channelDirectoryRows=[],channelDirectoryFiltered=[],channelDirectoryPage=1,channelDirectorySearchTimer=null,channelDirectoryLastQuery=null,channelDirectoryLastFilters=null,channelDirectoryLastSort=null,satelliteDetailSearchCache=new WeakMap(),satelliteDetailSearchTimer=null,transponderPage=1,transponderPageKey="";
+let catalog=[],filtered=[],page=1,viewMode="cards",qualityReport=null,advanced=[],registry=[],selectedFields=[],searchTextCache=new WeakMap(),visibleChannelCache=new WeakMap(),visibleTPsCache=new WeakMap(),serviceCountCache=new WeakMap(),activeQuery="",searchDebounce=null,channelDirectoryRows=[],channelDirectoryFiltered=[],channelDirectoryPage=1,channelDirectorySearchTimer=null,channelDirectoryLastQuery=null,channelDirectoryLastFilters=null,channelDirectoryLastSort=null,satelliteDetailSearchCache=new WeakMap(),satelliteDetailSearchTimer=null,transponderPage=1,transponderPageKey="",transponderSummaryCache=new WeakMap();
 const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=v=>{const n=Number(v);return v!==""&&v!=null&&Number.isFinite(n)?n:NaN};
 const posLabel=s=>{const d=num(s.position_deg)||0;return d===0?"0°":Math.abs(d)+"°"+(d<0?"W":"E")};
@@ -1125,10 +1125,14 @@ function renderTransponderRoute(){
  const pageSize=50,pages=Math.max(1,Math.ceil(count/pageSize));
  transponderPage=Math.max(1,Math.min(transponderPage,pages));
  const pageStart=(transponderPage-1)*pageSize,visibleChannels=channels.slice(pageStart,pageStart+pageSize);
- const types={TV:0,Radio:0,Feed:0,Data:0,Other:0};
- channels.forEach(ch=>{const raw=String(ch.type||"Other"),kind=Object.keys(types).find(k=>k.toLowerCase()===raw.toLowerCase())||"Other";types[kind]++;});
+ let summary=transponderSummaryCache.get(tp);
+ if(!summary){
+  const types={TV:0,Radio:0,Feed:0,Data:0,Other:0};
+  channels.forEach(ch=>{const raw=String(ch.type||"Other"),kind=Object.keys(types).find(k=>k.toLowerCase()===raw.toLowerCase())||"Other";types[kind]++;});
+  summary={types};transponderSummaryCache.set(tp,summary);
+ }
  const faType={TV:"تلویزیون",Radio:"رادیو",Feed:"فید",Data:"دیتا",Other:"سایر"};
- const chips=Object.entries(types).filter(([,n])=>n>0).map(([k,n])=>'<span class="chip detail-stat-chip">'+faType[k]+' <b>'+n.toLocaleString("fa-IR")+'</b></span>').join("");
+ const chips=Object.entries(summary.types).filter(([,n])=>n>0).map(([k,n])=>'<span class="chip detail-stat-chip">'+faType[k]+' <b>'+n.toLocaleString("fa-IR")+'</b></span>').join("");
  const satelliteIndex=catalog.indexOf(s);
  const channelRows=visibleChannels.map((ch,localIndex)=>{const channelIndex=pageStart+localIndex;return '<tr><td><button type="button" class="channel-link" data-open-channel="'+satelliteIndex+','+index+','+channelIndex+'">'+esc(ch.name||"—")+'</button></td><td><span class="chip '+typeClass(ch.type)+'">'+esc(typeLabel(ch.type))+'</span></td><td>'+esc(ch.provider_name||tp.provider_name||"—")+'</td><td>'+esc(ch.format||"—")+'</td><td>'+esc(ch.compression||"—")+'</td><td>'+esc(ch.encryption||"—")+'</td></tr>';}).join("");
  const channelPager=count>pageSize?'<div class="directory-pagination"><button class="pagebtn" id="transponderPrev" type="button"'+(transponderPage<=1?' disabled':'')+'>قبلی</button><span class="pageinfo" id="transponderPageInfo">'+(pageStart+1).toLocaleString("fa-IR")+' تا '+Math.min(pageStart+pageSize,count).toLocaleString("fa-IR")+' از '+count.toLocaleString("fa-IR")+' · صفحه '+transponderPage.toLocaleString("fa-IR")+' از '+pages.toLocaleString("fa-IR")+'</span><button class="pagebtn" id="transponderNext" type="button"'+(transponderPage>=pages?' disabled':'')+'>بعدی</button></div>':"";
