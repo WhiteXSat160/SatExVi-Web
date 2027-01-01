@@ -337,19 +337,18 @@ html[data-theme="light"] .heroaside{background:linear-gradient(135deg,#f0faf8,#f
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* Mobile service details: readable field cards instead of a tiny wide table */
+/* Mobile service details: keep every service's fields grouped in one card */
 @media(max-width:620px){
- .tpgroup .tablewrap{overflow:visible;border-top:1px solid var(--line);padding:7px}
+ .tpgroup .tablewrap{overflow:visible;border-top:1px solid var(--line);padding:8px}
  .tpgroup .tablewrap table{display:block;width:100%;min-width:0;font-size:12px}
  .tpgroup .tablewrap thead{display:none}
- .tpgroup .tablewrap tbody{display:grid;grid-template-columns:1fr 1fr;gap:7px}
- .tpgroup .tablewrap tbody tr{display:contents}
- .tpgroup .tablewrap tbody td{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;white-space:normal;overflow-wrap:anywhere;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);text-align:right}
+ .tpgroup .tablewrap tbody{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+ .tpgroup .tablewrap tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);min-width:0}
+ .tpgroup .tablewrap tbody td{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;white-space:normal;overflow-wrap:anywhere;padding:3px 4px;border:0;background:transparent;text-align:right}
  .tpgroup .tablewrap tbody td:before{content:attr(data-label);font-size:9px;font-weight:800;color:var(--muted);letter-spacing:.03em}
- .tpgroup .tablewrap tbody td:first-child{grid-column:1/-1;font-weight:750;background:var(--surface3)}
+ .tpgroup .tablewrap tbody td:first-child{grid-column:1/-1;font-weight:800;padding:8px;border-radius:7px;background:var(--surface3)}
  .tpgroup .tablewrap tbody td[colspan]{grid-column:1/-1}
 }
-
 </style>
 </head>
 <body>
