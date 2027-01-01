@@ -1,7 +1,7 @@
 /* SatExVi offline-first service worker */
-const SHELL_CACHE="satexvi-shell-v6";
+const SHELL_CACHE="satexvi-shell-v7";
 const DATA_CACHE="satexvi-data-v3";
-const SHELL=["./","./index.html","./manifest.webmanifest","./assets/satexvi-icon.svg"];
+const SHELL=["./","./index.html","./catalog-worker.js","./manifest.webmanifest","./assets/satexvi-icon.svg"];
 const DATA=["./data/satellites.json","./data/quality.json","./data/service_changes.json","./data/change_history.json"];
 self.addEventListener("install",event=>event.waitUntil((async()=>{
  const shell=await caches.open(SHELL_CACHE);
