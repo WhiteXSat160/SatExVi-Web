@@ -536,7 +536,10 @@ function services(s){let cached=serviceCountCache.get(s);if(cached!==undefined)r
 const typeClass=t=>t==="TV"?"tv":t==="Radio"?"radio":t==="Feed"?"feed":"data";
 const typeLabel=t=>t==="Feed"?"FEED":t==="Other"?"OTHER":String(t||"DATA").toUpperCase();
 
-const FIELD_LABELS={name:"نام",position:"موقعیت مداری",tp:"شماره ترانسپوندر",system:"سیستم",modulation:"مدولاسیون",frequency:"فرکانس",symbol_rate:"نرخ سمبل",polarization:"قطبش",band:"باند",fec:"تصحیح خطا (FEC)",provider_name:"ارائه‌دهنده",compression:"فشرده‌سازی",format:"قالب",encryption:"رمزگذاری",type:"نوع سرویس"};\nconst LEVEL_LABELS={satellite:"ماهواره",transponder:"ترانسپوندر",service:"سرویس"};\nconst OP_LABELS={contains:"شامل",equals:"برابر",not_equals:"برابر نباشد",gt:"بزرگ‌تر از",gte:"بزرگ‌تر یا مساوی",lt:"کوچک‌تر از",lte:"کوچک‌تر یا مساوی",empty:"خالی یا نامشخص",not_empty:"خالی نباشد"};\nconst human=k=>FIELD_LABELS[k]||k.replace(/_/g," ").replace(/\\b[a-z]/g,x=>x.toUpperCase());
+const FIELD_LABELS={name:"نام",position:"موقعیت مداری",tp:"شماره ترانسپوندر",system:"سیستم",modulation:"مدولاسیون",frequency:"فرکانس",symbol_rate:"نرخ سمبل",polarization:"قطبش",band:"باند",fec:"تصحیح خطا (FEC)",provider_name:"ارائه‌دهنده",compression:"فشرده‌سازی",format:"قالب",encryption:"رمزگذاری",type:"نوع سرویس"};
+const LEVEL_LABELS={satellite:"ماهواره",transponder:"ترانسپوندر",service:"سرویس"};
+const OP_LABELS={contains:"شامل",equals:"برابر",not_equals:"برابر نباشد",gt:"بزرگ‌تر از",gte:"بزرگ‌تر یا مساوی",lt:"کوچک‌تر از",lte:"کوچک‌تر یا مساوی",empty:"خالی یا نامشخص",not_empty:"خالی نباشد"};
+const human=k=>FIELD_LABELS[k]||k.replace(/_/g," ").replace(/\b[a-z]/g,x=>x.toUpperCase());
 const scalar=v=>Array.isArray(v)?v.join(", "):v&&typeof v==="object"?JSON.stringify(v):v==null?"":String(v);
 function csvSafe(v){const value=String(v??"");const dangerous=/^[\s]*[=+@]/.test(value)||(/^[\s]*-/.test(value)&&!Number.isFinite(Number(value)));return dangerous?"'"+value:value;}
 function csvQuote(v){return '"'+csvSafe(v).replace(/"/g,'""')+'"';}
