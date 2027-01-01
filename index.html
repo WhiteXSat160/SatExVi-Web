@@ -1062,14 +1062,14 @@ function bindChangeHistory(){
  $("exportChangesMonth").addEventListener("click",()=>exportChangeHistory(30));
 }
 function loadCatalogData(){
- return new Promise(resolve=>{
-  if(!("Worker" in window)){fetchCatalogOnMainThread().then(resolve).catch(error=>{throw error;});return;}
+ return new Promise((resolve,reject)=>{
+  if(!("Worker" in window)){fetchCatalogOnMainThread().then(resolve,reject);return;}
   let worker;
-  try{worker=new Worker("./catalog-worker.js");}catch(_){fetchCatalogOnMainThread().then(resolve).catch(error=>{throw error;});return;}
+  try{worker=new Worker("./catalog-worker.js");}catch(_){fetchCatalogOnMainThread().then(resolve,reject);return;}
   let settled=false;
   const finish=(value,error)=>{
    if(settled)return;settled=true;worker.terminate();
-   if(error){fetchCatalogOnMainThread().then(resolve).catch(()=>resolve(null));}
+   if(error){fetchCatalogOnMainThread().then(resolve,reject);}
    else resolve(value);
   };
   worker.onmessage=event=>{
