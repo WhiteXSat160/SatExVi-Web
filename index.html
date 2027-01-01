@@ -1239,12 +1239,12 @@ $("onboardContinue").addEventListener("click",closeInstallGuide);
 $("onboardRetry").addEventListener("click",()=>{ $("onboardRetry").hidden=true;$("onboardStatus").classList.remove("load-error");$("onboardSpinner").hidden=false;$("onboardProgress").style.background="";startLoadingUI();init();});
 startLoadingUI();
 const startCatalog=()=>{setLoadingState(12,"در حال شروع بارگذاری اطلاعات…");init();};
+// Catalog startup must never wait for service-worker installation or cache population.
+// On a first visit, the worker downloads the full offline dataset and may be slow on mobile networks.
+startCatalog();
 if('serviceWorker' in navigator && location.protocol!=='file:'){
- navigator.serviceWorker.register('./sw.js')
-  .then(()=>Promise.race([navigator.serviceWorker.ready,new Promise(resolve=>setTimeout(resolve,12000))]))
-  .catch(()=>null)
-  .finally(startCatalog);
-}else startCatalog();
+ navigator.serviceWorker.register('./sw.js').catch(error=>console.warn("SatExVi offline support registration failed",error));
+}
 
 /* Localized labels and charts: independent of the catalog's filtering/export logic. */
 const faLabels={
