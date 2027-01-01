@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "retention_days": 30,
-  "generated_at": "2027-01-01T12:09:35Z",
+  "generated_at": "2027-01-01T15:21:47Z",
   "runs": [
     {
       "run_id": "51660276075",
@@ -13345,6 +13345,4424 @@
         "services_modified": 0
       },
       "changes": []
+    },
+    {
+      "run_id": "53157351887",
+      "generated_at": "2027-01-01T15:21:47Z",
+      "status": "ok",
+      "summary": {
+        "before_services": 14488,
+        "after_services": 14521,
+        "added": 51,
+        "removed": 18,
+        "deduplicated": 0,
+        "modified": 30,
+        "unchanged": 14451,
+        "details_included": 99,
+        "details_limit": 100000,
+        "details_truncated": false,
+        "satellites_added": 0,
+        "satellites_removed": 0,
+        "satellites_modified": 2,
+        "transponders_added": 7,
+        "transponders_removed": 7,
+        "transponders_modified": 2,
+        "services_added": 44,
+        "services_removed": 11,
+        "services_modified": 26
+      },
+      "changes": [
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "SES 4",
+          "position": "22°W",
+          "name": "TP EUH9",
+          "tp_frequency": "12539",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "before": {
+            "tp": "EUH9",
+            "frequency": "12539",
+            "polarization": "H",
+            "band": "Ku",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "4800",
+            "fec": "3/4",
+            "provider_name": ""
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Eutelsat 8 West B",
+          "position": "8°W",
+          "name": "TP FUU10",
+          "tp_frequency": "12692",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "after": {
+            "tp": "FUU10",
+            "frequency": "12692",
+            "polarization": "V",
+            "band": "Ku",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "7200",
+            "fec": "3/4",
+            "provider_name": ""
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Eutelsat 3B",
+          "position": "3°E",
+          "name": "TP 7C",
+          "tp_frequency": "3878",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "before": {
+            "tp": "7C",
+            "frequency": "3878",
+            "polarization": "R",
+            "band": "C",
+            "system": "",
+            "modulation": "",
+            "symbol_rate": "",
+            "fec": "",
+            "provider_name": ""
+          }
+        },
+        {
+          "change": "modified",
+          "entity": "transponder",
+          "satellite": "Eutelsat 3B",
+          "position": "3°E",
+          "name": "TP 5C",
+          "tp_frequency": "3846",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "changed_fields": [
+            "fec",
+            "modulation",
+            "provider_name",
+            "symbol_rate",
+            "system"
+          ],
+          "before": {
+            "tp": "5C",
+            "frequency": "3846",
+            "polarization": "R",
+            "band": "C",
+            "system": "DVB-S",
+            "modulation": "",
+            "symbol_rate": "8160",
+            "fec": "3/4",
+            "provider_name": "Addis Media Network"
+          },
+          "after": {
+            "tp": "5C",
+            "frequency": "3846",
+            "polarization": "R",
+            "band": "C",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "30000",
+            "fec": "2/3",
+            "provider_name": ""
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Eutelsat 7C",
+          "position": "7°E",
+          "name": "TP BUU3",
+          "tp_frequency": "11001",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "before": {
+            "tp": "BUU3",
+            "frequency": "11001",
+            "polarization": "H",
+            "band": "Ku",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "9700",
+            "fec": "3/4",
+            "provider_name": ""
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Eutelsat 7C",
+          "position": "7°E",
+          "name": "TP DWW12",
+          "tp_frequency": "11685",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "before": {
+            "tp": "DWW12",
+            "frequency": "11685",
+            "polarization": "V",
+            "band": "Ku",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "2500",
+            "fec": "5/6",
+            "provider_name": ""
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Eutelsat 7C",
+          "position": "7°E",
+          "name": "TP BUU3",
+          "tp_frequency": "10999",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "after": {
+            "tp": "BUU3",
+            "frequency": "10999",
+            "polarization": "H",
+            "band": "Ku",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "7200",
+            "fec": "3/4",
+            "provider_name": ""
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Eutelsat 7C",
+          "position": "7°E",
+          "name": "TP BUU3",
+          "tp_frequency": "11008",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "after": {
+            "tp": "BUU3",
+            "frequency": "11008",
+            "polarization": "H",
+            "band": "Ku",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "7200",
+            "fec": "3/4",
+            "provider_name": ""
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Eutelsat 7C",
+          "position": "7°E",
+          "name": "TP DWW10",
+          "tp_frequency": "11621",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "after": {
+            "tp": "DWW10",
+            "frequency": "11621",
+            "polarization": "V",
+            "band": "Ku",
+            "system": "DVB-S2",
+            "modulation": "QPSK",
+            "symbol_rate": "2000",
+            "fec": "5/6",
+            "provider_name": ""
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Eutelsat 10B",
+          "position": "10°E",
+          "name": "TP 10803",
+          "tp_frequency": "10803",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "before": {
+            "tp": "",
+            "frequency": "10803",
+            "polarization": "H",
+            "band": "Ku",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "9874",
+            "fec": "3/4",
+            "provider_name": ""
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Eutelsat 36D",
+          "position": "36°E",
+          "name": "TP 11458",
+          "tp_frequency": "11458",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "before": {
+            "tp": "",
+            "frequency": "11458",
+            "polarization": "H",
+            "band": "Ku",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "4937",
+            "fec": "3/4",
+            "provider_name": ""
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "transponder",
+          "satellite": "Eutelsat 36D",
+          "position": "36°E",
+          "name": "TP 11464",
+          "tp_frequency": "11464",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "before": {
+            "tp": "",
+            "frequency": "11464",
+            "polarization": "H",
+            "band": "Ku",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "4937",
+            "fec": "3/4",
+            "provider_name": ""
+          }
+        },
+        {
+          "change": "modified",
+          "entity": "transponder",
+          "satellite": "Türksat 6A",
+          "position": "42°E",
+          "name": "TP 14",
+          "tp_frequency": "12600",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "changed_fields": [
+            "frequency"
+          ],
+          "before": {
+            "tp": "14",
+            "frequency": "12601",
+            "polarization": "H",
+            "band": "Ku",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "27500",
+            "fec": "2/3",
+            "provider_name": ""
+          },
+          "after": {
+            "tp": "14",
+            "frequency": "12600",
+            "polarization": "H",
+            "band": "Ku",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "27500",
+            "fec": "2/3",
+            "provider_name": ""
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Azerspace 1",
+          "position": "46°E",
+          "name": "TP 5K",
+          "tp_frequency": "11056",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "after": {
+            "tp": "5K",
+            "frequency": "11056",
+            "polarization": "H",
+            "band": "Ku",
+            "system": "DVB-S2",
+            "modulation": "",
+            "symbol_rate": "2800",
+            "fec": "5/6",
+            "provider_name": ""
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Azerspace 1",
+          "position": "46°E",
+          "name": "TP 5K",
+          "tp_frequency": "11059",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "after": {
+            "tp": "5K",
+            "frequency": "11059",
+            "polarization": "H",
+            "band": "Ku",
+            "system": "DVB-S2",
+            "modulation": "",
+            "symbol_rate": "2500",
+            "fec": "5/6",
+            "provider_name": ""
+          }
+        },
+        {
+          "change": "modified",
+          "entity": "satellite",
+          "satellite": "Intelsat 36",
+          "position": "60°E",
+          "name": "Intelsat 36",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "changed_fields": [
+            "position",
+            "position_deg"
+          ],
+          "before": {
+            "name": "Intelsat 36",
+            "position": "61°E",
+            "position_deg": 61.0,
+            "bands": [
+              "Ku"
+            ]
+          },
+          "after": {
+            "name": "Intelsat 36",
+            "position": "60°E",
+            "position_deg": 60.0,
+            "bands": [
+              "Ku"
+            ]
+          }
+        },
+        {
+          "change": "modified",
+          "entity": "satellite",
+          "satellite": "KazSat 2",
+          "position": "84°E",
+          "name": "KazSat 2",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "changed_fields": [
+            "position",
+            "position_deg"
+          ],
+          "before": {
+            "name": "KazSat 2",
+            "position": "86.5°E",
+            "position_deg": 86.5,
+            "bands": [
+              "Ku"
+            ]
+          },
+          "after": {
+            "name": "KazSat 2",
+            "position": "84°E",
+            "position_deg": 84.0,
+            "bands": [
+              "Ku"
+            ]
+          }
+        },
+        {
+          "change": "added",
+          "entity": "transponder",
+          "satellite": "Koreasat 7",
+          "position": "116°E",
+          "name": "TP CS23",
+          "tp_frequency": "12698",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "after": {
+            "tp": "CS23",
+            "frequency": "12698",
+            "polarization": "V",
+            "band": "Ku",
+            "system": "DVB-S2",
+            "modulation": "8PSK",
+            "symbol_rate": "5000",
+            "fec": "5/6",
+            "provider_name": ""
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Türksat 6A",
+          "position": "42°E",
+          "service_name": "Persiana World tests",
+          "tp_frequency": "12600",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "Persiana World tests",
+            "type": "TV",
+            "provider_name": "",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "",
+            "access_status": "CLEAR_HD"
+          },
+          "after": {
+            "satellite": "Türksat 6A",
+            "position": "42°E",
+            "tp": {
+              "tp": "14",
+              "frequency": "12600",
+              "polarization": "H",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "27500",
+              "fec": "2/3",
+              "provider_name": ""
+            },
+            "service": {
+              "name": "Persiana World tests",
+              "type": "TV",
+              "provider_name": "",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "90.7 Love Radio",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "90.7 Love Radio",
+            "type": "Radio",
+            "provider_name": "G Sat",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "90.7 Love Radio",
+              "type": "Radio",
+              "provider_name": "G Sat",
+              "compression": "",
+              "format": "",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "96.3 Easy Rock",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "96.3 Easy Rock",
+            "type": "Radio",
+            "provider_name": "G Sat",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "96.3 Easy Rock",
+              "type": "Radio",
+              "provider_name": "G Sat",
+              "compression": "",
+              "format": "",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "Barangay LS 97.1",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "Barangay LS 97.1",
+            "type": "Radio",
+            "provider_name": "G Sat",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "Barangay LS 97.1",
+              "type": "Radio",
+              "provider_name": "G Sat",
+              "compression": "",
+              "format": "",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "DWIZ 882 AM",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "DWIZ 882 AM",
+            "type": "Radio",
+            "provider_name": "G Sat",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "DWIZ 882 AM",
+              "type": "Radio",
+              "provider_name": "G Sat",
+              "compression": "",
+              "format": "",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "DZBB 594 Super Radyo",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "DZBB 594 Super Radyo",
+            "type": "Radio",
+            "provider_name": "G Sat",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "DZBB 594 Super Radyo",
+              "type": "Radio",
+              "provider_name": "G Sat",
+              "compression": "",
+              "format": "",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "DZRH",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "DZRH",
+            "type": "Radio",
+            "provider_name": "G Sat",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "DZRH",
+              "type": "Radio",
+              "provider_name": "G Sat",
+              "compression": "",
+              "format": "",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "DZRJ 810 AM",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "DZRJ 810 AM",
+            "type": "Radio",
+            "provider_name": "G Sat",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "DZRJ 810 AM",
+              "type": "Radio",
+              "provider_name": "G Sat",
+              "compression": "",
+              "format": "",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "G Sat Jazz",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "G Sat Jazz",
+            "type": "Radio",
+            "provider_name": "G Sat",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "G Sat Jazz",
+              "type": "Radio",
+              "provider_name": "G Sat",
+              "compression": "",
+              "format": "",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "G Sat Pop",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "G Sat Pop",
+            "type": "Radio",
+            "provider_name": "G Sat",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "G Sat Pop",
+              "type": "Radio",
+              "provider_name": "G Sat",
+              "compression": "",
+              "format": "",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "G Sat Rock",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "G Sat Rock",
+            "type": "Radio",
+            "provider_name": "G Sat",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "G Sat Rock",
+              "type": "Radio",
+              "provider_name": "G Sat",
+              "compression": "",
+              "format": "",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "K-Lite 103.5 FM",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "K-Lite 103.5 FM",
+            "type": "Radio",
+            "provider_name": "G Sat",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "K-Lite 103.5 FM",
+              "type": "Radio",
+              "provider_name": "G Sat",
+              "compression": "",
+              "format": "",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "RJ FM 100.3",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "RJ FM 100.3",
+            "type": "Radio",
+            "provider_name": "G Sat",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "RJ FM 100.3",
+              "type": "Radio",
+              "provider_name": "G Sat",
+              "compression": "",
+              "format": "",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "Radyo Pilipinas 1",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "Radyo Pilipinas 1",
+            "type": "Radio",
+            "provider_name": "G Sat",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "Radyo Pilipinas 1",
+              "type": "Radio",
+              "provider_name": "G Sat",
+              "compression": "",
+              "format": "",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "Republika ni Juan",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "Republika ni Juan",
+            "type": "Radio",
+            "provider_name": "G Sat",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "Republika ni Juan",
+              "type": "Radio",
+              "provider_name": "G Sat",
+              "compression": "",
+              "format": "",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Nilesat 201",
+          "position": "7.1°W",
+          "service_name": "KurdMax",
+          "tp_frequency": "11747",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "KurdMax",
+            "type": "TV",
+            "provider_name": "Nilesat",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Nilesat 201",
+            "position": "7.1°W",
+            "tp": {
+              "tp": "2",
+              "frequency": "11747",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S",
+              "modulation": "",
+              "symbol_rate": "27500",
+              "fec": "5/6",
+              "provider_name": "Nilesat"
+            },
+            "service": {
+              "name": "KurdMax",
+              "type": "TV",
+              "provider_name": "Nilesat",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "Animax Asia",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "Animax Asia",
+            "type": "TV",
+            "provider_name": "G Sat",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "Animax Asia",
+              "type": "TV",
+              "provider_name": "G Sat",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "NHK World Japan",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "NHK World Japan",
+            "type": "TV",
+            "provider_name": "G Sat",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "NHK World Japan",
+              "type": "TV",
+              "provider_name": "G Sat",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "Arirang World",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "Arirang World",
+            "type": "TV",
+            "provider_name": "G Sat",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "Arirang World",
+              "type": "TV",
+              "provider_name": "G Sat",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "Bilyonaryo News Channel",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "Bilyonaryo News Channel",
+            "type": "TV",
+            "provider_name": "G Sat",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "Bilyonaryo News Channel",
+              "type": "TV",
+              "provider_name": "G Sat",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "DZMM TeleRadyo",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "DZMM TeleRadyo",
+            "type": "TV",
+            "provider_name": "G Sat",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "DZMM TeleRadyo",
+              "type": "TV",
+              "provider_name": "G Sat",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "DZRH TV",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "DZRH TV",
+            "type": "TV",
+            "provider_name": "G Sat",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "DZRH TV",
+              "type": "TV",
+              "provider_name": "G Sat",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "IBC 13",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "IBC 13",
+            "type": "TV",
+            "provider_name": "G Sat",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "IBC 13",
+              "type": "TV",
+              "provider_name": "G Sat",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "Knowledge Channel",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "Knowledge Channel",
+            "type": "TV",
+            "provider_name": "G Sat",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "Knowledge Channel",
+              "type": "TV",
+              "provider_name": "G Sat",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "Light TV (Philippines)",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "Light TV (Philippines)",
+            "type": "TV",
+            "provider_name": "G Sat",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "Light TV (Philippines)",
+              "type": "TV",
+              "provider_name": "G Sat",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "Metro Channel",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "Metro Channel",
+            "type": "TV",
+            "provider_name": "G Sat",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "Metro Channel",
+              "type": "TV",
+              "provider_name": "G Sat",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "Music Quest",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "Music Quest",
+            "type": "TV",
+            "provider_name": "G Sat",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "Music Quest",
+              "type": "TV",
+              "provider_name": "G Sat",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "Myx Philippines",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "Myx Philippines",
+            "type": "TV",
+            "provider_name": "G Sat",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "Myx Philippines",
+              "type": "TV",
+              "provider_name": "G Sat",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "Net 25",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "Net 25",
+            "type": "TV",
+            "provider_name": "G Sat",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "Net 25",
+              "type": "TV",
+              "provider_name": "G Sat",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "JCSAT 4B",
+          "position": "124°E",
+          "service_name": "People's TV (Philippines)",
+          "tp_frequency": "11595",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "People's TV (Philippines)",
+            "type": "TV",
+            "provider_name": "Sky Direct",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "JCSAT 4B",
+            "position": "124°E",
+            "tp": {
+              "tp": "",
+              "frequency": "11595",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "22415",
+              "fec": "3/5",
+              "provider_name": "Sky Direct"
+            },
+            "service": {
+              "name": "People's TV (Philippines)",
+              "type": "TV",
+              "provider_name": "Sky Direct",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "SMNI",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "SMNI",
+            "type": "TV",
+            "provider_name": "G Sat",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "SMNI",
+              "type": "TV",
+              "provider_name": "G Sat",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "Solar Flix",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "Solar Flix",
+            "type": "TV",
+            "provider_name": "G Sat",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "Solar Flix",
+              "type": "TV",
+              "provider_name": "G Sat",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "TAP Action Flix",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "TAP Action Flix",
+            "type": "TV",
+            "provider_name": "G Sat",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "TAP Action Flix",
+              "type": "TV",
+              "provider_name": "G Sat",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "TAP Edge",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "TAP Edge",
+            "type": "TV",
+            "provider_name": "G Sat",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "TAP Edge",
+              "type": "TV",
+              "provider_name": "G Sat",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "TAP Movies",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "TAP Movies",
+            "type": "TV",
+            "provider_name": "G Sat",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "TAP Movies",
+              "type": "TV",
+              "provider_name": "G Sat",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "TAP Sports",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "TAP Sports",
+            "type": "TV",
+            "provider_name": "G Sat",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "TAP Sports",
+              "type": "TV",
+              "provider_name": "G Sat",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "TAP TV",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "TAP TV",
+            "type": "TV",
+            "provider_name": "G Sat",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "TAP TV",
+              "type": "TV",
+              "provider_name": "G Sat",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "UNTV",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "UNTV",
+            "type": "TV",
+            "provider_name": "G Sat",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "UNTV",
+              "type": "TV",
+              "provider_name": "G Sat",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "Aljazeera English",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "Aljazeera English",
+            "type": "TV",
+            "provider_name": "G Sat",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "Aljazeera English",
+              "type": "TV",
+              "provider_name": "G Sat",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "Rock Entertainment Philippines",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "Rock Entertainment Philippines",
+            "type": "TV",
+            "provider_name": "G Sat",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "Rock Entertainment Philippines",
+              "type": "TV",
+              "provider_name": "G Sat",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "ZooMoo Asia",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "ZooMoo Asia",
+            "type": "TV",
+            "provider_name": "G Sat",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "ZooMoo Asia",
+              "type": "TV",
+              "provider_name": "G Sat",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "AsiaSat 9",
+          "position": "122°E",
+          "service_name": "EBC Foreign Movie",
+          "tp_frequency": "3777",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "EBC Foreign Movie",
+            "type": "TV",
+            "provider_name": "EBC",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "Irdeto",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          "after": {
+            "satellite": "AsiaSat 9",
+            "position": "122°E",
+            "tp": {
+              "tp": "C4V",
+              "frequency": "3777",
+              "polarization": "V",
+              "band": "C",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "20870",
+              "fec": "3/4",
+              "provider_name": "EBC"
+            },
+            "service": {
+              "name": "EBC Foreign Movie",
+              "type": "TV",
+              "provider_name": "EBC",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "Irdeto",
+              "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name": "Hope Channel Philippines",
+          "tp_frequency": "12310",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "Hope Channel Philippines",
+            "type": "TV",
+            "provider_name": "G Sat",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "",
+            "access_status": "CLEAR_HD"
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "Hope Channel Philippines",
+              "type": "TV",
+              "provider_name": "G Sat",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          }
+        },
+        {
+          "change": "added",
+          "entity": "service",
+          "satellite": "AsiaSat 9",
+          "position": "122°E",
+          "service_name": "Nick Jr Asia",
+          "tp_frequency": "4180",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "Nick Jr Asia",
+            "type": "TV",
+            "provider_name": "AsiaSat",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "Viaccess",
+            "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+          },
+          "after": {
+            "satellite": "AsiaSat 9",
+            "position": "122°E",
+            "tp": {
+              "tp": "C14V",
+              "frequency": "4180",
+              "polarization": "V",
+              "band": "C",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30830",
+              "fec": "5/6",
+              "provider_name": "AsiaSat"
+            },
+            "service": {
+              "name": "Nick Jr Asia",
+              "type": "TV",
+              "provider_name": "AsiaSat",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "Viaccess",
+              "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+            }
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "service",
+          "satellite": "Astra 1P",
+          "position": "19.2°E",
+          "service_name": "[test card]",
+          "tp_frequency": "11244",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "[test card]",
+            "type": "TV",
+            "provider_name": "ORF Digital",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "before": {
+            "satellite": "Astra 1P",
+            "position": "19.2°E",
+            "tp": {
+              "tp": "3",
+              "frequency": "11244",
+              "polarization": "H",
+              "band": "Ku",
+              "system": "DVB-S",
+              "modulation": "",
+              "symbol_rate": "22000",
+              "fec": "5/6",
+              "provider_name": "ORF Digital"
+            },
+            "service": {
+              "name": "[test card]",
+              "type": "TV",
+              "provider_name": "ORF Digital",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "service",
+          "satellite": "NSS 12",
+          "position": "57°E",
+          "service_name": "Addis FM 96.3",
+          "tp_frequency": "11105",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "Addis FM 96.3",
+            "type": "Radio",
+            "provider_name": "EthioSat",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "before": {
+            "satellite": "NSS 12",
+            "position": "57°E",
+            "tp": {
+              "tp": "EAH3",
+              "frequency": "11105",
+              "polarization": "H",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "QPSK",
+              "symbol_rate": "45000",
+              "fec": "5/6",
+              "provider_name": "EthioSat"
+            },
+            "service": {
+              "name": "Addis FM 96.3",
+              "type": "Radio",
+              "provider_name": "EthioSat",
+              "compression": "",
+              "format": "",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "service",
+          "satellite": "Nilesat 201",
+          "position": "7.1°W",
+          "service_name": "Al Qahera News",
+          "tp_frequency": "12092",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "Al Qahera News",
+            "type": "TV",
+            "provider_name": "",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "",
+            "access_status": "CLEAR_HD"
+          },
+          "before": {
+            "satellite": "Nilesat 201",
+            "position": "7.1°W",
+            "tp": {
+              "tp": "20",
+              "frequency": "12092",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S",
+              "modulation": "",
+              "symbol_rate": "27500",
+              "fec": "5/6",
+              "provider_name": ""
+            },
+            "service": {
+              "name": "Al Qahera News",
+              "type": "TV",
+              "provider_name": "",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "service",
+          "satellite": "Nilesat 201",
+          "position": "7.1°W",
+          "service_name": "CBC Drama",
+          "tp_frequency": "11862",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "CBC Drama",
+            "type": "TV",
+            "provider_name": "",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "before": {
+            "satellite": "Nilesat 201",
+            "position": "7.1°W",
+            "tp": {
+              "tp": "8",
+              "frequency": "11862",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S",
+              "modulation": "",
+              "symbol_rate": "27500",
+              "fec": "5/6",
+              "provider_name": ""
+            },
+            "service": {
+              "name": "CBC Drama",
+              "type": "TV",
+              "provider_name": "",
+              "compression": "MPEG-2",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "service",
+          "satellite": "Nilesat 201",
+          "position": "7.1°W",
+          "service_name": "CBC Sofra",
+          "tp_frequency": "11862",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "CBC Sofra",
+            "type": "TV",
+            "provider_name": "",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "before": {
+            "satellite": "Nilesat 201",
+            "position": "7.1°W",
+            "tp": {
+              "tp": "8",
+              "frequency": "11862",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S",
+              "modulation": "",
+              "symbol_rate": "27500",
+              "fec": "5/6",
+              "provider_name": ""
+            },
+            "service": {
+              "name": "CBC Sofra",
+              "type": "TV",
+              "provider_name": "",
+              "compression": "MPEG-2",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "service",
+          "satellite": "Nilesat 301",
+          "position": "7.1°W",
+          "service_name": "Extra News",
+          "tp_frequency": "12303",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "Extra News",
+            "type": "TV",
+            "provider_name": "",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "",
+            "access_status": "CLEAR_HD"
+          },
+          "before": {
+            "satellite": "Nilesat 301",
+            "position": "7.1°W",
+            "tp": {
+              "tp": "31",
+              "frequency": "12303",
+              "polarization": "H",
+              "band": "Ku",
+              "system": "DVB-S",
+              "modulation": "",
+              "symbol_rate": "27500",
+              "fec": "5/6",
+              "provider_name": ""
+            },
+            "service": {
+              "name": "Extra News",
+              "type": "TV",
+              "provider_name": "",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "service",
+          "satellite": "NSS 12",
+          "position": "57°E",
+          "service_name": "Addis Media Network Plus",
+          "tp_frequency": "10985",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "Addis Media Network Plus",
+            "type": "TV",
+            "provider_name": "Mediavision",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "",
+            "access_status": "CLEAR_HD"
+          },
+          "before": {
+            "satellite": "NSS 12",
+            "position": "57°E",
+            "tp": {
+              "tp": "EAH1",
+              "frequency": "10985",
+              "polarization": "H",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "QPSK",
+              "symbol_rate": "45000",
+              "fec": "3/4",
+              "provider_name": "Mediavision"
+            },
+            "service": {
+              "name": "Addis Media Network Plus",
+              "type": "TV",
+              "provider_name": "Mediavision",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "service",
+          "satellite": "NSS 12",
+          "position": "57°E",
+          "service_name": "Addis Media Network",
+          "tp_frequency": "11165",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "Addis Media Network",
+            "type": "TV",
+            "provider_name": "EthioSat",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "",
+            "access_status": "CLEAR_HD"
+          },
+          "before": {
+            "satellite": "NSS 12",
+            "position": "57°E",
+            "tp": {
+              "tp": "EAH4",
+              "frequency": "11165",
+              "polarization": "H",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "QPSK",
+              "symbol_rate": "45000",
+              "fec": "5/6",
+              "provider_name": "EthioSat"
+            },
+            "service": {
+              "name": "Addis Media Network",
+              "type": "TV",
+              "provider_name": "EthioSat",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "service",
+          "satellite": "Merah Putih",
+          "position": "108.1°E",
+          "service_name": "MD TV",
+          "tp_frequency": "4159",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "MD TV",
+            "type": "TV",
+            "provider_name": "Media Group",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "",
+            "access_status": "CLEAR_HD"
+          },
+          "before": {
+            "satellite": "Merah Putih",
+            "position": "108.1°E",
+            "tp": {
+              "tp": "12H",
+              "frequency": "4159",
+              "polarization": "H",
+              "band": "C",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "5700",
+              "fec": "5/6",
+              "provider_name": "Media Group"
+            },
+            "service": {
+              "name": "MD TV",
+              "type": "TV",
+              "provider_name": "Media Group",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "service",
+          "satellite": "AsiaSat 5",
+          "position": "100.5°E",
+          "service_name": "Sudan TV",
+          "tp_frequency": "4080",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "Sudan TV",
+            "type": "TV",
+            "provider_name": "Globecast",
+            "compression": "MPEG-2",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          "before": {
+            "satellite": "AsiaSat 5",
+            "position": "100.5°E",
+            "tp": {
+              "tp": "C12H",
+              "frequency": "4080",
+              "polarization": "H",
+              "band": "C",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "5/6",
+              "provider_name": "Globecast"
+            },
+            "service": {
+              "name": "Sudan TV",
+              "type": "TV",
+              "provider_name": "Globecast",
+              "compression": "MPEG-2",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "removed",
+          "entity": "service",
+          "satellite": "Türksat 5B",
+          "position": "42°E",
+          "service_name": "Ekotürk",
+          "tp_frequency": "11225",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "service": {
+            "name": "Ekotürk",
+            "type": "TV",
+            "provider_name": "Türksat",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "",
+            "access_status": "CLEAR_HD"
+          },
+          "before": {
+            "satellite": "Türksat 5B",
+            "position": "42°E",
+            "tp": {
+              "tp": "4",
+              "frequency": "11225",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "Türksat"
+            },
+            "service": {
+              "name": "Ekotürk",
+              "type": "TV",
+              "provider_name": "Türksat",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          }
+        },
+        {
+          "change": "modified",
+          "entity": "service",
+          "satellite": "SES 5",
+          "position": "4.9°E",
+          "service_name_before": "Addis FM 96.3",
+          "service_name_after": "Addis FM 96.3",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "changed_fields": [
+            "tp.frequency",
+            "tp.modulation",
+            "tp.system",
+            "tp.tp"
+          ],
+          "before": {
+            "satellite": "Eutelsat 3B",
+            "position": "3°E",
+            "tp": {
+              "tp": "5C",
+              "frequency": "3846",
+              "polarization": "R",
+              "band": "C",
+              "system": "DVB-S",
+              "modulation": "",
+              "symbol_rate": "8160",
+              "fec": "3/4",
+              "provider_name": "Addis Media Network"
+            },
+            "service": {
+              "name": "Addis FM 96.3",
+              "type": "Radio",
+              "provider_name": "Addis Media Network",
+              "compression": "",
+              "format": "",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          },
+          "after": {
+            "satellite": "SES 5",
+            "position": "4.9°E",
+            "tp": {
+              "tp": "HER5",
+              "frequency": "3863",
+              "polarization": "R",
+              "band": "C",
+              "system": "DVB-S2",
+              "modulation": "QPSK",
+              "symbol_rate": "8160",
+              "fec": "3/4",
+              "provider_name": "Addis Media Network"
+            },
+            "service": {
+              "name": "Addis FM 96.3",
+              "type": "Radio",
+              "provider_name": "Addis Media Network",
+              "compression": "",
+              "format": "",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "modified",
+          "entity": "service",
+          "satellite": "NSS 12",
+          "position": "57°E",
+          "service_name_before": "Addis FM 96.3",
+          "service_name_after": "Addis FM 96.3",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "changed_fields": [
+            "tp.band",
+            "tp.fec",
+            "tp.frequency",
+            "tp.polarization",
+            "tp.provider_name",
+            "tp.symbol_rate",
+            "tp.tp",
+            "service.provider_name"
+          ],
+          "before": {
+            "satellite": "SES 5",
+            "position": "4.9°E",
+            "tp": {
+              "tp": "HER5",
+              "frequency": "3863",
+              "polarization": "R",
+              "band": "C",
+              "system": "DVB-S2",
+              "modulation": "QPSK",
+              "symbol_rate": "8160",
+              "fec": "3/4",
+              "provider_name": "Addis Media Network"
+            },
+            "service": {
+              "name": "Addis FM 96.3",
+              "type": "Radio",
+              "provider_name": "Addis Media Network",
+              "compression": "",
+              "format": "",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          },
+          "after": {
+            "satellite": "NSS 12",
+            "position": "57°E",
+            "tp": {
+              "tp": "EAH3",
+              "frequency": "11105",
+              "polarization": "H",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "QPSK",
+              "symbol_rate": "45000",
+              "fec": "5/6",
+              "provider_name": "EthioSat"
+            },
+            "service": {
+              "name": "Addis FM 96.3",
+              "type": "Radio",
+              "provider_name": "EthioSat",
+              "compression": "",
+              "format": "",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "modified",
+          "entity": "service",
+          "satellite": "Al Yah 1",
+          "position": "52.5°E",
+          "service_name_before": "Lux TV",
+          "service_name_after": "Lux TV",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "changed_fields": [
+            "service.access_status",
+            "service.compression",
+            "service.format"
+          ],
+          "before": {
+            "satellite": "Al Yah 1",
+            "position": "52.5°E",
+            "tp": {
+              "tp": "3",
+              "frequency": "11766",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S",
+              "modulation": "",
+              "symbol_rate": "27500",
+              "fec": "7/8",
+              "provider_name": "Yahlive"
+            },
+            "service": {
+              "name": "Lux TV",
+              "type": "TV",
+              "provider_name": "Yahlive",
+              "compression": "MPEG-2",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          },
+          "after": {
+            "satellite": "Al Yah 1",
+            "position": "52.5°E",
+            "tp": {
+              "tp": "3",
+              "frequency": "11766",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S",
+              "modulation": "",
+              "symbol_rate": "27500",
+              "fec": "7/8",
+              "provider_name": "Yahlive"
+            },
+            "service": {
+              "name": "Lux TV",
+              "type": "TV",
+              "provider_name": "Yahlive",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          }
+        },
+        {
+          "change": "modified",
+          "entity": "service",
+          "satellite": "Türksat 6A",
+          "position": "42°E",
+          "service_name_before": "BRT 1",
+          "service_name_after": "BRT 1",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "changed_fields": [
+            "tp.frequency"
+          ],
+          "before": {
+            "satellite": "Türksat 6A",
+            "position": "42°E",
+            "tp": {
+              "tp": "14",
+              "frequency": "12601",
+              "polarization": "H",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "27500",
+              "fec": "2/3",
+              "provider_name": ""
+            },
+            "service": {
+              "name": "BRT 1",
+              "type": "TV",
+              "provider_name": "",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          },
+          "after": {
+            "satellite": "Türksat 6A",
+            "position": "42°E",
+            "tp": {
+              "tp": "14",
+              "frequency": "12600",
+              "polarization": "H",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "27500",
+              "fec": "2/3",
+              "provider_name": ""
+            },
+            "service": {
+              "name": "BRT 1",
+              "type": "TV",
+              "provider_name": "",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          }
+        },
+        {
+          "change": "modified",
+          "entity": "service",
+          "satellite": "Nilesat 201",
+          "position": "7.1°W",
+          "service_name_before": "Al Qahera News",
+          "service_name_after": "Al Qahera News",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "changed_fields": [
+            "tp.frequency",
+            "tp.provider_name",
+            "tp.tp",
+            "service.provider_name"
+          ],
+          "before": {
+            "satellite": "Nilesat 201",
+            "position": "7.1°W",
+            "tp": {
+              "tp": "2",
+              "frequency": "11747",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S",
+              "modulation": "",
+              "symbol_rate": "27500",
+              "fec": "5/6",
+              "provider_name": "Nilesat"
+            },
+            "service": {
+              "name": "Al Qahera News",
+              "type": "TV",
+              "provider_name": "Nilesat",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          },
+          "after": {
+            "satellite": "Nilesat 201",
+            "position": "7.1°W",
+            "tp": {
+              "tp": "20",
+              "frequency": "12092",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S",
+              "modulation": "",
+              "symbol_rate": "27500",
+              "fec": "5/6",
+              "provider_name": ""
+            },
+            "service": {
+              "name": "Al Qahera News",
+              "type": "TV",
+              "provider_name": "",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          }
+        },
+        {
+          "change": "modified",
+          "entity": "service",
+          "satellite": "Nilesat 201",
+          "position": "7.1°W",
+          "service_name_before": "CBC Drama",
+          "service_name_after": "CBC Drama",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "changed_fields": [
+            "tp.frequency",
+            "tp.provider_name",
+            "tp.tp",
+            "service.provider_name"
+          ],
+          "before": {
+            "satellite": "Nilesat 201",
+            "position": "7.1°W",
+            "tp": {
+              "tp": "4",
+              "frequency": "11785",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S",
+              "modulation": "",
+              "symbol_rate": "27500",
+              "fec": "5/6",
+              "provider_name": "Nilesat"
+            },
+            "service": {
+              "name": "CBC Drama",
+              "type": "TV",
+              "provider_name": "Nilesat",
+              "compression": "MPEG-2",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          },
+          "after": {
+            "satellite": "Nilesat 201",
+            "position": "7.1°W",
+            "tp": {
+              "tp": "8",
+              "frequency": "11862",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S",
+              "modulation": "",
+              "symbol_rate": "27500",
+              "fec": "5/6",
+              "provider_name": ""
+            },
+            "service": {
+              "name": "CBC Drama",
+              "type": "TV",
+              "provider_name": "",
+              "compression": "MPEG-2",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "modified",
+          "entity": "service",
+          "satellite": "Nilesat 201",
+          "position": "7.1°W",
+          "service_name_before": "CBC Sofra",
+          "service_name_after": "CBC Sofra",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "changed_fields": [
+            "tp.frequency",
+            "tp.provider_name",
+            "tp.tp",
+            "service.provider_name"
+          ],
+          "before": {
+            "satellite": "Nilesat 201",
+            "position": "7.1°W",
+            "tp": {
+              "tp": "4",
+              "frequency": "11785",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S",
+              "modulation": "",
+              "symbol_rate": "27500",
+              "fec": "5/6",
+              "provider_name": "Nilesat"
+            },
+            "service": {
+              "name": "CBC Sofra",
+              "type": "TV",
+              "provider_name": "Nilesat",
+              "compression": "MPEG-2",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          },
+          "after": {
+            "satellite": "Nilesat 201",
+            "position": "7.1°W",
+            "tp": {
+              "tp": "8",
+              "frequency": "11862",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S",
+              "modulation": "",
+              "symbol_rate": "27500",
+              "fec": "5/6",
+              "provider_name": ""
+            },
+            "service": {
+              "name": "CBC Sofra",
+              "type": "TV",
+              "provider_name": "",
+              "compression": "MPEG-2",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "modified",
+          "entity": "service",
+          "satellite": "SES 5",
+          "position": "4.9°E",
+          "service_name_before": "Addis Media Network Plus",
+          "service_name_after": "Addis Media Network Plus",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "changed_fields": [
+            "tp.frequency",
+            "tp.modulation",
+            "tp.system",
+            "tp.tp"
+          ],
+          "before": {
+            "satellite": "Eutelsat 3B",
+            "position": "3°E",
+            "tp": {
+              "tp": "5C",
+              "frequency": "3846",
+              "polarization": "R",
+              "band": "C",
+              "system": "DVB-S",
+              "modulation": "",
+              "symbol_rate": "8160",
+              "fec": "3/4",
+              "provider_name": "Addis Media Network"
+            },
+            "service": {
+              "name": "Addis Media Network Plus",
+              "type": "TV",
+              "provider_name": "Addis Media Network",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          },
+          "after": {
+            "satellite": "SES 5",
+            "position": "4.9°E",
+            "tp": {
+              "tp": "HER5",
+              "frequency": "3863",
+              "polarization": "R",
+              "band": "C",
+              "system": "DVB-S2",
+              "modulation": "QPSK",
+              "symbol_rate": "8160",
+              "fec": "3/4",
+              "provider_name": "Addis Media Network"
+            },
+            "service": {
+              "name": "Addis Media Network Plus",
+              "type": "TV",
+              "provider_name": "Addis Media Network",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          }
+        },
+        {
+          "change": "modified",
+          "entity": "service",
+          "satellite": "NSS 12",
+          "position": "57°E",
+          "service_name_before": "Addis Media Network Plus",
+          "service_name_after": "Addis Media Network Plus",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "changed_fields": [
+            "tp.band",
+            "tp.frequency",
+            "tp.polarization",
+            "tp.provider_name",
+            "tp.symbol_rate",
+            "tp.tp",
+            "service.provider_name"
+          ],
+          "before": {
+            "satellite": "SES 5",
+            "position": "4.9°E",
+            "tp": {
+              "tp": "HER5",
+              "frequency": "3863",
+              "polarization": "R",
+              "band": "C",
+              "system": "DVB-S2",
+              "modulation": "QPSK",
+              "symbol_rate": "8160",
+              "fec": "3/4",
+              "provider_name": "Addis Media Network"
+            },
+            "service": {
+              "name": "Addis Media Network Plus",
+              "type": "TV",
+              "provider_name": "Addis Media Network",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          },
+          "after": {
+            "satellite": "NSS 12",
+            "position": "57°E",
+            "tp": {
+              "tp": "EAH1",
+              "frequency": "10985",
+              "polarization": "H",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "QPSK",
+              "symbol_rate": "45000",
+              "fec": "3/4",
+              "provider_name": "Mediavision"
+            },
+            "service": {
+              "name": "Addis Media Network Plus",
+              "type": "TV",
+              "provider_name": "Mediavision",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          }
+        },
+        {
+          "change": "modified",
+          "entity": "service",
+          "satellite": "SES 5",
+          "position": "4.9°E",
+          "service_name_before": "Addis Media Network",
+          "service_name_after": "Addis Media Network",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "changed_fields": [
+            "tp.frequency",
+            "tp.modulation",
+            "tp.system",
+            "tp.tp"
+          ],
+          "before": {
+            "satellite": "Eutelsat 3B",
+            "position": "3°E",
+            "tp": {
+              "tp": "5C",
+              "frequency": "3846",
+              "polarization": "R",
+              "band": "C",
+              "system": "DVB-S",
+              "modulation": "",
+              "symbol_rate": "8160",
+              "fec": "3/4",
+              "provider_name": "Addis Media Network"
+            },
+            "service": {
+              "name": "Addis Media Network",
+              "type": "TV",
+              "provider_name": "Addis Media Network",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          },
+          "after": {
+            "satellite": "SES 5",
+            "position": "4.9°E",
+            "tp": {
+              "tp": "HER5",
+              "frequency": "3863",
+              "polarization": "R",
+              "band": "C",
+              "system": "DVB-S2",
+              "modulation": "QPSK",
+              "symbol_rate": "8160",
+              "fec": "3/4",
+              "provider_name": "Addis Media Network"
+            },
+            "service": {
+              "name": "Addis Media Network",
+              "type": "TV",
+              "provider_name": "Addis Media Network",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          }
+        },
+        {
+          "change": "modified",
+          "entity": "service",
+          "satellite": "NSS 12",
+          "position": "57°E",
+          "service_name_before": "Addis Media Network",
+          "service_name_after": "Addis Media Network",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "changed_fields": [
+            "tp.band",
+            "tp.fec",
+            "tp.frequency",
+            "tp.polarization",
+            "tp.provider_name",
+            "tp.symbol_rate",
+            "tp.tp",
+            "service.access_status",
+            "service.format",
+            "service.provider_name"
+          ],
+          "before": {
+            "satellite": "SES 5",
+            "position": "4.9°E",
+            "tp": {
+              "tp": "HER5",
+              "frequency": "3863",
+              "polarization": "R",
+              "band": "C",
+              "system": "DVB-S2",
+              "modulation": "QPSK",
+              "symbol_rate": "8160",
+              "fec": "3/4",
+              "provider_name": "Addis Media Network"
+            },
+            "service": {
+              "name": "Addis Media Network",
+              "type": "TV",
+              "provider_name": "Addis Media Network",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          },
+          "after": {
+            "satellite": "NSS 12",
+            "position": "57°E",
+            "tp": {
+              "tp": "EAH3",
+              "frequency": "11105",
+              "polarization": "H",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "QPSK",
+              "symbol_rate": "45000",
+              "fec": "5/6",
+              "provider_name": "EthioSat"
+            },
+            "service": {
+              "name": "Addis Media Network",
+              "type": "TV",
+              "provider_name": "EthioSat",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "modified",
+          "entity": "service",
+          "satellite": "NSS 12",
+          "position": "57°E",
+          "service_name_before": "Addis Media Network",
+          "service_name_after": "Addis Media Network",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "changed_fields": [
+            "tp.frequency",
+            "tp.tp",
+            "service.access_status",
+            "service.format"
+          ],
+          "before": {
+            "satellite": "NSS 12",
+            "position": "57°E",
+            "tp": {
+              "tp": "EAH3",
+              "frequency": "11105",
+              "polarization": "H",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "QPSK",
+              "symbol_rate": "45000",
+              "fec": "5/6",
+              "provider_name": "EthioSat"
+            },
+            "service": {
+              "name": "Addis Media Network",
+              "type": "TV",
+              "provider_name": "EthioSat",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          },
+          "after": {
+            "satellite": "NSS 12",
+            "position": "57°E",
+            "tp": {
+              "tp": "EAH4",
+              "frequency": "11165",
+              "polarization": "H",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "QPSK",
+              "symbol_rate": "45000",
+              "fec": "5/6",
+              "provider_name": "EthioSat"
+            },
+            "service": {
+              "name": "Addis Media Network",
+              "type": "TV",
+              "provider_name": "EthioSat",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          }
+        },
+        {
+          "change": "modified",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name_before": "People's TV (Philippines)",
+          "service_name_after": "People's TV (Philippines)",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "changed_fields": [
+            "tp.fec",
+            "tp.frequency",
+            "tp.provider_name",
+            "tp.symbol_rate",
+            "service.provider_name"
+          ],
+          "before": {
+            "satellite": "JCSAT 4B",
+            "position": "124°E",
+            "tp": {
+              "tp": "",
+              "frequency": "11595",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "22415",
+              "fec": "3/5",
+              "provider_name": "Sky Direct"
+            },
+            "service": {
+              "name": "People's TV (Philippines)",
+              "type": "TV",
+              "provider_name": "Sky Direct",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "People's TV (Philippines)",
+              "type": "TV",
+              "provider_name": "G Sat",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "modified",
+          "entity": "service",
+          "satellite": "Hotbird 13G",
+          "position": "13°E",
+          "service_name_before": "Sudan TV",
+          "service_name_after": "Sudan TV",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "changed_fields": [
+            "tp.fec",
+            "tp.frequency",
+            "tp.modulation",
+            "tp.polarization",
+            "tp.provider_name",
+            "tp.symbol_rate",
+            "tp.system",
+            "tp.tp",
+            "service.provider_name"
+          ],
+          "before": {
+            "satellite": "Nilesat 201",
+            "position": "7.1°W",
+            "tp": {
+              "tp": "2",
+              "frequency": "11747",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S",
+              "modulation": "",
+              "symbol_rate": "27500",
+              "fec": "5/6",
+              "provider_name": "Nilesat"
+            },
+            "service": {
+              "name": "Sudan TV",
+              "type": "TV",
+              "provider_name": "Nilesat",
+              "compression": "MPEG-2",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          },
+          "after": {
+            "satellite": "Hotbird 13G",
+            "position": "13°E",
+            "tp": {
+              "tp": "85",
+              "frequency": "12399",
+              "polarization": "H",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "29700",
+              "fec": "2/3",
+              "provider_name": "Du"
+            },
+            "service": {
+              "name": "Sudan TV",
+              "type": "TV",
+              "provider_name": "Du",
+              "compression": "MPEG-2",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "modified",
+          "entity": "service",
+          "satellite": "Arabsat 5C",
+          "position": "20°E",
+          "service_name_before": "Sudan TV",
+          "service_name_after": "Sudan TV",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "changed_fields": [
+            "tp.band",
+            "tp.fec",
+            "tp.frequency",
+            "tp.modulation",
+            "tp.polarization",
+            "tp.provider_name",
+            "tp.symbol_rate",
+            "tp.system",
+            "tp.tp",
+            "service.provider_name"
+          ],
+          "before": {
+            "satellite": "Hotbird 13G",
+            "position": "13°E",
+            "tp": {
+              "tp": "85",
+              "frequency": "12399",
+              "polarization": "H",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "29700",
+              "fec": "2/3",
+              "provider_name": "Du"
+            },
+            "service": {
+              "name": "Sudan TV",
+              "type": "TV",
+              "provider_name": "Du",
+              "compression": "MPEG-2",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          },
+          "after": {
+            "satellite": "Arabsat 5C",
+            "position": "20°E",
+            "tp": {
+              "tp": "6",
+              "frequency": "3894",
+              "polarization": "L",
+              "band": "L",
+              "system": "DVB-S",
+              "modulation": "",
+              "symbol_rate": "27500",
+              "fec": "7/8",
+              "provider_name": "ASBU Bouquet"
+            },
+            "service": {
+              "name": "Sudan TV",
+              "type": "TV",
+              "provider_name": "ASBU Bouquet",
+              "compression": "MPEG-2",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "modified",
+          "entity": "service",
+          "satellite": "Badr 8",
+          "position": "26°E",
+          "service_name_before": "Sudan TV",
+          "service_name_after": "Sudan TV",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "changed_fields": [
+            "tp.band",
+            "tp.fec",
+            "tp.frequency",
+            "tp.polarization",
+            "tp.provider_name",
+            "tp.tp",
+            "service.provider_name"
+          ],
+          "before": {
+            "satellite": "Arabsat 5C",
+            "position": "20°E",
+            "tp": {
+              "tp": "6",
+              "frequency": "3894",
+              "polarization": "L",
+              "band": "L",
+              "system": "DVB-S",
+              "modulation": "",
+              "symbol_rate": "27500",
+              "fec": "7/8",
+              "provider_name": "ASBU Bouquet"
+            },
+            "service": {
+              "name": "Sudan TV",
+              "type": "TV",
+              "provider_name": "ASBU Bouquet",
+              "compression": "MPEG-2",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          },
+          "after": {
+            "satellite": "Badr 8",
+            "position": "26°E",
+            "tp": {
+              "tp": "7",
+              "frequency": "11843",
+              "polarization": "H",
+              "band": "Ku",
+              "system": "DVB-S",
+              "modulation": "",
+              "symbol_rate": "27500",
+              "fec": "5/6",
+              "provider_name": "Sudan TV"
+            },
+            "service": {
+              "name": "Sudan TV",
+              "type": "TV",
+              "provider_name": "Sudan TV",
+              "compression": "MPEG-2",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "modified",
+          "entity": "service",
+          "satellite": "Badr 8",
+          "position": "26°E",
+          "service_name_before": "Sudan TV",
+          "service_name_after": "Sudan TV",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "changed_fields": [
+            "service.access_status",
+            "service.compression",
+            "service.format"
+          ],
+          "before": {
+            "satellite": "Badr 8",
+            "position": "26°E",
+            "tp": {
+              "tp": "7",
+              "frequency": "11843",
+              "polarization": "H",
+              "band": "Ku",
+              "system": "DVB-S",
+              "modulation": "",
+              "symbol_rate": "27500",
+              "fec": "5/6",
+              "provider_name": "Sudan TV"
+            },
+            "service": {
+              "name": "Sudan TV",
+              "type": "TV",
+              "provider_name": "Sudan TV",
+              "compression": "MPEG-2",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          },
+          "after": {
+            "satellite": "Badr 8",
+            "position": "26°E",
+            "tp": {
+              "tp": "7",
+              "frequency": "11843",
+              "polarization": "H",
+              "band": "Ku",
+              "system": "DVB-S",
+              "modulation": "",
+              "symbol_rate": "27500",
+              "fec": "5/6",
+              "provider_name": "Sudan TV"
+            },
+            "service": {
+              "name": "Sudan TV",
+              "type": "TV",
+              "provider_name": "Sudan TV",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          }
+        },
+        {
+          "change": "modified",
+          "entity": "service",
+          "satellite": "Arabsat 6A",
+          "position": "30.5°E",
+          "service_name_before": "Sudan TV",
+          "service_name_after": "Sudan TV",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "changed_fields": [
+            "tp.fec",
+            "tp.frequency",
+            "tp.modulation",
+            "tp.polarization",
+            "tp.provider_name",
+            "tp.symbol_rate",
+            "tp.system",
+            "tp.tp",
+            "service.provider_name"
+          ],
+          "before": {
+            "satellite": "Badr 8",
+            "position": "26°E",
+            "tp": {
+              "tp": "7",
+              "frequency": "11843",
+              "polarization": "H",
+              "band": "Ku",
+              "system": "DVB-S",
+              "modulation": "",
+              "symbol_rate": "27500",
+              "fec": "5/6",
+              "provider_name": "Sudan TV"
+            },
+            "service": {
+              "name": "Sudan TV",
+              "type": "TV",
+              "provider_name": "Sudan TV",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          },
+          "after": {
+            "satellite": "Arabsat 6A",
+            "position": "30.5°E",
+            "tp": {
+              "tp": "",
+              "frequency": "11130",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "QPSK",
+              "symbol_rate": "6200",
+              "fec": "1/2",
+              "provider_name": ""
+            },
+            "service": {
+              "name": "Sudan TV",
+              "type": "TV",
+              "provider_name": "",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          }
+        },
+        {
+          "change": "modified",
+          "entity": "service",
+          "satellite": "AsiaSat 5",
+          "position": "100.5°E",
+          "service_name_before": "Sudan TV",
+          "service_name_after": "Sudan TV",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "changed_fields": [
+            "tp.band",
+            "tp.fec",
+            "tp.frequency",
+            "tp.modulation",
+            "tp.polarization",
+            "tp.provider_name",
+            "tp.symbol_rate",
+            "tp.tp",
+            "service.access_status",
+            "service.compression",
+            "service.format",
+            "service.provider_name"
+          ],
+          "before": {
+            "satellite": "Arabsat 6A",
+            "position": "30.5°E",
+            "tp": {
+              "tp": "",
+              "frequency": "11130",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "QPSK",
+              "symbol_rate": "6200",
+              "fec": "1/2",
+              "provider_name": ""
+            },
+            "service": {
+              "name": "Sudan TV",
+              "type": "TV",
+              "provider_name": "",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          },
+          "after": {
+            "satellite": "AsiaSat 5",
+            "position": "100.5°E",
+            "tp": {
+              "tp": "C12H",
+              "frequency": "4080",
+              "polarization": "H",
+              "band": "C",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "5/6",
+              "provider_name": "Globecast"
+            },
+            "service": {
+              "name": "Sudan TV",
+              "type": "TV",
+              "provider_name": "Globecast",
+              "compression": "MPEG-2",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "modified",
+          "entity": "service",
+          "satellite": "Türksat 5B",
+          "position": "42°E",
+          "service_name_before": "Ekotürk",
+          "service_name_after": "Ekotürk",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "changed_fields": [
+            "tp.fec",
+            "tp.frequency",
+            "tp.tp"
+          ],
+          "before": {
+            "satellite": "Türksat 4A",
+            "position": "42°E",
+            "tp": {
+              "tp": "19",
+              "frequency": "12344",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "2/3",
+              "provider_name": "Türksat"
+            },
+            "service": {
+              "name": "Ekotürk",
+              "type": "TV",
+              "provider_name": "Türksat",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          },
+          "after": {
+            "satellite": "Türksat 5B",
+            "position": "42°E",
+            "tp": {
+              "tp": "4",
+              "frequency": "11225",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "Türksat"
+            },
+            "service": {
+              "name": "Ekotürk",
+              "type": "TV",
+              "provider_name": "Türksat",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          }
+        },
+        {
+          "change": "modified",
+          "entity": "service",
+          "satellite": "Türksat 6A",
+          "position": "42°E",
+          "service_name_before": "Pixetra TV",
+          "service_name_after": "Pixetra TV",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "changed_fields": [
+            "tp.frequency"
+          ],
+          "before": {
+            "satellite": "Türksat 6A",
+            "position": "42°E",
+            "tp": {
+              "tp": "14",
+              "frequency": "12601",
+              "polarization": "H",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "27500",
+              "fec": "2/3",
+              "provider_name": ""
+            },
+            "service": {
+              "name": "Pixetra TV",
+              "type": "TV",
+              "provider_name": "",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          },
+          "after": {
+            "satellite": "Türksat 6A",
+            "position": "42°E",
+            "tp": {
+              "tp": "14",
+              "frequency": "12600",
+              "polarization": "H",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "27500",
+              "fec": "2/3",
+              "provider_name": ""
+            },
+            "service": {
+              "name": "Pixetra TV",
+              "type": "TV",
+              "provider_name": "",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          }
+        },
+        {
+          "change": "modified",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name_before": "EBC Foreign Movie",
+          "service_name_after": "EBC Foreign Movie",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "changed_fields": [
+            "tp.band",
+            "tp.frequency",
+            "tp.provider_name",
+            "tp.symbol_rate",
+            "tp.tp",
+            "service.access_status",
+            "service.encryption",
+            "service.format",
+            "service.provider_name"
+          ],
+          "before": {
+            "satellite": "AsiaSat 9",
+            "position": "122°E",
+            "tp": {
+              "tp": "C4V",
+              "frequency": "3777",
+              "polarization": "V",
+              "band": "C",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "20870",
+              "fec": "3/4",
+              "provider_name": "EBC"
+            },
+            "service": {
+              "name": "EBC Foreign Movie",
+              "type": "TV",
+              "provider_name": "EBC",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "Irdeto",
+              "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+            }
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "EBC Foreign Movie",
+              "type": "TV",
+              "provider_name": "G Sat",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "modified",
+          "entity": "service",
+          "satellite": "Koreasat 5A",
+          "position": "113°E",
+          "service_name_before": "Nick Jr Asia",
+          "service_name_after": "Nick Jr Asia",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "changed_fields": [
+            "tp.band",
+            "tp.fec",
+            "tp.frequency",
+            "tp.provider_name",
+            "tp.symbol_rate",
+            "tp.tp",
+            "service.access_status",
+            "service.encryption",
+            "service.format",
+            "service.provider_name"
+          ],
+          "before": {
+            "satellite": "AsiaSat 9",
+            "position": "122°E",
+            "tp": {
+              "tp": "C14V",
+              "frequency": "4180",
+              "polarization": "V",
+              "band": "C",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30830",
+              "fec": "5/6",
+              "provider_name": "AsiaSat"
+            },
+            "service": {
+              "name": "Nick Jr Asia",
+              "type": "TV",
+              "provider_name": "AsiaSat",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "Viaccess",
+              "access_status": "ENCRYPTED_NON_SUBSCRIBABLE"
+            }
+          },
+          "after": {
+            "satellite": "Koreasat 5A",
+            "position": "113°E",
+            "tp": {
+              "tp": "",
+              "frequency": "12310",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "30000",
+              "fec": "3/4",
+              "provider_name": "G Sat"
+            },
+            "service": {
+              "name": "Nick Jr Asia",
+              "type": "TV",
+              "provider_name": "G Sat",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        },
+        {
+          "change": "modified",
+          "entity": "service",
+          "satellite": "Eutelsat 7 West A",
+          "position": "7.1°W",
+          "service_name_before": "MBC Masr Comedy promo",
+          "service_name_after": "MBC Masr Comedy",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "changed_fields": [
+            "service.name"
+          ],
+          "before": {
+            "satellite": "Eutelsat 7 West A",
+            "position": "7.1°W",
+            "tp": {
+              "tp": "C1",
+              "frequency": "11219",
+              "polarization": "H",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "27500",
+              "fec": "3/4",
+              "provider_name": "MBC"
+            },
+            "service": {
+              "name": "MBC Masr Comedy promo",
+              "type": "TV",
+              "provider_name": "MBC",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          },
+          "after": {
+            "satellite": "Eutelsat 7 West A",
+            "position": "7.1°W",
+            "tp": {
+              "tp": "C1",
+              "frequency": "11219",
+              "polarization": "H",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "8PSK",
+              "symbol_rate": "27500",
+              "fec": "3/4",
+              "provider_name": "MBC"
+            },
+            "service": {
+              "name": "MBC Masr Comedy",
+              "type": "TV",
+              "provider_name": "MBC",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          }
+        },
+        {
+          "change": "modified",
+          "entity": "service",
+          "satellite": "Nilesat 201",
+          "position": "7.1°W",
+          "service_name_before": "MBC Masr Comedy promo",
+          "service_name_after": "MBC Masr Comedy",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "changed_fields": [
+            "service.name"
+          ],
+          "before": {
+            "satellite": "Nilesat 201",
+            "position": "7.1°W",
+            "tp": {
+              "tp": "26",
+              "frequency": "12207",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S",
+              "modulation": "",
+              "symbol_rate": "27500",
+              "fec": "5/6",
+              "provider_name": "Nilesat"
+            },
+            "service": {
+              "name": "MBC Masr Comedy promo",
+              "type": "TV",
+              "provider_name": "Nilesat",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          },
+          "after": {
+            "satellite": "Nilesat 201",
+            "position": "7.1°W",
+            "tp": {
+              "tp": "26",
+              "frequency": "12207",
+              "polarization": "V",
+              "band": "Ku",
+              "system": "DVB-S",
+              "modulation": "",
+              "symbol_rate": "27500",
+              "fec": "5/6",
+              "provider_name": "Nilesat"
+            },
+            "service": {
+              "name": "MBC Masr Comedy",
+              "type": "TV",
+              "provider_name": "Nilesat",
+              "compression": "MPEG-4",
+              "format": "HD",
+              "encryption": "",
+              "access_status": "CLEAR_HD"
+            }
+          }
+        },
+        {
+          "change": "modified",
+          "entity": "service",
+          "satellite": "Intelsat 20",
+          "position": "68.5°E",
+          "service_name_before": "Spartel TV",
+          "service_name_after": "God's Care TV Network",
+          "timestamp": "2027-01-01T15:21:47Z",
+          "changed_fields": [
+            "service.name"
+          ],
+          "before": {
+            "satellite": "Intelsat 20",
+            "position": "68.5°E",
+            "tp": {
+              "tp": "28K",
+              "frequency": "12562",
+              "polarization": "H",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "QPSK",
+              "symbol_rate": "30000",
+              "fec": "5/6",
+              "provider_name": "ViewMedia"
+            },
+            "service": {
+              "name": "Spartel TV",
+              "type": "TV",
+              "provider_name": "ViewMedia",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          },
+          "after": {
+            "satellite": "Intelsat 20",
+            "position": "68.5°E",
+            "tp": {
+              "tp": "28K",
+              "frequency": "12562",
+              "polarization": "H",
+              "band": "Ku",
+              "system": "DVB-S2",
+              "modulation": "QPSK",
+              "symbol_rate": "30000",
+              "fec": "5/6",
+              "provider_name": "ViewMedia"
+            },
+            "service": {
+              "name": "God's Care TV Network",
+              "type": "TV",
+              "provider_name": "ViewMedia",
+              "compression": "MPEG-4",
+              "format": "SD",
+              "encryption": "",
+              "access_status": "CLEAR_SD"
+            }
+          }
+        }
+      ]
     }
   ]
 }

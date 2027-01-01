@@ -5135,18 +5135,6 @@
         ]
       },
       {
-        "tp": "EUH9",
-        "frequency": "12539",
-        "polarization": "H",
-        "band": "Ku",
-        "system": "DVB-S2",
-        "modulation": "8PSK",
-        "symbol_rate": "4800",
-        "fec": "3/4",
-        "provider_name": "",
-        "channels": []
-      },
-      {
         "tp": "WAV14",
         "frequency": "12570",
         "polarization": "V",
@@ -13280,6 +13268,18 @@
         ]
       },
       {
+        "tp": "FUU10",
+        "frequency": "12692",
+        "polarization": "V",
+        "band": "Ku",
+        "system": "DVB-S2",
+        "modulation": "8PSK",
+        "symbol_rate": "7200",
+        "fec": "3/4",
+        "provider_name": "",
+        "channels": []
+      },
+      {
         "tp": "FUU12",
         "frequency": "12712",
         "polarization": "V",
@@ -14372,7 +14372,7 @@
             "access_status": "CLEAR_HD"
           },
           {
-            "name": "MBC Masr Comedy promo",
+            "name": "MBC Masr Comedy",
             "provider_name": "MBC",
             "type": "TV",
             "compression": "MPEG-4",
@@ -17119,16 +17119,16 @@
         "provider_name": "Nilesat",
         "channels": [
           {
-            "name": "Al Qahera News",
+            "name": "KurdMax",
             "provider_name": "Nilesat",
             "type": "TV",
-            "compression": "MPEG-2",
+            "compression": "MPEG-4",
             "format": "SD",
             "encryption": "",
             "access_status": "CLEAR_SD"
           },
           {
-            "name": "Sudan TV",
+            "name": "Al Qahera News",
             "provider_name": "Nilesat",
             "type": "TV",
             "compression": "MPEG-2",
@@ -17138,15 +17138,6 @@
           },
           {
             "name": "Yemen TV",
-            "provider_name": "Nilesat",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "HD",
-            "encryption": "",
-            "access_status": "CLEAR_HD"
-          },
-          {
-            "name": "Al Qahera News",
             "provider_name": "Nilesat",
             "type": "TV",
             "compression": "MPEG-4",
@@ -17503,24 +17494,6 @@
             "format": "HD",
             "encryption": "",
             "access_status": "CLEAR_HD"
-          },
-          {
-            "name": "CBC Sofra",
-            "provider_name": "Nilesat",
-            "type": "TV",
-            "compression": "MPEG-2",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          },
-          {
-            "name": "CBC Drama",
-            "provider_name": "Nilesat",
-            "type": "TV",
-            "compression": "MPEG-2",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
           },
           {
             "name": "Extra News",
@@ -19464,7 +19437,7 @@
             "access_status": "CLEAR_SD"
           },
           {
-            "name": "MBC Masr Comedy promo",
+            "name": "MBC Masr Comedy",
             "provider_name": "Nilesat",
             "type": "TV",
             "compression": "MPEG-4",
@@ -20049,15 +20022,6 @@
         "fec": "5/6",
         "provider_name": "",
         "channels": [
-          {
-            "name": "Extra News",
-            "provider_name": "",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "HD",
-            "encryption": "",
-            "access_status": "CLEAR_HD"
-          },
           {
             "name": "Libya Sport TV 2",
             "provider_name": "",
@@ -31083,40 +31047,12 @@
         "frequency": "3846",
         "polarization": "R",
         "band": "C",
-        "system": "DVB-S",
-        "modulation": "",
-        "symbol_rate": "8160",
-        "fec": "3/4",
-        "provider_name": "Addis Media Network",
-        "channels": [
-          {
-            "name": "Addis Media Network",
-            "provider_name": "Addis Media Network",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "HD",
-            "encryption": "",
-            "access_status": "CLEAR_HD"
-          },
-          {
-            "name": "Addis Media Network Plus",
-            "provider_name": "Addis Media Network",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "HD",
-            "encryption": "",
-            "access_status": "CLEAR_HD"
-          },
-          {
-            "name": "Addis FM 96.3",
-            "provider_name": "Addis Media Network",
-            "type": "Radio",
-            "compression": "",
-            "format": "",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          }
-        ]
+        "system": "DVB-S2",
+        "modulation": "8PSK",
+        "symbol_rate": "30000",
+        "fec": "2/3",
+        "provider_name": "",
+        "channels": []
       },
       {
         "tp": "7C",
@@ -31184,18 +31120,6 @@
             "access_status": "CLEAR_SD"
           }
         ]
-      },
-      {
-        "tp": "7C",
-        "frequency": "3878",
-        "polarization": "R",
-        "band": "C",
-        "system": "",
-        "modulation": "",
-        "symbol_rate": "",
-        "fec": "",
-        "provider_name": "",
-        "channels": []
       },
       {
         "tp": "7C",
@@ -36342,12 +36266,24 @@
       },
       {
         "tp": "BUU3",
-        "frequency": "11001",
+        "frequency": "10999",
         "polarization": "H",
         "band": "Ku",
         "system": "DVB-S2",
         "modulation": "8PSK",
-        "symbol_rate": "9700",
+        "symbol_rate": "7200",
+        "fec": "3/4",
+        "provider_name": "",
+        "channels": []
+      },
+      {
+        "tp": "BUU3",
+        "frequency": "11008",
+        "polarization": "H",
+        "band": "Ku",
+        "system": "DVB-S2",
+        "modulation": "8PSK",
+        "symbol_rate": "7200",
         "fec": "3/4",
         "provider_name": "",
         "channels": []
@@ -38366,6 +38302,18 @@
         ]
       },
       {
+        "tp": "DWW10",
+        "frequency": "11621",
+        "polarization": "V",
+        "band": "Ku",
+        "system": "DVB-S2",
+        "modulation": "QPSK",
+        "symbol_rate": "2000",
+        "fec": "5/6",
+        "provider_name": "",
+        "channels": []
+      },
+      {
         "tp": "RWA9",
         "frequency": "11637",
         "polarization": "H",
@@ -38924,18 +38872,6 @@
         "modulation": "8PSK",
         "symbol_rate": "3600",
         "fec": "3/4",
-        "provider_name": "",
-        "channels": []
-      },
-      {
-        "tp": "DWW12",
-        "frequency": "11685",
-        "polarization": "V",
-        "band": "Ku",
-        "system": "DVB-S2",
-        "modulation": "8PSK",
-        "symbol_rate": "2500",
-        "fec": "5/6",
         "provider_name": "",
         "channels": []
       },
@@ -44882,18 +44818,6 @@
         "system": "DVB-S2",
         "modulation": "8PSK",
         "symbol_rate": "9600",
-        "fec": "3/4",
-        "provider_name": "",
-        "channels": []
-      },
-      {
-        "tp": "",
-        "frequency": "10803",
-        "polarization": "H",
-        "band": "Ku",
-        "system": "DVB-S2",
-        "modulation": "8PSK",
-        "symbol_rate": "9874",
         "fec": "3/4",
         "provider_name": "",
         "channels": []
@@ -63982,15 +63906,6 @@
           },
           {
             "name": "RTL Up Österreich",
-            "provider_name": "ORF Digital",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "SD",
-            "encryption": "",
-            "access_status": "CLEAR_SD"
-          },
-          {
-            "name": "[test card]",
             "provider_name": "ORF Digital",
             "type": "TV",
             "compression": "MPEG-4",
@@ -88344,18 +88259,6 @@
         "channels": []
       },
       {
-        "tp": "",
-        "frequency": "11458",
-        "polarization": "H",
-        "band": "Ku",
-        "system": "DVB-S2",
-        "modulation": "8PSK",
-        "symbol_rate": "4937",
-        "fec": "3/4",
-        "provider_name": "",
-        "channels": []
-      },
-      {
         "tp": "DEE2",
         "frequency": "11462",
         "polarization": "V",
@@ -88385,18 +88288,6 @@
             "access_status": "CLEAR_SD"
           }
         ]
-      },
-      {
-        "tp": "",
-        "frequency": "11464",
-        "polarization": "H",
-        "band": "Ku",
-        "system": "DVB-S2",
-        "modulation": "8PSK",
-        "symbol_rate": "4937",
-        "fec": "3/4",
-        "provider_name": "",
-        "channels": []
       },
       {
         "tp": "DEE2",
@@ -99822,15 +99713,6 @@
         "provider_name": "Türksat",
         "channels": [
           {
-            "name": "Ekotürk",
-            "provider_name": "Türksat",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "HD",
-            "encryption": "",
-            "access_status": "CLEAR_HD"
-          },
-          {
             "name": "Ekol TV",
             "provider_name": "Türksat",
             "type": "TV",
@@ -101985,7 +101867,7 @@
       },
       {
         "tp": "14",
-        "frequency": "12601",
+        "frequency": "12600",
         "polarization": "H",
         "band": "Ku",
         "system": "DVB-S2",
@@ -102005,6 +101887,15 @@
           },
           {
             "name": "Pixetra TV",
+            "provider_name": "",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "",
+            "access_status": "CLEAR_HD"
+          },
+          {
+            "name": "Persiana World tests",
             "provider_name": "",
             "type": "TV",
             "compression": "MPEG-4",
@@ -104566,6 +104457,30 @@
             "access_status": "CLEAR_SD"
           }
         ]
+      },
+      {
+        "tp": "5K",
+        "frequency": "11056",
+        "polarization": "H",
+        "band": "Ku",
+        "system": "DVB-S2",
+        "modulation": "",
+        "symbol_rate": "2800",
+        "fec": "5/6",
+        "provider_name": "",
+        "channels": []
+      },
+      {
+        "tp": "5K",
+        "frequency": "11059",
+        "polarization": "H",
+        "band": "Ku",
+        "system": "DVB-S2",
+        "modulation": "",
+        "symbol_rate": "2500",
+        "fec": "5/6",
+        "provider_name": "",
+        "channels": []
       },
       {
         "tp": "5K",
@@ -110256,10 +110171,10 @@
             "name": "Lux TV",
             "provider_name": "Yahlive",
             "type": "TV",
-            "compression": "MPEG-2",
-            "format": "SD",
+            "compression": "MPEG-4",
+            "format": "HD",
             "encryption": "",
-            "access_status": "CLEAR_SD"
+            "access_status": "CLEAR_HD"
           },
           {
             "name": "Tak TV (1)",
@@ -117395,8 +117310,8 @@
   },
   {
     "name": "Intelsat 36",
-    "position": "61°E",
-    "position_deg": 61.0,
+    "position": "60°E",
+    "position_deg": 60.0,
     "page_status": "parsed",
     "transponders": [
       {
@@ -124313,7 +124228,7 @@
             "access_status": "CLEAR_SD"
           },
           {
-            "name": "Spartel TV",
+            "name": "God's Care TV Network",
             "provider_name": "ViewMedia",
             "type": "TV",
             "compression": "MPEG-4",
@@ -139635,16 +139550,9 @@
     ]
   },
   {
-    "name": "Intelsat 16",
-    "position": "85.2°E",
-    "position_deg": 85.2,
-    "page_status": "parsed",
-    "transponders": []
-  },
-  {
     "name": "KazSat 2",
-    "position": "86.5°E",
-    "position_deg": 86.5,
+    "position": "84°E",
+    "position_deg": 84.0,
     "page_status": "parsed",
     "transponders": [
       {
@@ -139696,6 +139604,13 @@
         "channels": []
       }
     ]
+  },
+  {
+    "name": "Intelsat 16",
+    "position": "85.2°E",
+    "position_deg": 85.2,
+    "page_status": "parsed",
+    "transponders": []
   },
   {
     "name": "ChinaSat 12",
@@ -161477,15 +161392,6 @@
             "access_status": "CLEAR_SD"
           },
           {
-            "name": "MD TV",
-            "provider_name": "Media Group",
-            "type": "TV",
-            "compression": "MPEG-4",
-            "format": "HD",
-            "encryption": "",
-            "access_status": "CLEAR_HD"
-          },
-          {
             "name": "MG Radio Network",
             "provider_name": "Media Group",
             "type": "Radio",
@@ -163534,6 +163440,384 @@
             "type": "TV",
             "compression": "MPEG-4",
             "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "People's TV (Philippines)",
+            "provider_name": "G Sat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "DZMM TeleRadyo",
+            "provider_name": "G Sat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "SMNI",
+            "provider_name": "G Sat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "DZRH TV",
+            "provider_name": "G Sat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "UNTV",
+            "provider_name": "G Sat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "IBC 13",
+            "provider_name": "G Sat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "Nick Jr Asia",
+            "provider_name": "G Sat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "ZooMoo Asia",
+            "provider_name": "G Sat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "Animax Asia",
+            "provider_name": "G Sat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "Net 25",
+            "provider_name": "G Sat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "Light TV (Philippines)",
+            "provider_name": "G Sat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "NHK World Japan",
+            "provider_name": "G Sat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "Metro Channel",
+            "provider_name": "G Sat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "Arirang World",
+            "provider_name": "G Sat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "Myx Philippines",
+            "provider_name": "G Sat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "Solar Flix",
+            "provider_name": "G Sat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "TAP Movies",
+            "provider_name": "G Sat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "TAP Action Flix",
+            "provider_name": "G Sat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "EBC Foreign Movie",
+            "provider_name": "G Sat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "TAP TV",
+            "provider_name": "G Sat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "TAP Edge",
+            "provider_name": "G Sat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "Rock Entertainment Philippines",
+            "provider_name": "G Sat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "TAP Sports",
+            "provider_name": "G Sat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "Knowledge Channel",
+            "provider_name": "G Sat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "Bilyonaryo News Channel",
+            "provider_name": "G Sat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "Hope Channel Philippines",
+            "provider_name": "G Sat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "HD",
+            "encryption": "",
+            "access_status": "CLEAR_HD"
+          },
+          {
+            "name": "Aljazeera English",
+            "provider_name": "G Sat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "Music Quest",
+            "provider_name": "G Sat",
+            "type": "TV",
+            "compression": "MPEG-4",
+            "format": "SD",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "DZBB 594 Super Radyo",
+            "provider_name": "G Sat",
+            "type": "Radio",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "DZRH",
+            "provider_name": "G Sat",
+            "type": "Radio",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "DWIZ 882 AM",
+            "provider_name": "G Sat",
+            "type": "Radio",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "DZRJ 810 AM",
+            "provider_name": "G Sat",
+            "type": "Radio",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "Radyo Pilipinas 1",
+            "provider_name": "G Sat",
+            "type": "Radio",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "K-Lite 103.5 FM",
+            "provider_name": "G Sat",
+            "type": "Radio",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "Republika ni Juan",
+            "provider_name": "G Sat",
+            "type": "Radio",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "96.3 Easy Rock",
+            "provider_name": "G Sat",
+            "type": "Radio",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "RJ FM 100.3",
+            "provider_name": "G Sat",
+            "type": "Radio",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "90.7 Love Radio",
+            "provider_name": "G Sat",
+            "type": "Radio",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "Barangay LS 97.1",
+            "provider_name": "G Sat",
+            "type": "Radio",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "G Sat Pop",
+            "provider_name": "G Sat",
+            "type": "Radio",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "G Sat Jazz",
+            "provider_name": "G Sat",
+            "type": "Radio",
+            "compression": "",
+            "format": "",
+            "encryption": "",
+            "access_status": "CLEAR_SD"
+          },
+          {
+            "name": "G Sat Rock",
+            "provider_name": "G Sat",
+            "type": "Radio",
+            "compression": "",
+            "format": "",
             "encryption": "",
             "access_status": "CLEAR_SD"
           }
@@ -167235,6 +167519,18 @@
         "symbol_rate": "23800",
         "fec": "5/6",
         "provider_name": "SkyLife",
+        "channels": []
+      },
+      {
+        "tp": "CS23",
+        "frequency": "12698",
+        "polarization": "V",
+        "band": "Ku",
+        "system": "DVB-S2",
+        "modulation": "8PSK",
+        "symbol_rate": "5000",
+        "fec": "5/6",
+        "provider_name": "",
         "channels": []
       },
       {
