@@ -584,6 +584,7 @@ main.wrap.detail-mode>#satelliteDetail{display:block}
 .detail-tp .tablewrap{border-top:1px solid var(--line)}
 .detail-empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:8px}
 .detail-open{margin-inline-start:5px}
+.channel-link{border:0;background:transparent;padding:0;color:var(--teal);font:inherit;font-weight:650;text-align:start;cursor:pointer}.channel-link:hover{text-decoration:underline}.channel-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;width:100%}.channel-field{display:grid;gap:4px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}.channel-field span{font-size:10px;color:var(--muted)}.channel-field strong{font-size:12px;overflow-wrap:anywhere}@media(max-width:700px){.channel-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .transponder-subtitle{margin:5px 0 0;color:var(--muted);font-size:11px}.detail-export-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 12px}.detail-parent-link{font-size:11px;color:var(--teal);text-decoration:none}.detail-parent-link:hover{text-decoration:underline}.detail-open{border:1px solid var(--line);border-radius:5px;background:var(--surface3);color:var(--teal);padding:5px 8px;font:inherit;font-size:10px;cursor:pointer}.detail-open:hover{border-color:var(--teal)}@media(max-width:700px){.detail-export-row{align-items:stretch;flex-direction:column;gap:8px}.detail-export-row .exportbtn{width:100%}}
 :root[data-theme="light"] .satellite-detail{background:#fff}
 :root[data-theme="light"] .detail-metric,:root[data-theme="light"] .detail-tp{background:#f7fafc}
@@ -971,6 +972,22 @@ function exportTransponderDetail(s,tp,index){
  a.href=url;a.download="satexvi-"+String(s.name||"satellite").replace(/[^\p{L}\p{N}_-]+/gu,"-")+"-tp-"+(index+1)+".txt";
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
 }
+function renderChannelRoute(){
+ const host=$("satelliteDetail"),main=document.querySelector("main.wrap"),match=location.hash.match(/^#channel\/([^/]+)\/(\d+)\/(\d+)$/);
+ if(!match){main.classList.remove("detail-mode");host.hidden=true;document.title="SatExVi — کاوشگر ماهواره‌ای";return;}
+ let key="";try{key=decodeURIComponent(match[1]);}catch(_){location.hash="";return;}
+ const split=key.lastIndexOf("|"),name=split>=0?key.slice(0,split):key,position=split>=0?key.slice(split+1):"";
+ const s=catalog.find(x=>String(x.name||"")===name&&posLabel(x)===position),tpIndex=Number(match[2]),chIndex=Number(match[3]);
+ if(!s||!Number.isSafeInteger(tpIndex)||!Number.isSafeInteger(chIndex)){location.hash="";return;}
+ const tp=(s.transponders||[])[tpIndex],ch=tp&&(tp.channels||[])[chIndex];
+ if(!tp||!ch){location.hash="";return;}
+ const provider=ch.provider_name||tp.provider_name||"—";
+ const fields=[["نوع سرویس",typeLabel(ch.type)],["ارائه‌دهنده",provider],["فشرده‌سازی",ch.compression||"—"],["قالب",ch.format||"—"],["رمزگذاری",ch.encryption||"—"]];
+ const fieldHtml=fields.map(([label,value])=>'<div class="channel-field"><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong></div>').join("");
+ const tpUrl="#transponder/"+satelliteRouteKey(s)+"/"+tpIndex,satUrl="#satellite/"+satelliteRouteKey(s);
+ host.innerHTML='<div class="detail-top"><a class="detail-back" href="'+tpUrl+'">→ بازگشت به ترانسپوندر</a><div class="detail-title"><div class="eyebrow">CHANNEL PROFILE · '+esc(position)+'</div><h2>'+esc(ch.name||"شبکه بدون نام")+'</h2><p class="transponder-subtitle">صفحه اختصاصی سرویس در کاتالوگ SatExVi</p></div></div><div class="detail-summary"><div class="detail-metric"><span>ماهواره</span><strong>'+esc(s.name)+'</strong></div><div class="detail-metric"><span>موقعیت مداری</span><strong>'+esc(position)+'</strong></div><div class="detail-metric"><span>فرکانس</span><strong>'+esc(tp.frequency||"—")+' MHz</strong></div><div class="detail-metric"><span>قطبش</span><strong>'+esc(tp.polarization||"—")+'</strong></div></div><div class="detail-stats-block"><div class="detail-stat-row"><strong>مشخصات سرویس</strong><div class="channel-fields">'+fieldHtml+'</div></div><div class="detail-stat-row"><strong>پارامترهای دریافت</strong><div class="detail-stat-chips"><span class="chip detail-stat-chip">باند <b>'+esc(tp.band||"—")+'</b></span><span class="chip detail-stat-chip">TP <b>'+esc(tp.tp||String(tpIndex+1))+'</b></span><span class="chip detail-stat-chip">سیستم <b>'+esc(tp.system||"—")+'</b></span><span class="chip detail-stat-chip">مدولاسیون <b>'+esc(tp.modulation||"—")+'</b></span><span class="chip detail-stat-chip">SR <b>'+esc(tp.symbol_rate||"—")+'</b></span><span class="chip detail-stat-chip">FEC <b>'+esc(tp.fec||"—")+'</b></span>'+(tp.provider_name?'<span class="chip detail-stat-chip">ارائه‌دهنده TP <b>'+esc(tp.provider_name)+'</b></span>':"")+'</div></div></div><div class="detail-export-row"><a class="detail-parent-link" href="'+tpUrl+'">مشاهده همه سرویس‌های این ترانسپوندر</a><a class="detail-parent-link" href="'+satUrl+'">مشاهده صفحه ماهواره</a></div>';
+ host.hidden=false;main.classList.add("detail-mode");document.title="SatExVi — "+(ch.name||"Channel");window.scrollTo({top:0,behavior:"auto"});
+}
 function renderTransponderRoute(){
  const host=$("satelliteDetail"),main=document.querySelector("main.wrap"),match=location.hash.match(/^#transponder\/([^/]+)\/(\d+)$/);
  if(!match){main.classList.remove("detail-mode");host.hidden=true;document.title="SatExVi — کاوشگر ماهواره‌ای";return;}
@@ -989,6 +1006,7 @@ function renderTransponderRoute(){
 }
 function renderSatelliteRoute(){
  const host=$("satelliteDetail"),main=document.querySelector("main.wrap");
+ if(/^#channel\//.test(location.hash)){renderChannelRoute();return;}
  if(/^#transponder\//.test(location.hash)){renderTransponderRoute();return;}
  const match=location.hash.match(/^#satellite\/(.+)$/);
  if(!match){main.classList.remove("detail-mode");host.hidden=true;document.title="SatExVi — کاوشگر ماهواره‌ای";return;}
