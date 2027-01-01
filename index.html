@@ -478,6 +478,64 @@ footer{border-color:#263541}
 :root[data-theme="light"] .chip{background:#eef4f6;border-color:#d5e0e5;color:#385260}
 :root[data-theme="light"] .heroaside span,:root[data-theme="light"] .hero p{color:#526775}
 
+
+/* Orbital navigation and satellite detail rows */
+#orbitalRail{grid-column:1/-1;grid-row:3;margin:0 0 14px;background:#101820;border:1px solid var(--line);border-radius:8px;padding:12px 13px;min-width:0}
+#toolbar{grid-row:4 / span 3}
+.resultsbar{grid-row:4}
+#catalog{grid-row:5}
+#pagination{grid-row:6}
+.orbitalrail-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px}
+.orbitalrail-head>div{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.orbitalrail-head strong{font-size:12px;font-weight:700}
+.orbitalrail-head span{font-size:10px;color:var(--muted)}
+.orbitalrail-track{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 7px;scrollbar-width:thin;scroll-snap-type:x proximity}
+.orbit-position{flex:0 0 auto;min-width:54px;padding:7px 9px;border:1px solid #2c3e4b;border-radius:6px;background:#0b131b;color:#c5d1d9;font-size:11px;font-weight:650;cursor:pointer;scroll-snap-align:start;transition:background .15s,border-color .15s,color .15s}
+.orbit-position small{display:block;font-size:9px;font-weight:450;color:var(--muted);margin-top:2px}
+.orbit-position:hover{border-color:#5b9d9a;background:#14252d}
+.orbit-position.active{border-color:var(--teal);background:#153b3c;color:#9ce8dc}
+.satmain{gap:14px}
+.satname{min-width:0;align-items:center}
+.satname h3{letter-spacing:-.01em}
+.satname .pos{font-weight:750;color:var(--teal)}
+.sat-bandlist{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.sat-bandlist .chip{padding:2px 6px}
+.satright{gap:14px}
+.satright .mini{min-width:70px}
+.satright .mini b{font-size:15px}
+.satright .mini small{font-size:9px}
+.expand{min-width:92px}
+.tpname{gap:6px;flex-wrap:wrap}
+.tpname .freq{font-weight:750;font-size:12px}
+.tpname .chip{white-space:nowrap}
+.tpmeta{font-size:10px;color:var(--muted);margin-top:5px;display:flex;gap:10px;flex-wrap:wrap}
+.tpmeta b{color:#c9d5dc;font-weight:600}
+@media(max-width:1050px){
+ #orbitalRail{order:2}
+ #toolbar{order:3}
+ .resultsbar{order:4}
+ #catalog{order:5}
+ #pagination{order:6}
+ #analytics{order:7}
+ #qualityPanel{order:8}
+ #changesPanel{order:9}
+}
+@media(max-width:620px){
+ #orbitalRail{padding:10px;border-radius:7px}
+ .orbitalrail-head strong{font-size:11px}
+ .orbit-position{min-width:50px;padding:6px 8px}
+ .satmain{align-items:flex-start}
+ .satright{gap:7px;flex-direction:column;align-items:flex-end}
+ .satright .mini{text-align:end}
+ .expand{min-width:80px;padding:7px}
+ .tpmeta{gap:6px}
+}
+:root[data-theme="light"] #orbitalRail{background:#fff;border-color:#d6e0e6}
+:root[data-theme="light"] .orbit-position{background:#f7fafc;border-color:#d6e0e6;color:#314956}
+:root[data-theme="light"] .orbit-position:hover{background:#edf5f5;border-color:#84b7b2}
+:root[data-theme="light"] .orbit-position.active{background:#e2f3f0;border-color:#168b7f;color:#075e58}
+:root[data-theme="light"] .tpmeta b{color:#344d5b}
+
 </style>
 </head>
 <body>
@@ -521,6 +579,10 @@ footer{border-color:#263541}
 <div class="stat"><div class="stathead">Transponders <span class="staticon">⌁</span></div><strong id="tpCount">—</strong><small>Frequency records</small></div>
 <div class="stat"><div class="stathead">Services <span class="staticon">▤</span></div><strong id="serviceCount">—</strong><small>TV · Radio · Feed · Data</small></div>
 <div class="stat"><div class="stathead">Orbital span <span class="staticon">◎</span></div><strong>160°</strong><small>30°W through 130°E</small></div>
+</section>
+<section class="orbitalrail" id="orbitalRail" aria-label="ناوبری موقعیت‌های مداری">
+ <div class="orbitalrail-head"><div><strong>Orbital positions</strong><span id="orbitalPositionCount">همه موقعیت‌ها</span></div><button type="button" class="textbtn" id="clearOrbitalPosition">نمایش همه</button></div>
+ <div class="orbitalrail-track" id="orbitalPositionList" role="group" aria-label="انتخاب موقعیت مداری"></div>
 </section>
 <section class="analytics" id="analytics" aria-label="تحلیل توزیع کاتالوگ">
  <div class="analyticshead"><div><div class="eyebrow">CATALOG ANALYTICS</div><h2>نمای تحلیلی کاتالوگ</h2><p>توزیع سرویس‌ها، باندهای فرکانسی و موقعیت‌های مداری بر اساس داده‌های بارگذاری‌شده</p></div><span class="analyticsbadge" id="analyticsStatus">در انتظار داده‌ها</span></div>
@@ -709,6 +771,14 @@ function stats(){
  fill("modulation",catalog.flatMap(s=>(s.transponders||[]).map(t=>t.modulation)));
  const positions=[...new Set(catalog.map(posLabel))].sort((a,b)=>{const x=parseFloat(a)*(a.endsWith("W")?-1:1),y=parseFloat(b)*(b.endsWith("W")?-1:1);return x-y;});
  positions.forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;$("position").append(o);});
+ renderOrbitalRail(positions);
+}
+function renderOrbitalRail(positions){
+ const host=$("orbitalPositionList");if(!host)return;
+ const counts=new Map();catalog.forEach(s=>counts.set(posLabel(s),(counts.get(posLabel(s))||0)+1));
+ const items=[{value:"",label:"همه",count:catalog.length},...positions.map(p=>({value:p,label:p,count:counts.get(p)||0}))];
+ host.innerHTML=items.map(x=>'<button type="button" class="orbit-position '+(x.value===$("position").value?"active":"")+'" data-orbit-position="'+esc(x.value)+'" aria-pressed="'+String(x.value===$("position").value)+'">'+esc(x.label)+'<small>'+Number(x.count).toLocaleString("fa-IR")+' ماهواره</small></button>').join("");
+ $("orbitalPositionCount").textContent=$("position").value||("تمام "+positions.length.toLocaleString("fa-IR")+" موقعیت");
 }
 
 function renderSavedQualityReport(report){
@@ -737,10 +807,10 @@ function updateQualityPanel(){
  const noDetailHtml=noDetail.length?'<div class="qualitylist">'+noDetail.map(x=>'<div class="qualityitem">'+esc(x)+'</div>').join("")+'</div>':"None";
  $("qualityExceptions").innerHTML='<div class="qualityexceptions"><strong>Service types:</strong> '+Object.entries(types).map(([k,v])=>esc(k)+" "+v.toLocaleString()).join(" · ")+'<br><strong>Source page status:</strong> '+pageText+'<br><strong>Known no-detail satellites:</strong> '+noDetailHtml+'<br><strong>Unclassified services:</strong> '+unknownHtml+'<p>Unknown records are retained as unknown rather than guessed into TV, Radio, Feed or Data.</p></div>';
 }
-function card(s){const tps=visibleTPs(s),chCount=tps.reduce((n,t)=>n+visibleChannels(s,t).length,0),id="sat-"+catalog.indexOf(s),p=posLabel(s);
- return '<article class="satcard"><div class="satmain"><div class="satname"><div class="orbiticon">◉</div><div><h3>'+esc(s.name)+'</h3><div class="satmeta"><span class="pos">'+esc(p)+'</span><span>·</span><span>'+tps.length+' transponders</span><span>·</span><span>'+chCount+' matching services</span></div></div></div><div class="satright"><div class="mini"><b>'+services(s).toLocaleString()+'</b><small>Total services</small></div><button class="expand" type="button" data-open="'+id+'">Explore ↓</button></div></div><div class="satdetails" id="'+id+'" hidden>'+tps.map(tp=>{
+function card(s){const tps=visibleTPs(s),chCount=tps.reduce((n,t)=>n+visibleChannels(s,t).length,0),id="sat-"+catalog.indexOf(s),p=posLabel(s),bands=[...new Set((s.transponders||[]).map(t=>t.band).filter(Boolean))].sort();
+ return '<article class="satcard"><div class="satmain"><div class="satname"><div class="orbiticon">◉</div><div><h3>'+esc(s.name)+'</h3><div class="satmeta"><span class="pos">'+esc(p)+'</span><span>·</span><span>'+tps.length+' TP</span><span>·</span><span>'+chCount+' سرویس منطبق</span></div><div class="sat-bandlist">'+bands.map(b=>'<span class="chip">'+esc(b)+' band</span>').join("")+'</div></div></div><div class="satright"><div class="mini"><b>'+services(s).toLocaleString()+'</b><small>کل سرویس‌ها</small></div><button class="expand" type="button" data-open="'+id+'">مشاهده جزئیات ↓</button></div></div><div class="satdetails" id="'+id+'" hidden>'+tps.map(tp=>{
  const ch=visibleChannels(s,tp);
- return '<details class="tpgroup"><summary><span class="tpname"><span class="freq">'+esc(tp.frequency||"—")+' MHz</span><span class="chip">'+esc(tp.polarization||"—")+'</span><span class="chip">'+esc(tp.band||"—")+'</span><span class="chip">'+esc(tp.system||"—")+(tp.modulation?" · "+esc(tp.modulation):"")+'</span><span class="chip">SR '+esc(tp.symbol_rate||"—")+'</span>'+'</span><span class="tpcount">'+ch.length+' services　＋</span></summary><div class="tablewrap"><table><thead><tr><th>Service</th><th>Type</th><th>Provider</th><th>Format</th><th>Codec</th><th>Encryption</th></tr></thead><tbody>'+(ch.length?ch.map(c=>{return '<tr><td>'+esc(c.name)+'</td><td><span class="chip '+typeClass(c.type)+'">'+esc(typeLabel(c.type))+'</span></td><td>'+esc(c.provider_name||"—")+'</td><td>'+esc(c.format||"—")+'</td><td>'+esc(c.compression||"—")+'</td><td>'+esc(c.encryption||"—")+'</td></tr>';}).join(""):'<tr><td colspan="6" class="muted">No matching service records.</td></tr>')+'</tbody></table></div></details>';
+ return '<details class="tpgroup"><summary><span class="tpname"><span class="freq">'+esc(tp.frequency||"—")+' MHz</span><span class="chip">'+esc(tp.polarization||"—")+'</span><span class="chip">'+esc(tp.band||"—")+'</span><span class="chip">'+esc(tp.system||"—")+(tp.modulation?" · "+esc(tp.modulation):"")+'</span><span class="chip">SR '+esc(tp.symbol_rate||"—")+'</span><span class="chip">FEC '+esc(tp.fec||"—")+'</span></span><span class="tpcount">'+ch.length+' سرویس　＋</span></summary><div class="tpmeta">'+(tp.provider_name?'<span>Provider: <b>'+esc(tp.provider_name)+'</b></span>':"")+'<span>Polarization: <b>'+esc(tp.polarization||"—")+'</b></span><span>Modulation: <b>'+esc(tp.modulation||"—")+'</b></span></div><div class="tablewrap"><table><thead><tr><th>Service</th><th>Type</th><th>Provider</th><th>Format</th><th>Codec</th><th>Encryption</th></tr></thead><tbody>'+(ch.length?ch.map(c=>{return '<tr><td>'+esc(c.name)+'</td><td><span class="chip '+typeClass(c.type)+'">'+esc(typeLabel(c.type))+'</span></td><td>'+esc(c.provider_name||"—")+'</td><td>'+esc(c.format||"—")+'</td><td>'+esc(c.compression||"—")+'</td><td>'+esc(c.encryption||"—")+'</td></tr>';}).join(""):'<tr><td colspan="6" class="muted">No matching service records.</td></tr>')+'</tbody></table></div></details>';
  }).join("")+'</div></article>';
 }
 function render(){if(searchDebounce){clearTimeout(searchDebounce);searchDebounce=null;}activeQuery=$("q").value.trim().toLocaleLowerCase();visibleChannelCache=new WeakMap();visibleTPsCache=new WeakMap();filtered=visibleSatellites();const sort=$("sort").value;filtered.sort((a,b)=>sort==="name"?a.name.localeCompare(b.name):sort==="services"?services(b)-services(a):sort==="transponders"?(b.transponders||[]).length-(a.transponders||[]).length:num(a.position_deg)-num(b.position_deg));const total=filtered.length,pages=Math.max(1,Math.ceil(total/PAGE_SIZE));page=Math.min(page,pages);const start=(page-1)*PAGE_SIZE,subset=filtered.slice(start,start+PAGE_SIZE);
@@ -782,7 +852,7 @@ function exportCustom(){if(!selectedFields.length){alert("Select at least one ou
  const blob=new Blob(["\ufeff"+content],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="satexvi-custom-"+stamp+"."+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
 }
 function reset(){["q","type","position","band","system","polarization","modulation","provider","encryption","symbolRate","fec","minFreq","maxFreq","fta","withServices","hideEmpty"].forEach(id=>{const e=$(id);if(e.type==="checkbox")e.checked=false;else e.value="";});advanced=[];renderAdvanced();page=1;render();}
-function bind(){$("themeToggle").addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));$("cardsView").addEventListener("click",()=>{viewMode="cards";page=1;render();});$("tableView").addEventListener("click",()=>{viewMode="table";page=1;render();});$("catalog").addEventListener("click",e=>{const b=e.target.closest("[data-table-open]");if(!b)return;const index=Number(b.dataset.tableOpen);viewMode="cards";render();const panel=$("sat-"+index);if(panel)panel.hidden=false;});initTheme();["type","position","band","system","polarization","modulation","provider","encryption","symbolRate","fec","minFreq","maxFreq","fta","withServices","hideEmpty","sort"].forEach(id=>$(id).addEventListener("change",()=>{page=1;render();}));$("q").addEventListener("input",()=>{clearTimeout(searchDebounce);searchDebounce=setTimeout(()=>{page=1;render();},160);});$("q").addEventListener("search",()=>{clearTimeout(searchDebounce);page=1;render();});$("reset").addEventListener("click",reset);$("exportTxt").addEventListener("click",exportCustom);$("customExport").addEventListener("click",exportCustom);
+function bind(){$("orbitalPositionList").addEventListener("click",e=>{const b=e.target.closest("[data-orbit-position]");if(!b)return;$("position").value=b.dataset.orbitPosition;page=1;render();renderOrbitalRail([...new Set(catalog.map(posLabel))].sort((a,b)=>{const x=parseFloat(a)*(a.endsWith("W")?-1:1),y=parseFloat(b)*(b.endsWith("W")?-1:1);return x-y;}));});$("clearOrbitalPosition").addEventListener("click",()=>{$("position").value="";page=1;render();renderOrbitalRail([...new Set(catalog.map(posLabel))].sort((a,b)=>{const x=parseFloat(a)*(a.endsWith("W")?-1:1),y=parseFloat(b)*(b.endsWith("W")?-1:1);return x-y;}));});$("themeToggle").addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));$("cardsView").addEventListener("click",()=>{viewMode="cards";page=1;render();});$("tableView").addEventListener("click",()=>{viewMode="table";page=1;render();});$("catalog").addEventListener("click",e=>{const b=e.target.closest("[data-table-open]");if(!b)return;const index=Number(b.dataset.tableOpen);viewMode="cards";render();const panel=$("sat-"+index);if(panel)panel.hidden=false;});initTheme();["type","position","band","system","polarization","modulation","provider","encryption","symbolRate","fec","minFreq","maxFreq","fta","withServices","hideEmpty","sort"].forEach(id=>$(id).addEventListener("change",()=>{page=1;render();if(id==="position")renderOrbitalRail([...new Set(catalog.map(posLabel))].sort((a,b)=>{const x=parseFloat(a)*(a.endsWith("W")?-1:1),y=parseFloat(b)*(b.endsWith("W")?-1:1);return x-y;}));}));$("q").addEventListener("input",()=>{clearTimeout(searchDebounce);searchDebounce=setTimeout(()=>{page=1;render();},160);});$("q").addEventListener("search",()=>{clearTimeout(searchDebounce);page=1;render();});$("reset").addEventListener("click",reset);$("exportTxt").addEventListener("click",exportCustom);$("customExport").addEventListener("click",exportCustom);
  $("fieldKey").addEventListener("change",refreshFieldValues);
  $("saveSearchProfile").addEventListener("click",saveWorkspaceProfile);
  $("loadSearchProfile").addEventListener("click",loadWorkspaceProfile);
