@@ -930,15 +930,15 @@ function exportSatelliteDetail(s){
  const tpSort=host.querySelector("#satelliteTpSort")?.value||"source",serviceSort=host.querySelector("#satelliteServiceSort")?.value||"source";
  const textCmp=(a,b)=>String(a??"").localeCompare(String(b??""),undefined,{numeric:true,sensitivity:"base"});
  const numberOf=v=>{const n=Number.parseFloat(String(v??"").replace(/[^0-9.+-]/g,""));return Number.isFinite(n)?n:NaN;};
- const groups=(s.transponders||[]).map((tp,index)=>({tp,index,channels:(tp.channels||[]).filter(ch=>{
+ const groups=(s.transponders||[]).map((tp,index)=>({tp,index,allCount:(tp.channels||[]).length,channels:(tp.channels||[]).filter(ch=>{
   const meta=[tp.frequency,tp.polarization,tp.band,tp.system,tp.modulation,tp.symbol_rate,tp.fec,tp.provider_name].join(" ").toLocaleLowerCase(),serviceText=[ch.name,ch.type,ch.provider_name,tp.provider_name,ch.format,ch.compression,ch.encryption].join(" ").toLocaleLowerCase();
   return (!query||meta.includes(query)||serviceText.includes(query))&&matchesType(ch);
  })})).filter(g=>g.channels.length||(!query&&!type&&!g.channels.length));
  groups.sort((a,b)=>{switch(tpSort){
   case"frequency-asc":return (numberOf(a.tp.frequency)-numberOf(b.tp.frequency))||a.index-b.index;
   case"frequency-desc":return (numberOf(b.tp.frequency)-numberOf(a.tp.frequency))||a.index-b.index;
-  case"services-desc":return b.channels.length-a.channels.length||a.index-b.index;
-  case"services-asc":return a.channels.length-b.channels.length||a.index-b.index;
+  case"services-desc":return b.allCount-a.allCount||a.index-b.index;
+  case"services-asc":return a.allCount-b.allCount||a.index-b.index;
   default:return a.index-b.index;
  }});
  const rows=[];
