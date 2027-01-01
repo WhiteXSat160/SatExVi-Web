@@ -939,8 +939,8 @@ function renderTransponderRoute(){
 }
 function renderSatelliteRoute(){
  const host=$("satelliteDetail"),main=document.querySelector("main.wrap");
- if(/^#channel\//.test(location.hash)){renderChannelRoute();return;}
- if(/^#transponder\//.test(location.hash)){renderTransponderRoute();return;}
+ if(/^#channel\//.test(location.hash)){main.classList.remove("app-page");main.classList.add("page-detail");renderChannelRoute();return;}
+ if(/^#transponder\//.test(location.hash)){main.classList.remove("app-page");main.classList.add("page-detail");renderTransponderRoute();return;}
  const match=location.hash.match(/^#satellite\/(.+)$/);
  if(!match){
   main.classList.remove("detail-mode");host.hidden=true;
