@@ -312,10 +312,13 @@ html[data-theme="light"] .heroaside{background:linear-gradient(135deg,#f0faf8,#f
  .satmeta{font-size:10px}
  .expand{padding:8px 9px;font-size:11px;white-space:nowrap}
  .satright{gap:5px}
- .tpgroup summary{align-items:flex-start;flex-wrap:wrap;padding:10px}
- .tpname{gap:5px}
- .tpname .chip{font-size:9px}
- .tpcount{width:100%;text-align:left}
+ .tpgroup summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:10px}
+ .tpgroup .comparecheck{grid-column:1;grid-row:1;margin:0;min-height:28px}
+ .tpgroup .tpcount{grid-column:2;grid-row:1;width:auto;text-align:right;white-space:nowrap}
+ .tpgroup .tpname{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%}
+ .tpgroup .tpname .freq{grid-column:1/-1;font-size:15px}
+ .tpgroup .tpname .chip{font-size:10px;line-height:1.5;min-width:0;white-space:normal;overflow-wrap:anywhere}
+ .tpgroup .tpname .chip:nth-of-type(3){grid-column:1/-1}
  .analytics,.qualitypanel,.changespanel{padding:12px;margin-top:13px}
  .analyticshead,.qualityhead,.changeshead{gap:8px}
  .analyticsgrid{grid-template-columns:1fr}
