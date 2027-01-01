@@ -604,25 +604,25 @@ function stats(){
  renderOrbitalRail(positions);
 }
 
-function buildCatalogIndexesAndFilters(){
+async function buildCatalogIndexesAndFilters(){
  const bands=new Set(),polarizations=new Set(),modulations=new Set(),positions=new Set(),positionCounts=new Map();
  const providers=new Set(),encryptions=new Set(),rates=new Set(),fecs=new Set();
  let tpCount=0,serviceCount=0;
- catalog.forEach((s,si)=>{
-  const position=posLabel(s),positionOrder=num(s.position_deg);
+ for(let si=0;si<catalog.length;si++){
+  const s=catalog[si],position=posLabel(s);
   if(position){positions.add(position);positionCounts.set(position,(positionCounts.get(position)||0)+1);}
-  (s.transponders||[]).forEach((tp,ti)=>{
+  for(const tp of (s.transponders||[])){
    tpCount++;if(tp.band)bands.add(String(tp.band));if(tp.polarization)polarizations.add(String(tp.polarization));if(tp.modulation)modulations.add(String(tp.modulation));
    if(tp.provider_name)providers.add(String(tp.provider_name).trim());
    if(tp.symbol_rate)rates.add(String(tp.symbol_rate));if(tp.fec)fecs.add(String(tp.fec));
-   (tp.channels||[]).forEach((ch,ci)=>{
+   for(const ch of (tp.channels||[])){
     serviceCount++;
-    if(ch.provider_name){providers.add(String(ch.provider_name).trim());}
+    if(ch.provider_name)providers.add(String(ch.provider_name).trim());
     if(ch.encryption)encryptions.add(String(ch.encryption));
-
-   });
-  });
- });
+   }
+  }
+  if(si%4===3)await yieldToBrowser();
+ }
  $("satCount").textContent=catalog.length.toLocaleString();$("tpCount").textContent=tpCount.toLocaleString();$("serviceCount").textContent=serviceCount.toLocaleString();
  const sortValues=values=>[...values].filter(Boolean).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
  const fill=(id,label,values)=>{$(id).innerHTML='<option value="">'+label+'</option>'+sortValues(values).map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join("");};
@@ -635,9 +635,7 @@ function buildCatalogIndexesAndFilters(){
  const positionSelect=$("position");while(positionSelect.options.length>1)positionSelect.remove(1);
  positionList.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;positionSelect.append(o);});
  renderOrbitalRail(positionList,positionCounts);
-
 }
-
 function renderOrbitalRail(positions,counts){
  const host=$("orbitalPositionList");if(!host)return;
  if(!counts){counts=new Map();catalog.forEach(s=>counts.set(posLabel(s),(counts.get(posLabel(s))||0)+1));}
@@ -1071,7 +1069,7 @@ async function init(){
   if(!Array.isArray(d)||!d.length)throw new Error("Dataset is empty or invalid");
   catalog=d.filter(s=>s&&Array.isArray(s.transponders));
   setLoadingState(68,"در حال آماده‌سازی جستجو، فیلترها و آمار…");
-  buildCatalogIndexesAndFilters();
+  await buildCatalogIndexesAndFilters();
   updatePresetList();updateSearchProfileList();bind();bindChangeHistory();
   $("loadedAt").textContent="Dataset loaded "+new Date().toLocaleString()+" · ";render();
   finishLoadingUI();renderSatelliteRoute();
