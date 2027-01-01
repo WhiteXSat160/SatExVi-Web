@@ -252,6 +252,58 @@ button,input,select,summary,a{ -webkit-tap-highlight-color:transparent}
 .detail-title .eyebrow{display:block}
 @media(min-width:721px){.toolbar{position:relative}.filters{grid-template-columns:repeat(4,minmax(0,1fr))}.filters .field:first-child{grid-column:span 2}.sat-bandlist{min-height:19px}.tpmeta{padding-inline:16px}}
 
+
+/* SatBeams-inspired responsive catalogue layout */
+.catalog-layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start;margin:20px 0}
+.catalog-layout>.toolbar{grid-column:1;grid-row:1;position:sticky;top:88px;max-height:calc(100vh - 108px);overflow:auto;overscroll-behavior:contain;margin:0;padding:16px}
+.catalog-main{grid-column:2;min-width:0}
+.catalog-main>.resultsbar{margin-top:0}
+.catalog-layout .toolbarhead{display:block;margin-bottom:12px}
+.catalog-layout .toolbarhead h2{font-size:15px;margin-bottom:4px}
+.catalog-layout .toolbarhead span{display:block}
+.filter-disclosure>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 11px;margin-bottom:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font-size:11px;font-weight:850;list-style:none}
+.filter-disclosure>summary::-webkit-details-marker{display:none}
+.filter-disclosure>summary span{color:var(--muted);font-size:9px;font-weight:500}
+.catalog-layout .filters{grid-template-columns:minmax(0,1fr);gap:10px}
+.catalog-layout .filters .field:first-child{grid-column:auto}
+.catalog-layout .morefilters{display:grid;grid-template-columns:1fr;gap:8px;align-items:start}
+.catalog-layout .morefilters .check{min-height:30px}
+.catalog-layout .morefilters .control{max-width:105px}
+.catalog-layout .fieldtools{grid-template-columns:minmax(0,1fr)}
+.catalog-layout .fieldtools .fieldwide{grid-column:auto}
+.catalog-layout .outputgrid{grid-template-columns:minmax(0,1fr)}
+.catalog-layout .outputfields{max-height:220px}
+.catalog-layout .sortrow{justify-content:flex-end}
+.catalog-layout .resultsbar{align-items:flex-end}
+@media(max-width:1000px) and (min-width:721px){
+ .catalog-layout{grid-template-columns:260px minmax(0,1fr);gap:13px}
+ .catalog-layout>.toolbar{padding:13px}
+ .catalog-layout .sortrow{gap:5px}
+ .catalog-layout .sortrow .navlink,.catalog-layout .sortrow .exportbtn{padding-inline:8px}
+}
+@media(max-width:720px){
+ .catalog-layout{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+ .catalog-layout>.toolbar{position:static;top:auto;max-height:none;overflow:visible;width:100%;margin:0;padding:14px}
+ .catalog-main{width:100%}
+ .catalog-layout .toolbarhead{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+ .catalog-layout .toolbarhead h2{font-size:15px}
+ .filter-disclosure>summary{min-height:42px;margin-bottom:0}
+ .filter-disclosure[open]>summary{margin-bottom:12px}
+ .catalog-layout .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .catalog-layout .filters .field:first-child{grid-column:1/-1}
+ .catalog-layout .morefilters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .catalog-layout .morefilters .check{align-items:flex-start}
+ .catalog-layout .fieldtools{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .catalog-layout .fieldtools .fieldwide{grid-column:1/-1}
+ .catalog-layout .outputgrid{grid-template-columns:1fr}
+ .catalog-layout .resultsbar{margin-top:12px}
+}
+@media(max-width:390px){
+ .catalog-layout .filters,.catalog-layout .morefilters,.catalog-layout .fieldtools{grid-template-columns:1fr}
+ .catalog-layout .filters .field:first-child{grid-column:auto}
+ .catalog-layout .fieldtools .fieldwide{grid-column:auto}
+}
+
 </style>
 </head>
 <body>
@@ -344,8 +396,11 @@ button,input,select,summary,a{ -webkit-tap-highlight-color:transparent}
  <div class="changeDailySummary" id="changeDailySummary"></div>
  <details class="changedetails" id="changeDetails" open><summary>مشاهده و فیلتر جزئیات تاریخچه</summary><div id="changeList"></div></details>
 </section>
+<div class="catalog-layout">
 <section class="toolbar" id="toolbar" aria-label="فیلترهای کاتالوگ">
 <div class="toolbarhead"><h2>جستجو و فیلتر کاتالوگ</h2><span id="filterSummary">تمام موقعیت‌های مداری</span></div>
+<details class="filter-disclosure" open>
+<summary>فیلترها و تنظیمات کاتالوگ <span>باز / بسته</span></summary>
 <div class="filters">
 <div class="field"><label for="q">جستجوی همه اطلاعات</label><div class="searchbox"><span class="searchicon">⌕</span><input class="control" id="q" type="search" placeholder="نام ماهواره، شبکه، ارائه‌دهنده یا فرکانس…" autocomplete="off"></div></div>
 <div class="field"><label for="type">نوع سرویس</label><select class="control" id="type"><option value="">همه سرویس‌ها</option><option value="TV">تلویزیون</option><option value="Radio">Radio</option><option value="Feed">فیدها</option><option value="Data">Data</option><option value="Other">سایر / نامشخص</option></select></div>
@@ -405,8 +460,9 @@ button,input,select,summary,a{ -webkit-tap-highlight-color:transparent}
 </div>
 </div>
 </details>
-
+</details>
 </section>
+<div class="catalog-main">
 <div class="resultsbar"><div><strong id="resultTitle">پایگاه ماهواره‌ها</strong><br><span id="resultMeta">Loading catalog data…</span></div><div class="sortrow"><button class="navlink viewtoggle active" id="cardsView" type="button" aria-pressed="true">Cards</button><button class="navlink viewtoggle" id="tableView" type="button" aria-pressed="false">Table</button><button class="exportbtn" id="exportTxt" type="button" disabled>↓ Export TXT</button><span class="muted">Sort</span><select class="control" id="sort"><option value="position">موقعیت مداری</option><option value="name">Satellite name</option><option value="services">Most services</option><option value="transponders">Most transponders</option></select></div></div>
 
 <section class="channel-directory" id="channelDirectory" aria-labelledby="channelDirectoryTitle">
@@ -424,6 +480,7 @@ button,input,select,summary,a{ -webkit-tap-highlight-color:transparent}
 
 <section class="catalog" id="catalog" aria-live="polite"><div class="loading">Loading satellite catalog…</div></section>
 <div class="pagination" id="pagination" hidden><button class="pagebtn" id="prev">← Previous</button><span class="pageinfo" id="pageInfo"></span><button class="pagebtn" id="next">Next →</button></div>
+</div>
 <section class="satellite-detail" id="satelliteDetail" hidden aria-live="polite"></section>
 </main>
 <footer class="wrap"><span>SatExVi یک کاتالوگ مستقل برای بررسی موقعیت‌های مداری، ترانسپوندرها و سرویس‌های ماهواره‌ای است. پیش از تنظیم گیرنده، پارامترها را با آخرین اطلاعات دریافتی تطبیق دهید.</span><span id="loadedAt">داده عمومی · کاتالوگ ماهواره‌ای</span></footer>
