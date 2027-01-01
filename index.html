@@ -344,6 +344,32 @@ button,input,select,summary,a{ -webkit-tap-highlight-color:transparent}
  .detail-tp-title{gap:5px}
 }
 
+.dashboard-menu{margin:18px 0 28px}
+.dashboard-menu-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:14px}
+.dashboard-menu-head h2{font-size:clamp(20px,2.5vw,27px);margin:4px 0}
+.dashboard-menu-head p{margin:0;color:var(--muted);font-size:12px}
+.dashboard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dashboard-card{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:164px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);text-decoration:none;transition:transform .16s,border-color .16s}
+.dashboard-card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.dashboard-card-primary{border-color:var(--teal);background:var(--panel2)}
+.dashboard-card-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--panel2);color:var(--teal);font-size:22px}
+.dashboard-card strong{font-size:15px}
+.dashboard-card>span:not(.dashboard-card-icon){color:var(--muted);font-size:11px;line-height:1.8}
+.dashboard-card b{margin-top:auto;color:var(--teal);font-size:11px}
+main.app-page>section,main.app-page>#catalogLayout{display:none}
+main.app-page.page-home>#dashboard,main.app-page.page-home>#dashboardMenu{display:block}
+main.app-page.page-stats>#stats,main.app-page.page-stats>#analytics{display:block}
+main.app-page.page-changes>#changesPanel,main.app-page.page-quality>#qualityPanel,main.app-page.page-orbit>#orbitalRail{display:block}
+main.app-page.page-search>#catalogLayout,main.app-page.page-services>#catalogLayout,main.app-page.page-output>#catalogLayout{display:block}
+main.app-page.page-detail>#satelliteDetail{display:block}
+#catalogLayout.page-search #channelDirectory{display:none}
+#catalogLayout.page-services #toolbar,#catalogLayout.page-services .catalog-main{display:none}
+#catalogLayout.page-output .catalog-main,#catalogLayout.page-output #channelDirectory{display:none}
+#catalogLayout.page-output .toolbarhead,#catalogLayout.page-output .filters,#catalogLayout.page-output .morefilters,#catalogLayout.page-output #advancedPanel{display:none}
+#catalogLayout.page-output .filter-disclosure>summary{display:none}
+#catalogLayout.page-output #outputPanel{display:block}
+@media(max-width:850px){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.dashboard-grid{grid-template-columns:1fr;gap:9px}.dashboard-card{min-height:0;padding:14px}.dashboard-menu{margin-top:12px}}
 </style>
 </head>
 <body>
@@ -378,10 +404,21 @@ button,input,select,summary,a{ -webkit-tap-highlight-color:transparent}
  </div>
 </section>
 
-<div class="topbar"><div class="wrap nav"><div class="brand"><span class="brandmark">✦</span><span>SatExVi <span style="color:var(--muted);font-weight:500">/ EXPLORER</span></span></div><div class="navright"><nav class="quicknav" aria-label="ناوبری اصلی"><a class="navlink" href="#stats">نمای کلی</a><a class="navlink" href="#toolbar">ماهواره‌ها</a><a class="navlink" href="#catalog">فهرست شبکه‌ها</a><a class="navlink" href="#changesPanel">تغییرات</a></nav><button class="navlink" id="themeToggle" type="button" aria-label="تغییر پوسته">☀ روشن</button><span class="statuspill"><i class="statusdot"></i>کاتالوگ عمومی</span></div></div></div>
+<div class="topbar"><div class="wrap nav"><div class="brand"><span class="brandmark">✦</span><span>SatExVi <span style="color:var(--muted);font-weight:500">/ EXPLORER</span></span></div><div class="navright"><nav class="quicknav" aria-label="ناوبری اصلی"><a class="navlink" href="#stats">نمای کلی</a><a class="navlink" href="#search">جستجو</a><a class="navlink" href="#stats">آمار</a><a class="navlink" href="#changes">تغییرات</a><a class="navlink" href="#output">خروجی</a></nav><button class="navlink" id="themeToggle" type="button" aria-label="تغییر پوسته">☀ روشن</button><span class="statuspill"><i class="statusdot"></i>کاتالوگ عمومی</span></div></div></div>
 <main class="wrap">
 <section class="hero" id="dashboard"><div><div class="eyebrow">SATEXVI · پایگاه داده ماهواره‌های زمین‌آهنگ</div><h1>کاوشگر<br><span style="color:var(--teal)">ماهواره‌ای</span></h1>
 <p>پایگاه یکپارچه ماهواره‌ها، ترانسپوندرها و سرویس‌های تلویزیونی، رادیویی، فید و دیتا؛ از ۳۰ درجه غربی تا ۱۳۰ درجه شرقی.</p></div><aside class="heroaside"><strong>یک پایگاه داده؛ تمام سرویس‌ها</strong><span>بر اساس موقعیت مداری، ماهواره، فرکانس، باند، قطبش و نوع سرویس جستجو و فیلتر کن.</span></aside></section>
+<section class="dashboard-menu" id="dashboardMenu" aria-label="بخش‌های اصلی SatExVi">
+<div class="dashboard-menu-head"><div><div class="eyebrow">مرکز کنترل SatExVi</div><h2>از کجا شروع می‌کنید؟</h2><p>هر ابزار در بخش مستقل خودش قرار دارد.</p></div></div>
+<div class="dashboard-grid">
+<a class="dashboard-card dashboard-card-primary" href="#search"><span class="dashboard-card-icon">⌕</span><strong>جستجوی ماهواره‌ای</strong><span>جستجو در ماهواره‌ها، ترانسپوندرها و سرویس‌ها با فیلترهای کامل</span><b>ورود به جستجو ←</b></a>
+<a class="dashboard-card" href="#stats"><span class="dashboard-card-icon">▥</span><strong>آمار و تحلیل</strong><span>آمار کاتالوگ، سرویس‌ها، باندها و موقعیت‌های مداری</span><b>مشاهده آمار ←</b></a>
+<a class="dashboard-card" href="#changes"><span class="dashboard-card-icon">↻</span><strong>تغییرات ماهواره‌ای</strong><span>تغییرات جدید و تاریخچهٔ ماهواره‌ها، ترانسپوندرها و سرویس‌ها</span><b>بررسی تغییرات ←</b></a>
+<a class="dashboard-card" href="#output"><span class="dashboard-card-icon">⇩</span><strong>خروجی و گزارش‌گیری</strong><span>انتخاب فیلدها و دریافت TXT، CSV یا JSON</span><b>تنظیم خروجی ←</b></a>
+<a class="dashboard-card" href="#services"><span class="dashboard-card-icon">▤</span><strong>فهرست سراسری سرویس‌ها</strong><span>مرور شبکه‌های تلویزیونی، رادیویی، فید و دیتا</span><b>مشاهده سرویس‌ها ←</b></a>
+<a class="dashboard-card" href="#quality"><span class="dashboard-card-icon">✓</span><strong>کیفیت اطلاعات</strong><span>وضعیت اعتبارسنجی و یکپارچگی داده‌ها</span><b>بررسی کیفیت ←</b></a>
+<a class="dashboard-card" href="#orbit"><span class="dashboard-card-icon">◎</span><strong>موقعیت‌های مداری</strong><span>مرور موقعیت‌های مداری تحت پوشش</span><b>انتخاب موقعیت ←</b></a>
+</div></section>
 <section class="stats" id="stats" aria-label="آمار کاتالوگ">
 <div class="stat"><div class="stathead">ماهواره‌ها <span class="staticon">◉</span></div><strong id="satCount">—</strong><small>تعداد ماهواره‌های کاتالوگ</small></div>
 <div class="stat"><div class="stathead">ترانسپوندرها <span class="staticon">⌁</span></div><strong id="tpCount">—</strong><small>رکوردهای فرکانسی</small></div>
@@ -436,7 +473,7 @@ button,input,select,summary,a{ -webkit-tap-highlight-color:transparent}
  <div class="changeDailySummary" id="changeDailySummary"></div>
  <details class="changedetails" id="changeDetails" open><summary>مشاهده و فیلتر جزئیات تاریخچه</summary><div id="changeList"></div></details>
 </section>
-<div class="catalog-layout">
+<div class="catalog-layout" id="catalogLayout">
 <section class="toolbar" id="toolbar" aria-label="فیلترهای کاتالوگ">
 <div class="toolbarhead"><h2>جستجو و فیلتر کاتالوگ</h2><span id="filterSummary">تمام موقعیت‌های مداری</span></div>
 <details class="filter-disclosure" open>
@@ -902,10 +939,22 @@ function renderTransponderRoute(){
 }
 function renderSatelliteRoute(){
  const host=$("satelliteDetail"),main=document.querySelector("main.wrap");
- if(/^#channel\//.test(location.hash)){renderChannelRoute();return;}
- if(/^#transponder\//.test(location.hash)){renderTransponderRoute();return;}
+ if(/^#channel\//.test(location.hash)){main.classList.remove("app-page");main.classList.add("page-detail");renderChannelRoute();return;}
+ if(/^#transponder\//.test(location.hash)){main.classList.remove("app-page");main.classList.add("page-detail");renderTransponderRoute();return;}
  const match=location.hash.match(/^#satellite\/(.+)$/);
- if(!match){main.classList.remove("detail-mode");host.hidden=true;document.title="SatExVi — کاوشگر ماهواره‌ای";return;}
+ if(!match){
+  main.classList.remove("detail-mode");host.hidden=true;
+  const pages={"":"home","#home":"home","#search":"search","#stats":"stats","#changes":"changes","#output":"output","#services":"services","#quality":"quality","#orbit":"orbit"};
+  const page=pages[location.hash]||"home";
+  main.className=main.className.replace(/page-[a-z]+/g,"").trim()+" app-page page-"+page;
+  const layout=$("catalogLayout");
+  if(layout){layout.classList.remove("page-search","page-services","page-output");if(["search","services","output"].includes(page))layout.classList.add("page-"+page);}
+  if(page==="output"){$("filter-disclosure").open=true;$("outputPanel").open=true;}
+  if(page==="search")$("filter-disclosure").open=true;
+  document.title="SatExVi — "+({home:"داشبورد",search:"جستجوی ماهواره‌ای",stats:"آمار و تحلیل",changes:"تغییرات ماهواره‌ای",output:"خروجی و گزارش‌گیری",services:"فهرست سرویس‌ها",quality:"کیفیت اطلاعات",orbit:"موقعیت‌های مداری"}[page]);
+  return;
+ }
+ main.classList.remove("app-page");main.classList.add("page-detail");
  let key="";try{key=decodeURIComponent(match[1]);}catch(_){location.hash="";return;}
  const split=key.lastIndexOf("|"),name=split>=0?key.slice(0,split):key,position=split>=0?key.slice(split+1):"";
  const s=catalog.find(x=>String(x.name||"")===name&&posLabel(x)===position);
