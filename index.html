@@ -1154,10 +1154,11 @@ function loadCatalogData(){
   try{worker=new Worker("./catalog-worker.js");}catch(_){fetchCatalogOnMainThread().then(resolve,reject);return;}
   let settled=false;
   const finish=(value,error)=>{
-   if(settled)return;settled=true;worker.terminate();
-   if(error){fetchCatalogOnMainThread().then(resolve,reject);}
+   if(settled)return;settled=true;clearTimeout(workerTimeout);worker.terminate();
+   if(error){setLoadingState(38,"مسیر سریع بارگذاری در دسترس نیست؛ دریافت مستقیم اطلاعات…");fetchCatalogOnMainThread().then(resolve,reject);}
    else resolve(value);
   };
+  const workerTimeout=setTimeout(()=>finish(null,new Error("Catalog worker timed out")),30000);
   worker.onmessage=event=>{
    const data=event.data||{};
    if(data.type==="progress"){setLoadingState(32,data.message||"در حال دریافت و تجزیه اطلاعات ماهواره‌ها…");return;}
@@ -1169,9 +1170,15 @@ function loadCatalogData(){
  });
 }
 async function fetchCatalogOnMainThread(){
- const response=await fetch("./data/satellites.json",{cache:"no-store"});
- if(!response.ok)throw new Error("HTTP "+response.status);
- return response.json();
+ const controller=typeof AbortController!=="undefined"?new AbortController():null;
+ const timeout=controller?setTimeout(()=>controller.abort(),45000):null;
+ try{
+  const response=await fetch("./data/satellites.json",{cache:"no-store",signal:controller?controller.signal:undefined});
+  if(!response.ok)throw new Error("HTTP "+response.status+" while loading satellite data");
+  const data=await response.json();
+  if(!Array.isArray(data)||!data.length)throw new Error("Satellite dataset is empty or invalid");
+  return data;
+ }finally{if(timeout)clearTimeout(timeout);}
 }
 async function init(){
  try{
