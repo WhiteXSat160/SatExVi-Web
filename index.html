@@ -802,7 +802,7 @@ main.wrap.detail-mode>#satelliteDetail{display:block}
 (function(){
 "use strict";
 const $=id=>document.getElementById(id),PAGE_SIZE=12;
-let catalog=[],filtered=[],page=1,viewMode="cards",qualityReport=null,advanced=[],registry=[],selectedFields=[],searchTextCache=new WeakMap(),visibleChannelCache=new WeakMap(),visibleTPsCache=new WeakMap(),serviceCountCache=new WeakMap(),activeQuery="",searchDebounce=null,channelDirectoryRows=[],channelDirectoryFiltered=[],channelDirectoryPage=1,channelDirectorySearchTimer=null;
+let catalog=[],filtered=[],page=1,viewMode="cards",qualityReport=null,advanced=[],registry=[],selectedFields=[],searchTextCache=new WeakMap(),visibleChannelCache=new WeakMap(),visibleTPsCache=new WeakMap(),serviceCountCache=new WeakMap(),activeQuery="",searchDebounce=null,channelDirectoryRows=[],channelDirectoryFiltered=[],channelDirectoryPage=1,channelDirectorySearchTimer=null,channelDirectoryLastQuery=null,channelDirectoryLastFilters=null,channelDirectoryLastSort=null;
 const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=v=>{const n=Number(v);return v!==""&&v!=null&&Number.isFinite(n)?n:NaN};
 const posLabel=s=>{const d=num(s.position_deg)||0;return d===0?"0°":Math.abs(d)+"°"+(d<0?"W":"E")};
@@ -971,11 +971,20 @@ function buildChannelDirectory(){
 }
 function renderChannelDirectory(){
  const q=$("channelDirectorySearch").value.trim().toLocaleLowerCase(),type=$("channelDirectoryType").value,pos=$("channelDirectoryPosition").value,provider=$("channelDirectoryProvider").value,sort=$("channelDirectorySort").value;
- const rows=channelDirectoryRows.filter(r=>(!type||r.type===type)&&(!pos||r.position===pos)&&(!provider||r.provider===provider)&&(!q||r.searchText.includes(q)));
- rows.sort((a,b)=>{
-  const x=sort==="provider"?(a.provider||"").localeCompare(b.provider||"",undefined,{numeric:true}):sort==="position"?(a.positionOrder-b.positionOrder):(a.ch.name||"").localeCompare(b.ch.name||"",undefined,{numeric:true});
-  return x||String(a.ch.name||"").localeCompare(String(b.ch.name||""),undefined,{numeric:true})||a.si-b.si||a.ti-b.ti||a.ci-b.ci;
- });
+ const filterKey=type+"\\u001f"+pos+"\\u001f"+provider;
+ const reusable=q===channelDirectoryLastQuery&&filterKey===channelDirectoryLastFilters&&sort===channelDirectoryLastSort;
+ const canNarrow=!reusable&&channelDirectoryLastQuery!==null&&q.length>channelDirectoryLastQuery.length&&q.startsWith(channelDirectoryLastQuery)&&filterKey===channelDirectoryLastFilters&&sort===channelDirectoryLastSort;
+ let rows;
+ if(reusable)rows=channelDirectoryFiltered;
+ else{
+  const source=canNarrow?channelDirectoryFiltered:channelDirectoryRows;
+  rows=source.filter(r=>(!type||r.type===type)&&(!pos||r.position===pos)&&(!provider||r.provider===provider)&&(!q||r.searchText.includes(q)));
+  if(!canNarrow)rows.sort((a,b)=>{
+   const x=sort==="provider"?(a.provider||"").localeCompare(b.provider||"",undefined,{numeric:true}):sort==="position"?(a.positionOrder-b.positionOrder):(a.ch.name||"").localeCompare(b.ch.name||"",undefined,{numeric:true});
+   return x||String(a.ch.name||"").localeCompare(String(b.ch.name||""),undefined,{numeric:true})||a.si-b.si||a.ti-b.ti||a.ci-b.ci;
+  });
+ }
+ channelDirectoryLastQuery=q;channelDirectoryLastFilters=filterKey;channelDirectoryLastSort=sort;
  channelDirectoryFiltered=rows;const pageSize=40,pages=Math.max(1,Math.ceil(rows.length/pageSize));channelDirectoryPage=Math.min(channelDirectoryPage,pages);const start=(channelDirectoryPage-1)*pageSize,visible=rows.slice(start,start+pageSize);
  $("channelDirectoryRows").innerHTML=visible.length?visible.map(r=>'<tr><td><button class="directory-channel-name" type="button" data-open-channel="'+r.si+','+r.ti+','+r.ci+'">'+esc(r.ch.name||"شبکه بدون نام")+'</button><span class="directory-secondary">'+esc(r.ch.format||"")+(r.ch.compression?" · "+esc(r.ch.compression):"")+'</span></td><td><span class="chip '+typeClass(r.type)+'">'+esc(typeLabel(r.type))+'</span></td><td>'+esc(r.provider||"—")+'</td><td><strong>'+esc(r.s.name||"—")+'</strong><span class="directory-secondary">'+esc(r.position)+'</span></td><td>'+esc(r.tp.frequency||"—")+' MHz <span class="directory-secondary">'+esc(r.tp.polarization||"")+'</span></td><td><div class="directory-params">'+["band","system","modulation","symbol_rate","fec"].map(k=>r.tp[k]?esc(k==="symbol_rate"?"SR "+r.tp[k]:r.tp[k]):"").filter(Boolean).join(" · ")+'</div></td></tr>').join(""):'<tr><td colspan="6" class="muted">شبکه‌ای با این مشخصات پیدا نشد.</td></tr>';
  $("channelDirectoryCount").textContent=rows.length.toLocaleString("fa-IR")+" سرویس";
