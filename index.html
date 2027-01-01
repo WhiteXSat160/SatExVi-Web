@@ -511,7 +511,7 @@ html[data-theme="light"] .heroaside{background:linear-gradient(135deg,#f0faf8,#f
 (function(){
 "use strict";
 const $=id=>document.getElementById(id),PAGE_SIZE=12;
-let catalog=[],filtered=[],page=1,viewMode="cards",qualityReport=null,advanced=[],registry=[],selectedFields=[],compareSelected=[],tpKeyByObject=new WeakMap(),tpByKey=new Map(),searchTextCache=new WeakMap(),visibleChannelCache=new WeakMap(),visibleTPsCache=new WeakMap(),serviceCountCache=new WeakMap(),activeQuery="",searchDebounce=null;
+let catalog=[],filtered=[],page=1,viewMode="cards",qualityReport=null,advanced=[],registry=[],selectedFields=[],compareSelected=[],tpKeyByObject=new WeakMap(),tpByKey=new Map(),positionIndex=new Map(),searchTextCache=new WeakMap(),visibleChannelCache=new WeakMap(),visibleTPsCache=new WeakMap(),serviceCountCache=new WeakMap(),activeQuery="",searchDebounce=null;
 const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=v=>{const n=Number(v);return v!==""&&v!=null&&Number.isFinite(n)?n:NaN};
 const posLabel=s=>{const d=num(s.position_deg)||0;return d===0?"0°":Math.abs(d)+"°"+(d<0?"W":"E")};
@@ -568,7 +568,8 @@ function visibleTPs(s){const cached=visibleTPsCache.get(s);if(cached)return cach
  if(q&&!queryMatch(s,t,null)&&!ch.length)return false;
  return true;
 });visibleTPsCache.set(s,matched);return matched;}
-function visibleSatellites(){const pos=$("position").value;return catalog.filter(s=>(!pos||posLabel(s)===pos)&&visibleTPs(s).length>0);}
+function buildPositionIndex(){positionIndex=new Map();catalog.forEach(s=>{const key=posLabel(s);if(!positionIndex.has(key))positionIndex.set(key,[]);positionIndex.get(key).push(s);});}
+function visibleSatellites(){const pos=$("position").value,candidates=pos?(positionIndex.get(pos)||[]):catalog;return candidates.filter(s=>visibleTPs(s).length>0);}
 function activeFilters(){const a=[];if($("q").value.trim())a.push("Search");["type","position","band","system","polarization","modulation","provider","encryption","symbolRate","fec"].forEach(id=>{if($(id).value)a.push($(id).selectedOptions[0].text)});if($("minFreq").value||$("maxFreq").value)a.push("Frequency range");if($("fta").checked)a.push("FTA");if($("withServices").checked)a.push("With services");if($("hideEmpty").checked)a.push("Hide empty");if(advanced.length)a.push(advanced.length+" field conditions");return a.join(" · ");}
 function stats(){
  const tp=catalog.reduce((n,s)=>n+(s.transponders||[]).length,0),sv=catalog.reduce((n,s)=>n+services(s),0);
@@ -624,7 +625,7 @@ function card(s){const tps=visibleTPs(s),chCount=tps.reduce((n,t)=>n+visibleChan
 }
 function render(){if(searchDebounce){clearTimeout(searchDebounce);searchDebounce=null;}activeQuery=$("q").value.trim().toLocaleLowerCase();visibleChannelCache=new WeakMap();visibleTPsCache=new WeakMap();filtered=visibleSatellites();const sort=$("sort").value;filtered.sort((a,b)=>sort==="name"?a.name.localeCompare(b.name):sort==="services"?services(b)-services(a):sort==="transponders"?(b.transponders||[]).length-(a.transponders||[]).length:num(a.position_deg)-num(b.position_deg));const total=filtered.length,pages=Math.max(1,Math.ceil(total/PAGE_SIZE));page=Math.min(page,pages);const start=(page-1)*PAGE_SIZE,subset=filtered.slice(start,start+PAGE_SIZE);
  $("catalog").innerHTML=subset.length?(viewMode==="cards"?subset.map(card).join(""):tableView(subset)):'<div class="empty"><strong>No matching entries</strong>Try a broader search or reset one or more filters.</div>';$("cardsView").classList.toggle("active",viewMode==="cards");$("tableView").classList.toggle("active",viewMode==="table");$("cardsView").setAttribute("aria-pressed",String(viewMode==="cards"));$("tableView").setAttribute("aria-pressed",String(viewMode==="table"));renderCompare();
- $("resultTitle").textContent=total.toLocaleString()+" satellites found";$("resultMeta").textContent=(total?("Showing "+(start+1)+"–"+Math.min(start+PAGE_SIZE,total)+" of "+total):"No results")+" · "+($("type").value||"All service types");
+ const visibleTpCount=filtered.reduce((n,s)=>n+visibleTPs(s).length,0),visibleServiceCount=filtered.reduce((n,s)=>n+visibleTPs(s).reduce((m,t)=>m+visibleChannels(s,t).length,0),0);$("resultTitle").textContent=total.toLocaleString()+" satellites found";$("resultMeta").textContent=(total?("Showing "+(start+1)+"–"+Math.min(start+PAGE_SIZE,total)+" of "+total):"No results")+" · "+visibleTpCount.toLocaleString()+" TP · "+visibleServiceCount.toLocaleString()+" services · "+($("type").value||"All service types");
  $("filterSummary").textContent=activeFilters()||"All catalog entries";$("exportTxt").disabled=total===0;$("pagination").hidden=total<=PAGE_SIZE;$("pageInfo").textContent="Page "+page+" of "+pages;$("prev").disabled=page<=1;$("next").disabled=page>=pages;
 }
 function tableView(rows){return '<div class="tablewrap catalog-table"><table><thead><tr><th>Satellite</th><th>Position</th><th>Bands</th><th>TPs</th><th>Services</th><th>Details</th></tr></thead><tbody>'+rows.map(s=>{const bands=[...new Set((s.transponders||[]).map(t=>t.band).filter(Boolean))].join(", ")||"—";return '<tr><td><strong>'+esc(s.name)+'</strong></td><td>'+esc(posLabel(s))+'</td><td>'+esc(bands)+'</td><td>'+(s.transponders||[]).length.toLocaleString()+'</td><td>'+services(s).toLocaleString()+'</td><td><button class="expand" type="button" data-table-open="'+catalog.indexOf(s)+'">Open details</button></td></tr>';}).join("")+'</tbody></table></div>';}
@@ -682,7 +683,7 @@ $("addFieldFilter").addEventListener("click",()=>{const f=registry.find(x=>x.id=
  $("catalog").addEventListener("change",e=>{const input=e.target.closest("[data-compare-key]");if(!input)return;const key=input.dataset.compareKey;if(input.checked){if(!compareSelected.includes(key)){if(compareSelected.length>=4){input.checked=false;return;}compareSelected.push(key);}}else compareSelected=compareSelected.filter(x=>x!==key);render();});
  $("compareClear").addEventListener("click",()=>{compareSelected=[];render();});$("compareTxt").addEventListener("click",()=>exportCompare("txt"));$("compareCsv").addEventListener("click",()=>exportCompare("csv"));
  $("comparePanel").addEventListener("click",e=>{const b=e.target.closest("[data-compare-remove]");if(!b)return;compareSelected=compareSelected.filter(x=>x!==b.dataset.compareRemove);render();});
- $("catalog").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;const panel=$(b.dataset.open);panel.hidden=!panel.hidden;b.textContent=panel.hidden?"Explore ↓":"Close ↑";});
+ $("catalog").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;const panel=$(b.dataset.open);panel.hidden=!panel.hidden;b.setAttribute("aria-expanded",String(!panel.hidden));b.textContent=panel.hidden?"نمایش جزئیات ↓":"بستن جزئیات ↑";});
 }
 function formatChangeTime(value){const d=new Date(value);return Number.isNaN(d.valueOf())?String(value||""):d.toLocaleString("fa-IR",{timeZone:"Asia/Tehran",dateStyle:"short",timeStyle:"medium"});}
 function changeDayKey(value){
@@ -788,7 +789,7 @@ async function init(){
   setLoadingState(48,"دریافت اطلاعات کامل شد؛ در حال پردازش کاتالوگ…");
   const d=await r.json();
   if(!Array.isArray(d)||!d.length)throw new Error("Dataset is empty or invalid");
-  catalog=d.filter(s=>s&&Array.isArray(s.transponders));
+  catalog=d.filter(s=>s&&Array.isArray(s.transponders));buildPositionIndex();
   setLoadingState(68,"در حال آماده‌سازی جستجو، فیلترها و آمار…");
   buildDimensionFilters();buildTPIndex();stats();renderAnalytics(catalog);
   setLoadingState(82,"در حال بررسی گزارش‌های کیفیت و تغییرات…");
