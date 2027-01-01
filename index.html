@@ -414,6 +414,35 @@ html[data-theme="light"] .heroaside{background:linear-gradient(135deg,#f0faf8,#f
 
 
 .searchjump{min-height:36px;padding:7px 10px;border:1px solid var(--teal);border-radius:9px;background:color-mix(in srgb,var(--teal) 12%,transparent);color:var(--teal);font-size:11px;font-weight:800;white-space:nowrap}.searchjump:hover{background:color-mix(in srgb,var(--teal) 22%,transparent)}.tpgroup{scroll-margin-top:90px}@media(max-width:620px){.satright{flex-wrap:wrap;justify-content:flex-end}.searchjump{flex:1 1 100%;min-height:38px}}
+/* Hybrid satellite-intelligence workspace */
+:root{--rail-width:326px}
+body{background:var(--bg);background-image:linear-gradient(180deg,#10243a22,transparent 360px)}
+.topbar{height:62px;background:var(--surface);border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}
+.nav{max-width:1600px}.brand{font-size:13px;letter-spacing:.08em}.brandmark{border-radius:9px;width:32px;height:32px;box-shadow:none}
+.quicknav{gap:4px}.quicknav .navlink{border-color:transparent;border-radius:8px;padding:8px 11px}.quicknav .navlink:hover{background:var(--surface2);border-color:var(--line)}
+.hero{padding:32px 0 20px;grid-template-columns:1fr;gap:12px}.hero h1{font-size:clamp(29px,4vw,43px);line-height:1.12;margin:8px 0}.hero p{font-size:13px;max-width:760px}.heroaside{display:none}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 18px}.stat{border-radius:10px;padding:12px 14px;background:var(--surface);box-shadow:none}.stat:hover{transform:none;box-shadow:none}
+.analytics,.qualitypanel,.changespanel{border-radius:11px;box-shadow:none;background:var(--surface);margin-bottom:14px}.analytics{padding:14px}.qualitypanel{padding:14px}
+.orbit-rail{margin:0 auto 14px;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:var(--surface);display:flex;align-items:center;gap:16px;min-width:0}
+.orbit-rail-head{display:grid;gap:1px;flex:0 0 auto}.orbit-rail-head strong{font-size:12px}.orbit-rail-head span{font-size:10px;color:var(--muted)}
+.orbit-rail-items{display:flex;gap:6px;overflow-x:auto;min-width:0;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:2px 0}
+.orbit-chip{flex:0 0 auto;border:1px solid var(--line);border-radius:7px;background:var(--surface2);color:var(--muted);padding:6px 9px;font-size:11px;font-variant-numeric:tabular-nums}
+.orbit-chip:hover,.orbit-chip[aria-pressed=true]{border-color:var(--teal);color:var(--teal);background:var(--surface3)}.orbit-loading{font-size:11px;color:var(--muted)}
+.catalog-workspace{display:grid;grid-template-columns:var(--rail-width) minmax(0,1fr);gap:16px;align-items:start;margin-bottom:24px}
+.filter-rail{min-width:0;position:sticky;top:76px;max-height:calc(100vh - 90px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.toolbar{padding:13px;border-radius:11px;background:var(--surface);box-shadow:none;margin:0}.toolbarhead{margin-bottom:10px}.toolbarhead h2{font-size:14px}
+.filters{grid-template-columns:1fr;gap:8px}.filters .field:first-child{grid-column:auto}.control{border-radius:8px;background:var(--bg);height:39px;padding:8px 10px}.filters .field label{font-size:10px;margin-bottom:4px}
+.morefilters{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px}.morefilters .check{font-size:10px;align-items:center}.morefilters .check .control{max-width:92px}.morefilters #reset{grid-column:1/-1;text-align:right}
+.fieldpanel{margin-top:9px;padding-top:8px}.fieldtools{grid-template-columns:1fr 1fr}.fieldtools .fieldwide{grid-column:1/-1}.fieldtools .control{height:36px}.outputgrid{grid-template-columns:1fr}.outputfields{max-height:180px}
+.catalog-stage{min-width:0}.resultsbar{margin:0 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);align-items:center}
+.resultsbar>div:first-child strong{font-size:15px}.resultsbar>div:first-child span{font-size:11px}.sortrow{flex-wrap:wrap;justify-content:flex-end;gap:6px}.sortrow .control{height:34px;padding:5px 8px}
+.catalog{gap:8px}.satcard{border-radius:10px;background:var(--surface);box-shadow:none}.satcard:hover{transform:none;box-shadow:none;border-color:var(--teal)}
+.satmain{padding:13px 15px;min-height:68px}.orbiticon{border-radius:9px;width:36px;height:36px;flex-basis:36px}.satname h3{font-size:14px}
+.satdetails{background:var(--bg);padding:10px 12px}.tpgroup{border-radius:8px;background:var(--surface);margin:7px 0}.tpgroup summary{padding:10px 12px}
+th{background:var(--surface2)}.pagination{padding:16px 0 26px}footer.wrap{max-width:1600px}
+@media(max-width:1100px){:root{--rail-width:280px}.catalog-workspace{gap:11px}.sortrow .muted{display:none}.sortrow .viewtoggle{display:none}}
+@media(max-width:820px){.catalog-workspace{grid-template-columns:1fr;gap:12px}.filter-rail{position:static;max-height:none;overflow:visible}.toolbar{padding:12px}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .field:first-child{grid-column:span 2}.morefilters{display:flex}.morefilters #reset{margin-right:auto}.fieldpanel[open] .fieldtools{grid-template-columns:repeat(2,minmax(0,1fr))}.orbit-rail{align-items:flex-start;flex-direction:column;gap:8px}.orbit-rail-items{width:100%}}
+@media(max-width:620px){.topbar{height:auto;min-height:56px}.nav{gap:8px}.brand{font-size:11px}.navright{gap:4px}.quicknav .navlink{padding:7px 8px;font-size:10px}.hero{padding:22px 0 14px}.hero h1{font-size:32px}.stats{gap:6px;margin-bottom:12px}.stat{padding:10px}.stat strong{font-size:21px}.analyticshead{gap:8px}.analyticsgrid{grid-template-columns:1fr}.chartwide{grid-column:auto}.orbit-rail{padding:9px 10px;margin-bottom:10px}.catalog-workspace{gap:10px}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .field:first-child{grid-column:span 2}.resultsbar{align-items:flex-start;gap:8px;padding:10px;flex-direction:column}.sortrow{width:100%;justify-content:flex-start}.satmain{padding:11px}.satright{gap:6px}.satdetails{padding:7px}.fieldtools{grid-template-columns:1fr 1fr}.outputgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -502,7 +531,8 @@ html[data-theme="light"] .heroaside{background:linear-gradient(135deg,#f0faf8,#f
  <div class="changeDailySummary" id="changeDailySummary"></div>
  <details class="changedetails" id="changeDetails" open><summary>مشاهده و فیلتر جزئیات تاریخچه</summary><div id="changeList"></div></details>
 </section>
-<section class="toolbar" id="toolbar" aria-label="فیلترهای کاتالوگ">
+<section class="orbit-rail wrap" aria-label="انتخاب سریع موقعیت مداری"><div class="orbit-rail-head"><strong>موقعیت‌های مداری</strong><span>حرکت از غرب به شرق</span></div><div class="orbit-rail-items" id="orbitQuickbar"><span class="orbit-loading">در حال آماده‌سازی موقعیت‌ها…</span></div></section>
+<div class="catalog-workspace wrap"><aside class="filter-rail" aria-label="جستجو و فیلترها"><section class="toolbar" id="toolbar" aria-label="فیلترهای کاتالوگ">
 <div class="toolbarhead"><h2>Find satellite data</h2><span id="filterSummary">All catalog entries</span></div>
 <div class="filters">
 <div class="field"><label for="q">Search everything</label><div class="searchbox"><span class="searchicon">⌕</span><input class="control" id="q" type="search" placeholder="Satellite, channel, provider, frequency…" autocomplete="off"></div></div>
@@ -564,11 +594,12 @@ html[data-theme="light"] .heroaside{background:linear-gradient(135deg,#f0faf8,#f
 </div>
 </details>
 
-</section>
+</section></aside><section class="catalog-stage" aria-label="نتایج کاتالوگ">
 <div class="resultsbar"><div><strong id="resultTitle">Satellite catalog</strong><br><span id="resultMeta">Loading catalog data…</span></div><div class="sortrow"><div class="bulkcontrols" id="bulkControls" aria-label="کنترل جزئیات ماهواره‌ها"><span id="bulkCount">این صفحه</span><button class="fieldaction" id="expandPage" type="button">بازکردن همه</button><button class="fieldaction" id="collapsePage" type="button">بستن همه</button></div><button class="navlink viewtoggle active" id="cardsView" type="button" aria-pressed="true">Cards</button><button class="navlink viewtoggle" id="tableView" type="button" aria-pressed="false">Table</button><button class="exportbtn" id="exportTxt" type="button" disabled>↓ Export TXT</button><span class="muted">Sort</span><select class="control" id="sort"><option value="position">Orbital position</option><option value="relevance">Best match</option><option value="name">Satellite name</option><option value="services">Most services</option><option value="transponders">Most transponders</option></select></div></div>
 <div class="comparebar"><div><strong>Transponder comparison</strong> <span id="compareCount">0 / 4 selected</span></div><div class="compareactions"><button class="fieldaction" id="compareClear" type="button">Clear selection</button><button class="exportbtn" id="compareTxt" type="button" disabled>↓ Compare TXT</button><button class="exportbtn" id="compareCsv" type="button" disabled>↓ Compare CSV</button></div></div><section class="comparepanel" id="comparePanel" hidden aria-live="polite"></section>
 <section class="catalog" id="catalog" aria-live="polite"><div class="loading">Loading satellite catalog…</div></section>
 <div class="pagination" id="pagination" hidden><button class="pagebtn" id="prev">← Previous</button><span class="pageinfo" id="pageInfo"></span><button class="pagebtn" id="next">Next →</button></div>
+</section></div>
 </main>
 <footer class="wrap"><span>SatExVi یک کاتالوگ مستقل برای بررسی موقعیت‌های مداری، ترانسپوندرها و سرویس‌های ماهواره‌ای است. پیش از تنظیم گیرنده، پارامترها را با آخرین اطلاعات دریافتی تطبیق دهید.</span><span id="loadedAt">داده عمومی · کاتالوگ ماهواره‌ای</span></footer>
 <script>
@@ -1170,4 +1201,5 @@ function renderAnalytics(data){
 
 })();
 </script>
+<script>(()=>{const select=document.getElementById("position"),rail=document.getElementById("orbitQuickbar");if(!select||!rail)return;const render=()=>{const opts=[...select.options].filter(o=>o.value),current=select.value;rail.replaceChildren();const all=document.createElement("button");all.type="button";all.className="orbit-chip";all.textContent="همه";all.setAttribute("aria-pressed",String(!current));all.addEventListener("click",()=>{select.value="";select.dispatchEvent(new Event("change",{bubbles:true}));render();});rail.append(all);opts.forEach(o=>{const b=document.createElement("button");b.type="button";b.className="orbit-chip";b.textContent=o.textContent;b.title=o.textContent;b.setAttribute("aria-pressed",String(o.value===current));b.addEventListener("click",()=>{select.value=o.value;select.dispatchEvent(new Event("change",{bubbles:true}));render();});rail.append(b);});};select.addEventListener("change",render);new MutationObserver(render).observe(select,{childList:true,subtree:true,characterData:true});render();})();</script>
 </body></html>
