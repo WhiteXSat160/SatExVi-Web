@@ -543,6 +543,17 @@ footer{border-color:#263541}
 .detail-tools .exportbtn{min-height:42px;white-space:nowrap}
 .detail-search{min-width:0}
 @media(max-width:700px){.detail-tools{grid-template-columns:1fr 1fr}.detail-search{grid-column:1/-1}.detail-tools .exportbtn{grid-column:1/-1;width:100%}}
+.detail-stats-block{display:grid;gap:10px;margin:0 0 16px;padding:13px;border:1px solid var(--line);border-radius:9px;background:var(--surface2)}
+.detail-stat-row{display:grid;grid-template-columns:190px minmax(0,1fr);align-items:center;gap:10px}
+.detail-stat-row>strong{font-size:11px;color:var(--muted)}
+.detail-stat-chips{display:flex;gap:6px;flex-wrap:wrap}
+.detail-stat-chip{padding:5px 8px;font-size:10px}
+.detail-stat-chip b{color:var(--text);margin-inline-start:4px;font-variant-numeric:tabular-nums}
+.detail-stat-note{margin:0;color:var(--muted);font-size:9px;line-height:1.7}
+.detail-sort{min-width:0}
+.detail-sort label{display:block;color:var(--muted);font-size:10px;font-weight:700;margin:0 0 5px}
+.detail-sort .control{height:42px}
+@media(max-width:700px){.detail-stat-row{grid-template-columns:1fr;gap:6px}.detail-sort{grid-column:span 1}.detail-tools{grid-template-columns:1fr 1fr}.detail-search{grid-column:1/-1}.detail-tools .exportbtn{grid-column:1/-1;width:100%}}
 /* Dedicated satellite workspace */
 .satellite-detail{grid-column:1/-1;min-width:0;padding:18px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
 main.wrap.detail-mode{display:grid;grid-template-columns:minmax(0,1fr)}
@@ -873,33 +884,74 @@ function openSatelliteRoute(index){const s=catalog[index];if(!s)return;location.
 function satelliteDetailRows(s){
  const host=$("satelliteDetail"),query=(host.querySelector("#satelliteSearch")?.value||"").trim().toLocaleLowerCase();
  const type=host.querySelector("#satelliteType")?.value||"";
+ const matchesType=ch=>!type||(type==="other"?(!ch.type||!["tv","radio","feed","data"].includes(String(ch.type).toLowerCase())):String(ch.type||"").toLowerCase()===type.toLowerCase());
+ const tpSort=host.querySelector("#satelliteTpSort")?.value||"source";
+ const serviceSort=host.querySelector("#satelliteServiceSort")?.value||"source";
  const tps=s.transponders||[];
  const matching=tps.map((tp,index)=>{
   const all=tp.channels||[];
   const meta=[tp.frequency,tp.polarization,tp.band,tp.system,tp.modulation,tp.symbol_rate,tp.fec,tp.provider_name].join(" ").toLocaleLowerCase();
-  const channels=all.filter(c=>{
-   const text=[c.name,c.type,c.provider_name,tp.provider_name,c.format,c.compression,c.encryption].join(" ").toLocaleLowerCase();
-   return (!type||String(c.type||"").toLowerCase()===type.toLowerCase())&&(!query||text.includes(query)||meta.includes(query));
+  const channels=all.filter(ch=>{
+   const text=[ch.name,ch.type,ch.provider_name,tp.provider_name,ch.format,ch.compression,ch.encryption].join(" ").toLocaleLowerCase();
+   return matchesType(ch)&&(!query||text.includes(query)||meta.includes(query));
   });
   const tpMatches=!query||meta.includes(query);
   return {tp,index,channels,all,tpMatches};
  }).filter(x=>x.channels.length||x.tpMatches&&(!type||!x.all.length));
+ const numberOf=v=>{const n=Number.parseFloat(String(v??"").replace(/[^0-9.+-]/g,""));return Number.isFinite(n)?n:NaN;};
+ const textCmp=(a,b)=>String(a??"").localeCompare(String(b??""),undefined,{numeric:true,sensitivity:"base"});
+ const tpCmp=(a,b)=>{switch(tpSort){
+  case"frequency-asc":return (numberOf(a.tp.frequency)-numberOf(b.tp.frequency))||a.index-b.index;
+  case"frequency-desc":return (numberOf(b.tp.frequency)-numberOf(a.tp.frequency))||a.index-b.index;
+  case"services-desc":return b.all.length-a.all.length||a.index-b.index;
+  case"services-asc":return a.all.length-b.all.length||a.index-b.index;
+  default:return a.index-b.index;
+ }};
+ matching.sort(tpCmp);
+ const serviceCmp=(a,b)=>{switch(serviceSort){
+  case"name-asc":return textCmp(a.name,b.name);
+  case"name-desc":return textCmp(b.name,a.name);
+  case"provider-asc":return textCmp(a.provider_name||"",b.provider_name||"")||textCmp(a.name,b.name);
+  case"provider-desc":return textCmp(b.provider_name||"",a.provider_name||"")||textCmp(a.name,b.name);
+  default:return 0;
+ }};
  const total=matching.reduce((n,x)=>n+x.channels.length,0);
  const rows=matching.map(({tp,index,channels})=>{
-  return '<details class="detail-tp"><summary><span class="detail-tp-title"><strong>'+esc(tp.frequency||"—")+' MHz</strong><span class="chip">'+esc(tp.polarization||"—")+'</span><span class="chip">'+esc(tp.band||"—")+'</span><span class="chip">'+esc(tp.system||"—")+'</span><span class="chip">'+esc(tp.modulation||"—")+'</span><span class="chip">SR '+esc(tp.symbol_rate||"—")+'</span><span class="chip">FEC '+esc(tp.fec||"—")+'</span></span><span class="tpcount">TP '+(index+1)+' · '+channels.length.toLocaleString("fa-IR")+' سرویس　＋</span></summary><div class="detail-tp-meta">'+(tp.provider_name?'<span>ارائه‌دهنده: <b>'+esc(tp.provider_name)+'</b></span>':"")+'<span>قطبش: <b>'+esc(tp.polarization||"—")+'</b></span><span>سیستم: <b>'+esc(tp.system||"—")+'</b></span><span>مدولاسیون: <b>'+esc(tp.modulation||"—")+'</b></span><span>نرخ سمبل: <b>'+esc(tp.symbol_rate||"—")+'</b></span><span>FEC: <b>'+esc(tp.fec||"—")+'</b></span></div><div class="tablewrap"><table><thead><tr><th>نام سرویس</th><th>نوع</th><th>ارائه‌دهنده</th><th>قالب</th><th>فشرده‌سازی</th><th>رمزگذاری</th></tr></thead><tbody>'+(channels.length?channels.map(c=>'<tr><td>'+esc(c.name||"—")+'</td><td><span class="chip '+typeClass(c.type)+'">'+esc(typeLabel(c.type))+'</span></td><td>'+esc(c.provider_name||tp.provider_name||"—")+'</td><td>'+esc(c.format||"—")+'</td><td>'+esc(c.compression||"—")+'</td><td>'+esc(c.encryption||"—")+'</td></tr>').join(""):'<tr><td colspan="6" class="muted">برای این ترانسپوندر سرویسی مطابق جستجو نیست.</td></tr>')+'</tbody></table></div></details>';
+  const ordered=channels.slice().sort(serviceCmp);
+  return '<details class="detail-tp"><summary><span class="detail-tp-title"><strong>'+esc(tp.frequency||"—")+' MHz</strong><span class="chip">'+esc(tp.polarization||"—")+'</span><span class="chip">'+esc(tp.band||"—")+'</span><span class="chip">'+esc(tp.system||"—")+'</span><span class="chip">'+esc(tp.modulation||"—")+'</span><span class="chip">SR '+esc(tp.symbol_rate||"—")+'</span><span class="chip">FEC '+esc(tp.fec||"—")+'</span></span><span class="tpcount">TP '+(index+1)+' · '+channels.length.toLocaleString("fa-IR")+' سرویس　＋</span></summary><div class="detail-tp-meta">'+(tp.provider_name?'<span>ارائه‌دهنده: <b>'+esc(tp.provider_name)+'</b></span>':"")+'<span>قطبش: <b>'+esc(tp.polarization||"—")+'</b></span><span>سیستم: <b>'+esc(tp.system||"—")+'</b></span><span>مدولاسیون: <b>'+esc(tp.modulation||"—")+'</b></span><span>نرخ سمبل: <b>'+esc(tp.symbol_rate||"—")+'</b></span><span>FEC: <b>'+esc(tp.fec||"—")+'</b></span></div><div class="tablewrap"><table><thead><tr><th>نام سرویس</th><th>نوع</th><th>ارائه‌دهنده</th><th>قالب</th><th>فشرده‌سازی</th><th>رمزگذاری</th></tr></thead><tbody>'+(ordered.length?ordered.map(ch=>'<tr><td>'+esc(ch.name||"—")+'</td><td><span class="chip '+typeClass(ch.type)+'">'+esc(typeLabel(ch.type))+'</span></td><td>'+esc(ch.provider_name||tp.provider_name||"—")+'</td><td>'+esc(ch.format||"—")+'</td><td>'+esc(ch.compression||"—")+'</td><td>'+esc(ch.encryption||"—")+'</td></tr>').join(""):'<tr><td colspan="6" class="muted">برای این ترانسپوندر سرویسی مطابق جستجو نیست.</td></tr>')+'</tbody></table></div></details>';
  }).join("");
  host.querySelector("#satelliteDetailList").innerHTML=rows||'<div class="detail-empty">هیچ ترانسپوندر یا سرویسی با جستجو و فیلتر انتخاب‌شده مطابقت ندارد.</div>';
  const count=host.querySelector("#satelliteDetailCount");if(count)count.textContent=matching.length.toLocaleString("fa-IR")+" ترانسپوندر · "+total.toLocaleString("fa-IR")+" سرویس منطبق";
 }
+
 function exportSatelliteDetail(s){
  const host=$("satelliteDetail"),query=(host.querySelector("#satelliteSearch")?.value||"").trim().toLocaleLowerCase(),type=host.querySelector("#satelliteType")?.value||"";
+ const matchesType=ch=>!type||(type==="other"?(!ch.type||!["tv","radio","feed","data"].includes(String(ch.type).toLowerCase())):String(ch.type||"").toLowerCase()===type.toLowerCase());
+ const tpSort=host.querySelector("#satelliteTpSort")?.value||"source",serviceSort=host.querySelector("#satelliteServiceSort")?.value||"source";
+ const textCmp=(a,b)=>String(a??"").localeCompare(String(b??""),undefined,{numeric:true,sensitivity:"base"});
+ const numberOf=v=>{const n=Number.parseFloat(String(v??"").replace(/[^0-9.+-]/g,""));return Number.isFinite(n)?n:NaN;};
+ const groups=(s.transponders||[]).map((tp,index)=>({tp,index,allCount:(tp.channels||[]).length,channels:(tp.channels||[]).filter(ch=>{
+  const meta=[tp.frequency,tp.polarization,tp.band,tp.system,tp.modulation,tp.symbol_rate,tp.fec,tp.provider_name].join(" ").toLocaleLowerCase(),serviceText=[ch.name,ch.type,ch.provider_name,tp.provider_name,ch.format,ch.compression,ch.encryption].join(" ").toLocaleLowerCase();
+  return (!query||meta.includes(query)||serviceText.includes(query))&&matchesType(ch);
+ })})).filter(g=>g.channels.length||(!query&&!type&&!g.channels.length));
+ groups.sort((a,b)=>{switch(tpSort){
+  case"frequency-asc":return (numberOf(a.tp.frequency)-numberOf(b.tp.frequency))||a.index-b.index;
+  case"frequency-desc":return (numberOf(b.tp.frequency)-numberOf(a.tp.frequency))||a.index-b.index;
+  case"services-desc":return b.allCount-a.allCount||a.index-b.index;
+  case"services-asc":return a.allCount-b.allCount||a.index-b.index;
+  default:return a.index-b.index;
+ }});
  const rows=[];
- (s.transponders||[]).forEach(tp=>(tp.channels||[]).forEach(c=>{
-  const meta=[tp.frequency,tp.polarization,tp.band,tp.system,tp.modulation,tp.symbol_rate,tp.fec,tp.provider_name].join(" ").toLocaleLowerCase(),serviceText=[c.name,c.type,c.provider_name,c.format,c.compression,c.encryption].join(" ").toLocaleLowerCase();
-  if(query&&!meta.includes(query)&&!serviceText.includes(query))return;
-  if(type&&String(c.type||"").toLowerCase()!==type.toLowerCase())return;
-  rows.push([posLabel(s),s.name,tp.band,tp.frequency,tp.system,tp.modulation,tp.symbol_rate,tp.polarization,tp.fec,tp.provider_name||"",c.name||"",c.type||"",c.provider_name||tp.provider_name||"",c.compression||"",c.format||"",c.encryption||""]);
- }));
+ groups.forEach(({tp,channels})=>{
+  const ordered=channels.slice().sort((a,b)=>{const ap=a.provider_name||tp.provider_name||"",bp=b.provider_name||tp.provider_name||"";switch(serviceSort){
+   case"name-asc":return textCmp(a.name,b.name);
+   case"name-desc":return textCmp(b.name,a.name);
+   case"provider-asc":return textCmp(ap,bp)||textCmp(a.name,b.name);
+   case"provider-desc":return textCmp(bp,ap)||textCmp(a.name,b.name);
+   default:return 0;
+  }});
+  ordered.forEach(ch=>rows.push([posLabel(s),s.name,tp.band,tp.frequency,tp.system,tp.modulation,tp.symbol_rate,tp.polarization,tp.fec,tp.provider_name||"",ch.name||"",ch.type||"",ch.provider_name||tp.provider_name||"",ch.compression||"",ch.format||"",ch.encryption||""]));
+ });
  const headers=["Position","Satellite Name","Band","Frequency","System","Modulation","SR","Polarisation","FEC","TP Provider","Channel Name","Service Type","Provider Name","Compression","Format","Encryption"];
  const clean=v=>String(v??"").replace(/[\t\r\n]+/g," ");
  const content=[headers.join("\t"),...rows.map(row=>row.map(clean).join("\t"))].join("\r\n");
@@ -916,7 +968,16 @@ function renderSatelliteRoute(){
  const s=catalog.find(x=>String(x.name||"")===name&&posLabel(x)===position);
  if(!s){location.hash="";return;}
  const tps=s.transponders||[],total=services(s),bands=[...new Set(tps.map(t=>String(t.band||"").trim()).filter(Boolean))].sort();
- host.innerHTML='<div class="detail-top"><button class="detail-back" type="button" data-back-catalog>→ بازگشت به کاتالوگ</button><div class="detail-title"><div class="eyebrow">SATELLITE PROFILE · '+esc(position)+'</div><h2>'+esc(s.name)+'</h2></div></div><div class="detail-summary"><div class="detail-metric"><span>موقعیت مداری</span><strong>'+esc(position)+'</strong></div><div class="detail-metric"><span>ترانسپوندرها</span><strong>'+tps.length.toLocaleString("fa-IR")+'</strong></div><div class="detail-metric"><span>کل سرویس‌ها</span><strong>'+total.toLocaleString("fa-IR")+'</strong></div><div class="detail-metric"><span>باندهای فعال</span><strong>'+bands.length.toLocaleString("fa-IR")+'</strong></div></div><div class="detail-bandlist">'+(bands.map(b=>'<span class="chip">'+esc(b)+' band</span>').join("")||'<span class="muted">باند ثبت نشده</span>')+'</div><div class="detail-tools"><div class="detail-search"><label for="satelliteSearch">جستجو در این ماهواره</label><input id="satelliteSearch" type="search" class="control" placeholder="نام شبکه، ارائه‌دهنده، فرکانس یا پارامتر فنی…"></div><div class="detail-type"><label for="satelliteType">نوع سرویس</label><select id="satelliteType" class="control"><option value="">همه سرویس‌ها</option><option value="tv">تلویزیون</option><option value="radio">رادیو</option><option value="feed">فید</option><option value="data">دیتا</option></select></div><button type="button" class="exportbtn" id="exportSatelliteTxt">↓ خروجی TXT این ماهواره</button></div><div class="detail-section-head"><h3>ترانسپوندرها و سرویس‌ها</h3><span id="satelliteDetailCount">'+tps.length.toLocaleString("fa-IR")+' ترانسپوندر · '+total.toLocaleString("fa-IR")+' سرویس</span></div><div id="satelliteDetailList"></div>';
+ const types={TV:0,Radio:0,Feed:0,Data:0,Other:0};let encrypted=0;
+ tps.forEach(tp=>(tp.channels||[]).forEach(ch=>{
+  const raw=String(ch.type||"Other"),key=Object.keys(types).find(k=>k.toLowerCase()===raw.toLowerCase())||"Other";types[key]++;
+  const enc=String(ch.encryption||"").trim().toLowerCase();if(enc&& !["clear","fta","free","free-to-air","none","no"].includes(enc))encrypted++;
+ }));
+ const faType={TV:"تلویزیون",Radio:"رادیو",Feed:"فید",Data:"دیتا",Other:"سایر"};
+ const typeChips=Object.entries(types).filter(([,n])=>n>0).map(([k,n])=>'<span class="chip detail-stat-chip">'+faType[k]+' <b>'+n.toLocaleString("fa-IR")+'</b></span>').join("");
+ const bandCounts={};tps.forEach(tp=>{const k=String(tp.band||"نامشخص").trim()||"نامشخص";bandCounts[k]=(bandCounts[k]||0)+1;});
+ const bandChips=Object.entries(bandCounts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([k,n])=>'<span class="chip detail-stat-chip">'+esc(k)+' <b>'+n.toLocaleString("fa-IR")+'</b></span>').join("");
+ host.innerHTML='<div class="detail-top"><button class="detail-back" type="button" data-back-catalog>→ بازگشت به کاتالوگ</button><div class="detail-title"><div class="eyebrow">SATELLITE PROFILE · '+esc(position)+'</div><h2>'+esc(s.name)+'</h2></div></div><div class="detail-summary"><div class="detail-metric"><span>موقعیت مداری</span><strong>'+esc(position)+'</strong></div><div class="detail-metric"><span>ترانسپوندرها</span><strong>'+tps.length.toLocaleString("fa-IR")+'</strong></div><div class="detail-metric"><span>کل سرویس‌ها</span><strong>'+total.toLocaleString("fa-IR")+'</strong></div><div class="detail-metric"><span>سرویس‌های رمزگذاری‌شده*</span><strong>'+encrypted.toLocaleString("fa-IR")+'</strong></div></div><div class="detail-stats-block"><div class="detail-stat-row"><strong>ترکیب سرویس‌ها</strong><div class="detail-stat-chips">'+(typeChips||'<span class="muted">داده‌ای ثبت نشده</span>')+'</div></div><div class="detail-stat-row"><strong>ترانسپوندرها بر اساس باند</strong><div class="detail-stat-chips">'+(bandChips||'<span class="muted">داده‌ای ثبت نشده</span>')+'</div></div><p class="detail-stat-note">* بر اساس مقدار ثبت‌شده در فیلد رمزگذاری؛ مقادیر خالی یا معادل FTA در شمار رمزگذاری‌شده محاسبه نشده‌اند.</p></div><div class="detail-tools"><div class="detail-search"><label for="satelliteSearch">جستجو در این ماهواره</label><input id="satelliteSearch" type="search" class="control" placeholder="نام شبکه، ارائه‌دهنده، فرکانس یا پارامتر فنی…"></div><div class="detail-type"><label for="satelliteType">نوع سرویس</label><select id="satelliteType" class="control"><option value="">همه سرویس‌ها</option><option value="tv">تلویزیون</option><option value="radio">رادیو</option><option value="feed">فید</option><option value="data">دیتا</option><option value="other">سایر / نامشخص</option></select></div><button type="button" class="exportbtn" id="exportSatelliteTxt">↓ خروجی TXT این ماهواره</button><div class="detail-sort"><label for="satelliteTpSort">مرتب‌سازی ترانسپوندرها</label><select id="satelliteTpSort" class="control"><option value="source">ترتیب منبع</option><option value="frequency-asc">فرکانس: کم به زیاد</option><option value="frequency-desc">فرکانس: زیاد به کم</option><option value="services-desc">تعداد سرویس: زیاد به کم</option><option value="services-asc">تعداد سرویس: کم به زیاد</option></select></div><div class="detail-sort"><label for="satelliteServiceSort">مرتب‌سازی شبکه‌ها</label><select id="satelliteServiceSort" class="control"><option value="source">ترتیب منبع</option><option value="name-asc">نام شبکه: الف تا ی</option><option value="name-desc">نام شبکه: ی تا الف</option><option value="provider-asc">ارائه‌دهنده: الف تا ی</option><option value="provider-desc">ارائه‌دهنده: ی تا الف</option></select></div></div><div class="detail-section-head"><h3>ترانسپوندرها و سرویس‌ها</h3><span id="satelliteDetailCount">'+tps.length.toLocaleString("fa-IR")+' ترانسپوندر · '+total.toLocaleString("fa-IR")+' سرویس</span></div><div id="satelliteDetailList"></div>';
  host.hidden=false;main.classList.add("detail-mode");document.title="SatExVi — "+s.name;
  satelliteDetailRows(s);window.scrollTo({top:0,behavior:"auto"});
 }
@@ -957,7 +1018,7 @@ function reset(){["q","type","position","band","system","polarization","modulati
 function bind(){$("orbitalPositionList").addEventListener("click",e=>{const b=e.target.closest("[data-orbit-position]");if(!b)return;$("position").value=b.dataset.orbitPosition;page=1;render();renderOrbitalRail([...new Set(catalog.map(posLabel))].sort((a,b)=>{const x=parseFloat(a)*(a.endsWith("W")?-1:1),y=parseFloat(b)*(b.endsWith("W")?-1:1);return x-y;}));});$("clearOrbitalPosition").addEventListener("click",()=>{$("position").value="";page=1;render();renderOrbitalRail([...new Set(catalog.map(posLabel))].sort((a,b)=>{const x=parseFloat(a)*(a.endsWith("W")?-1:1),y=parseFloat(b)*(b.endsWith("W")?-1:1);return x-y;}));});$("themeToggle").addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));$("cardsView").addEventListener("click",()=>{viewMode="cards";page=1;render();});$("tableView").addEventListener("click",()=>{viewMode="table";page=1;render();});$("catalog").addEventListener("click",e=>{const b=e.target.closest("[data-table-open],[data-detail-satellite]");if(!b)return;const index=Number(b.dataset.tableOpen??b.dataset.detailSatellite);openSatelliteRoute(index);});
  $("satelliteDetail").addEventListener("click",e=>{if(e.target.closest("[data-back-catalog]"))location.hash="";if(e.target.closest("#exportSatelliteTxt")){const m=location.hash.match(/^#satellite\/(.+)$/);if(m){let key="";try{key=decodeURIComponent(m[1]);}catch(_){}const split=key.lastIndexOf("|"),name=split>=0?key.slice(0,split):key,position=split>=0?key.slice(split+1):"";const s=catalog.find(x=>String(x.name||"")===name&&posLabel(x)===position);if(s)exportSatelliteDetail(s);}}});
  $("satelliteDetail").addEventListener("input",e=>{if(e.target.id==="satelliteSearch"){const m=location.hash.match(/^#satellite\/(.+)$/);if(m){let key="";try{key=decodeURIComponent(m[1]);}catch(_){}const split=key.lastIndexOf("|"),name=split>=0?key.slice(0,split):key,position=split>=0?key.slice(split+1):"";const s=catalog.find(x=>String(x.name||"")===name&&posLabel(x)===position);if(s)satelliteDetailRows(s);}}});
- $("satelliteDetail").addEventListener("change",e=>{if(e.target.id==="satelliteType"){const m=location.hash.match(/^#satellite\/(.+)$/);if(m){let key="";try{key=decodeURIComponent(m[1]);}catch(_){}const split=key.lastIndexOf("|"),name=split>=0?key.slice(0,split):key,position=split>=0?key.slice(split+1):"";const s=catalog.find(x=>String(x.name||"")===name&&posLabel(x)===position);if(s)satelliteDetailRows(s);}}});
+ $("satelliteDetail").addEventListener("change",e=>{if(["satelliteType","satelliteTpSort","satelliteServiceSort"].includes(e.target.id)){const m=location.hash.match(/^#satellite\/(.+)$/);if(m){let key="";try{key=decodeURIComponent(m[1]);}catch(_){}const split=key.lastIndexOf("|"),name=split>=0?key.slice(0,split):key,position=split>=0?key.slice(split+1):"";const s=catalog.find(x=>String(x.name||"")===name&&posLabel(x)===position);if(s)satelliteDetailRows(s);}}});
  window.addEventListener("hashchange",renderSatelliteRoute);initTheme();["type","position","band","system","polarization","modulation","provider","encryption","symbolRate","fec","minFreq","maxFreq","fta","withServices","hideEmpty","sort"].forEach(id=>$(id).addEventListener("change",()=>{page=1;render();if(id==="position")renderOrbitalRail([...new Set(catalog.map(posLabel))].sort((a,b)=>{const x=parseFloat(a)*(a.endsWith("W")?-1:1),y=parseFloat(b)*(b.endsWith("W")?-1:1);return x-y;}));}));$("q").addEventListener("input",()=>{clearTimeout(searchDebounce);searchDebounce=setTimeout(()=>{page=1;render();},160);});$("q").addEventListener("search",()=>{clearTimeout(searchDebounce);page=1;render();});$("reset").addEventListener("click",reset);$("exportTxt").addEventListener("click",exportCustom);$("customExport").addEventListener("click",exportCustom);
  $("fieldKey").addEventListener("change",refreshFieldValues);
  $("saveSearchProfile").addEventListener("click",saveWorkspaceProfile);
