@@ -357,6 +357,127 @@ html[data-theme="light"] .heroaside{background:linear-gradient(135deg,#f0faf8,#f
 .tablewrap:not(.catalog-table) td:last-child,.catalog-table td:last-child{border-bottom:0;padding-bottom:12px;}
 .catalog-table tr{margin:8px 0;}
 }
+
+/* SatBeams-inspired satellite workspace: restrained surfaces, compact hierarchy, orbital search rail. */
+:root{
+ --bg:#090e14;--surface:#101820;--surface2:#141f29;--surface3:#1b2a36;
+ --line:#263541;--text:#e8eef3;--muted:#91a1ad;--teal:#58cdbb;--blue:#8bb8d8;
+ --shadow:0 10px 28px #0003;--surface-glass:rgba(10,16,22,.94);
+}
+body{background:var(--bg);font-family:Inter,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;letter-spacing:0}
+.topbar{height:62px;background:#0b1118;border-bottom:1px solid #27343f;box-shadow:none;backdrop-filter:blur(14px)}
+.brand{font-size:13px;letter-spacing:.12em}
+.brandmark{border-radius:8px;width:31px;height:31px;box-shadow:none;background:#173d43;color:#8ce5d6}
+.brandmark:after{display:none}
+.quicknav .navlink,.navlink{border-radius:7px;border-color:transparent;background:transparent}
+.quicknav .navlink:hover,.navlink:hover{background:#17232d;border-color:#344652}
+.hero{padding:27px 0 18px;gap:22px;align-items:center}
+.hero h1{font-size:clamp(28px,3.8vw,42px);line-height:1.08;font-weight:680;letter-spacing:-.035em}
+.hero p{font-size:13px;line-height:1.9;max-width:760px;color:#aab8c3}
+.eyebrow{font-size:10px;letter-spacing:.12em;color:#70d7c6}
+.heroaside{background:#101a23;border:1px solid #2a3b47;border-inline-start:2px solid var(--teal);border-radius:8px;box-shadow:none;padding:14px 16px}
+.heroaside:after{display:none}
+.heroaside strong{font-size:12px}
+.heroaside span{font-size:11px;line-height:1.8}
+.stats{gap:1px;margin:5px 0 18px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--line)}
+.stat{border:0;border-radius:0;background:#101820;box-shadow:none;padding:12px 15px}
+.stat:hover{transform:none;box-shadow:none;background:#14212b}
+.stathead{font-size:10px}
+.stat strong{font-size:25px;font-weight:650}
+.stat small{font-size:10px}
+main.wrap{display:grid;grid-template-columns:minmax(275px,320px) minmax(0,1fr);column-gap:20px;row-gap:0;align-content:start}
+#dashboard,#stats{grid-column:1/-1}
+#toolbar{grid-column:1;grid-row:3 / span 3;align-self:start;margin:0;position:sticky;top:76px;max-height:calc(100vh - 90px);overflow:auto;scrollbar-width:thin}
+.resultsbar{grid-column:2;grid-row:3;align-self:start;margin:0 0 11px;padding:10px 13px;background:#101820;border:1px solid var(--line);border-radius:8px;box-shadow:none}
+#catalog{grid-column:2;grid-row:4;align-self:start}
+#pagination{grid-column:2;grid-row:5}
+#analytics,#qualityPanel,#changesPanel{grid-column:1/-1}
+.toolbar{background:#101820;border:1px solid var(--line);border-radius:8px;box-shadow:none;padding:14px}
+.toolbarhead{align-items:flex-start;flex-direction:column;gap:4px}
+.toolbarhead h2{font-size:14px;font-weight:700}
+.toolbarhead span{font-size:10px}
+.filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.filters .field:first-child{grid-column:1/-1}
+.field label{font-size:10px}
+.control{background:#0a1118;border:1px solid #2c3c48;border-radius:6px;height:38px;padding:8px 10px;font-size:12px}
+.control:focus{box-shadow:0 0 0 2px #58cdbb26}
+.morefilters{gap:8px;align-items:flex-start}
+.morefilters .check{font-size:11px}
+.textbtn{font-size:11px}
+.fieldpanel{border-color:#293944}
+.fieldpanel>summary{font-size:11px}
+.fieldtools{grid-template-columns:1fr 1fr}
+.fieldaction,.exportbtn{border-radius:6px;min-height:36px;font-size:11px}
+.resultsbar strong{font-size:14px}
+.resultsbar span{font-size:10px}
+.sortrow{gap:6px}
+.viewtoggle{border-radius:6px}
+.catalog{gap:8px}
+.satcard{background:#101820;border:1px solid #293944;border-radius:8px;box-shadow:none}
+.satcard:hover{transform:none;box-shadow:none;border-color:#4b6a79}
+.satmain{padding:13px 15px;min-height:66px}
+.orbiticon{width:35px;height:35px;flex-basis:35px;border-radius:7px;background:#172c35;color:#75d7c7;box-shadow:none}
+.satname h3{font-size:14px;font-weight:650}
+.satmeta{font-size:10px}
+.expand{border-radius:6px;background:#17242e;border-color:#344957;font-size:11px}
+.satdetails{background:#0b1219;border-top:1px solid #293944;padding:10px 12px}
+.tpgroup{background:#101a23;border:1px solid #2a3b47;border-radius:7px}
+.tpgroup summary{padding:10px 11px}
+.tpgroup summary:hover{background:#17232d}
+.chip{border-radius:4px;background:#172630;border-color:#344956;font-size:9px}
+.tablewrap{border-color:#293944}
+table{font-size:11px}
+th{background:#17232d;color:#aab9c4;font-size:9px}
+th,td{border-color:#263541;padding:9px 10px}
+tbody tr:hover{background:#16232c}
+.analytics,.qualitypanel,.changespanel{background:#101820;border:1px solid var(--line);border-radius:8px;box-shadow:none}
+.chartcard,.qualitymetric,.changemetric{background:#0b131b;border:1px solid #273844;border-radius:7px}
+.analyticshead h2,.qualityhead h2,.changeshead h2{font-weight:650}
+footer{border-color:#263541}
+@media(max-width:1050px){
+ main.wrap{display:flex;flex-direction:column}
+ #toolbar{position:static;max-height:none;overflow:visible;order:2}
+ .resultsbar{order:3}
+ #catalog{order:4}
+ #pagination{order:5}
+ #analytics{order:6}
+ #qualityPanel{order:7}
+ #changesPanel{order:8}
+ #dashboard{order:0}
+ #stats{order:1}
+}
+@media(max-width:620px){
+ .topbar{height:auto;min-height:56px}
+ .hero{padding:20px 0 12px}
+ .hero h1{font-size:30px}
+ .stats{border-radius:7px}
+ .stat{padding:10px}
+ .stat strong{font-size:22px}
+ #toolbar{position:static}
+ .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .filters .field:first-child{grid-column:1/-1}
+ .resultsbar{border-radius:7px}
+ .satcard{border-radius:7px}
+}
+:root[data-theme="light"]{
+ --bg:#f3f6f8;--surface:#fff;--surface2:#f7f9fb;--surface3:#eaf0f4;
+ --line:#d6e0e6;--text:#172630;--muted:#647784;--teal:#087f78;--blue:#245f9c;
+ --shadow:0 8px 24px #263b4b12;--surface-glass:rgba(255,255,255,.96)
+}
+:root[data-theme="light"] body{background:#f3f6f8}
+:root[data-theme="light"] .topbar{background:#fff;border-color:#d6e0e6}
+:root[data-theme="light"] .heroaside,:root[data-theme="light"] .stat,:root[data-theme="light"] .toolbar,:root[data-theme="light"] .resultsbar,:root[data-theme="light"] .satcard,:root[data-theme="light"] .analytics,:root[data-theme="light"] .qualitypanel,:root[data-theme="light"] .changespanel{background:#fff;border-color:#d6e0e6}
+:root[data-theme="light"] .stat{border:0}
+:root[data-theme="light"] .control{background:#fff;border-color:#ccd8e0;color:#172630}
+:root[data-theme="light"] .satdetails{background:#f6f9fb}
+:root[data-theme="light"] .tpgroup,:root[data-theme="light"] .chartcard,:root[data-theme="light"] .qualitymetric,:root[data-theme="light"] .changemetric{background:#f7fafc;border-color:#d6e0e6}
+:root[data-theme="light"] .tpgroup summary:hover,:root[data-theme="light"] tbody tr:hover{background:#edf3f6}
+:root[data-theme="light"] th{background:#edf3f6;color:#526775}
+:root[data-theme="light"] td{color:#263b48}
+:root[data-theme="light"] .orbiticon{background:#e7f1f2;color:#087f78}
+:root[data-theme="light"] .chip{background:#eef4f6;border-color:#d5e0e5;color:#385260}
+:root[data-theme="light"] .heroaside span,:root[data-theme="light"] .hero p{color:#526775}
+
 </style>
 </head>
 <body>
@@ -391,10 +512,10 @@ html[data-theme="light"] .heroaside{background:linear-gradient(135deg,#f0faf8,#f
  </div>
 </section>
 
-<div class="topbar"><div class="wrap nav"><div class="brand"><span class="brandmark">✦</span><span>SatExVi <span style="color:var(--muted);font-weight:500">/ EXPLORER</span></span></div><div class="navright"><nav class="quicknav" aria-label="ناوبری اصلی"><a class="navlink" href="#stats">داشبورد</a><a class="navlink" href="#analytics">آمار</a><a class="navlink" href="#toolbar">جستجو و فیلتر</a><a class="navlink" href="#catalog">کاتالوگ</a></nav><button class="navlink" id="themeToggle" type="button" aria-label="تغییر پوسته">☀ روشن</button><span class="statuspill"><i class="statusdot"></i>کاتالوگ عمومی</span></div></div></div>
+<div class="topbar"><div class="wrap nav"><div class="brand"><span class="brandmark">✦</span><span>SatExVi <span style="color:var(--muted);font-weight:500">/ EXPLORER</span></span></div><div class="navright"><nav class="quicknav" aria-label="ناوبری اصلی"><a class="navlink" href="#stats">Overview</a><a class="navlink" href="#toolbar">Satellites</a><a class="navlink" href="#catalog">Catalog</a><a class="navlink" href="#changesPanel">Updates</a></nav><button class="navlink" id="themeToggle" type="button" aria-label="تغییر پوسته">☀ روشن</button><span class="statuspill"><i class="statusdot"></i>کاتالوگ عمومی</span></div></div></div>
 <main class="wrap">
-<section class="hero" id="dashboard"><div><div class="eyebrow">Satellite intelligence · Global catalog</div><h1>Explore the<br><span style="color:var(--teal)">orbital landscape.</span></h1>
-<p>Search satellite positions and discover TV, radio, feed and data services across the catalog.</p></div><aside class="heroaside"><strong>One catalog. Every service type.</strong><span>Browse orbital positions from 30°W to 130°E. Filter by frequency, band, polarization, transmission system and service.</span></aside></section>
+<section class="hero" id="dashboard"><div><div class="eyebrow">SATELLITE DATABASE · GEO</div><h1>Satellite<br><span style="color:var(--teal)">database.</span></h1>
+<p>پایگاه یکپارچه ماهواره‌ها، ترانسپوندرها و سرویس‌های تلویزیونی، رادیویی، فید و دیتا؛ از ۳۰ درجه غربی تا ۱۳۰ درجه شرقی.</p></div><aside class="heroaside"><strong>یک پایگاه داده؛ تمام سرویس‌ها</strong><span>بر اساس موقعیت مداری، ماهواره، فرکانس، باند، قطبش و نوع سرویس جستجو و فیلتر کن.</span></aside></section>
 <section class="stats" id="stats" aria-label="آمار کاتالوگ">
 <div class="stat"><div class="stathead">Satellites <span class="staticon">◉</span></div><strong id="satCount">—</strong><small>Orbital spacecraft entries</small></div>
 <div class="stat"><div class="stathead">Transponders <span class="staticon">⌁</span></div><strong id="tpCount">—</strong><small>Frequency records</small></div>
@@ -446,7 +567,7 @@ html[data-theme="light"] .heroaside{background:linear-gradient(135deg,#f0faf8,#f
  <details class="changedetails" id="changeDetails" open><summary>مشاهده و فیلتر جزئیات تاریخچه</summary><div id="changeList"></div></details>
 </section>
 <section class="toolbar" id="toolbar" aria-label="فیلترهای کاتالوگ">
-<div class="toolbarhead"><h2>Find satellite data</h2><span id="filterSummary">All catalog entries</span></div>
+<div class="toolbarhead"><h2>جستجو و فیلتر ماهواره‌ها</h2><span id="filterSummary">تمام موقعیت‌های مداری</span></div>
 <div class="filters">
 <div class="field"><label for="q">Search everything</label><div class="searchbox"><span class="searchicon">⌕</span><input class="control" id="q" type="search" placeholder="Satellite, channel, provider, frequency…" autocomplete="off"></div></div>
 <div class="field"><label for="type">Service type</label><select class="control" id="type"><option value="">All services</option><option value="TV">Television</option><option value="Radio">Radio</option><option value="Feed">Feeds</option><option value="Data">Data</option><option value="Other">Other / unknown</option></select></div>
@@ -508,7 +629,7 @@ html[data-theme="light"] .heroaside{background:linear-gradient(135deg,#f0faf8,#f
 </details>
 
 </section>
-<div class="resultsbar"><div><strong id="resultTitle">Satellite catalog</strong><br><span id="resultMeta">Loading catalog data…</span></div><div class="sortrow"><button class="navlink viewtoggle active" id="cardsView" type="button" aria-pressed="true">Cards</button><button class="navlink viewtoggle" id="tableView" type="button" aria-pressed="false">Table</button><button class="exportbtn" id="exportTxt" type="button" disabled>↓ Export TXT</button><span class="muted">Sort</span><select class="control" id="sort"><option value="position">Orbital position</option><option value="name">Satellite name</option><option value="services">Most services</option><option value="transponders">Most transponders</option></select></div></div>
+<div class="resultsbar"><div><strong id="resultTitle">پایگاه ماهواره‌ها</strong><br><span id="resultMeta">Loading catalog data…</span></div><div class="sortrow"><button class="navlink viewtoggle active" id="cardsView" type="button" aria-pressed="true">Cards</button><button class="navlink viewtoggle" id="tableView" type="button" aria-pressed="false">Table</button><button class="exportbtn" id="exportTxt" type="button" disabled>↓ Export TXT</button><span class="muted">Sort</span><select class="control" id="sort"><option value="position">Orbital position</option><option value="name">Satellite name</option><option value="services">Most services</option><option value="transponders">Most transponders</option></select></div></div>
 
 <section class="catalog" id="catalog" aria-live="polite"><div class="loading">Loading satellite catalog…</div></section>
 <div class="pagination" id="pagination" hidden><button class="pagebtn" id="prev">← Previous</button><span class="pageinfo" id="pageInfo"></span><button class="pagebtn" id="next">Next →</button></div>
