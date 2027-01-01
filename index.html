@@ -1262,14 +1262,21 @@ async function init(){
   catalog=d.filter(s=>s&&Array.isArray(s.transponders));
   setLoadingState(68,"در حال آماده‌سازی جستجو، فیلترها و آمار…");
   buildDimensionFilters();stats();buildChannelDirectory();
-  setLoadingState(82,"در حال بررسی گزارش‌های کیفیت و تغییرات…");
-  try{const qr=await fetch("./data/quality.json",{cache:"no-store"});if(qr.ok){const qd=await qr.json();if(qd&&qd.schema_version===1&&qd.summary&&qd.counts)qualityReport=qd;}}catch(_){}
-  try{const cr=await fetch("./data/service_changes.json",{cache:"no-store"});if(!cr.ok)throw new Error("latest change report HTTP "+cr.status);const cd=await cr.json();let hd=null;try{const hr=await fetch("./data/change_history.json",{cache:"no-store"});if(hr.ok)hd=await hr.json();}catch(_){}renderServiceChanges(cd,hd);}catch(_){renderServiceChanges(null,null);}
-  await buildRegistry();
-  selectedFields=registry.filter(f=>["satellite.name","satellite.position","transponder.band","transponder.tp","transponder.system","transponder.modulation","transponder.frequency","transponder.symbol_rate","transponder.polarization","transponder.fec","transponder.provider_name","service.name","service.provider_name","service.compression","service.format","service.encryption"].includes(f.id)).map(f=>f.id);
-  renderOutputFields();updatePresetList();updateSearchProfileList();bind();bindChangeHistory();
+  updatePresetList();updateSearchProfileList();bind();bindChangeHistory();
   $("loadedAt").textContent="Dataset loaded "+new Date().toLocaleString()+" · ";render();
-  finishLoadingUI();renderSatelliteRoute();scheduleIdleTask(()=>renderAnalytics(catalog));scheduleIdleTask(updateQualityPanel);
+  finishLoadingUI();renderSatelliteRoute();
+  // The main catalog is usable now; build secondary tools after first paint.
+  scheduleIdleTask(()=>renderAnalytics(catalog));
+  scheduleIdleTask(updateQualityPanel);
+  scheduleIdleTask(()=>{buildRegistry().then(()=>{
+   selectedFields=registry.filter(f=>["satellite.name","satellite.position","transponder.band","transponder.tp","transponder.system","transponder.modulation","transponder.frequency","transponder.symbol_rate","transponder.polarization","transponder.fec","transponder.provider_name","service.name","service.provider_name","service.compression","service.format","service.encryption"].includes(f.id)).map(f=>f.id);
+   renderOutputFields();
+  }).catch(error=>console.warn("Deferred SatExVi field registry failed",error));});
+  scheduleIdleTask(async()=>{
+   try{const qr=await fetch("./data/quality.json",{cache:"no-store"});if(qr.ok){const qd=await qr.json();if(qd&&qd.schema_version===1&&qd.summary&&qd.counts)qualityReport=qd;}}catch(_){}
+   try{const cr=await fetch("./data/service_changes.json",{cache:"no-store"});if(!cr.ok)throw new Error("latest change report HTTP "+cr.status);const cd=await cr.json();let hd=null;try{const hr=await fetch("./data/change_history.json",{cache:"no-store"});if(hr.ok)hd=await hr.json();}catch(_){}renderServiceChanges(cd,hd);}catch(_){renderServiceChanges(null,null);}
+   updateQualityPanel();
+  });
  }catch(e){
   $("catalog").innerHTML='<div class="empty error"><strong>Catalog could not be loaded</strong>'+esc(e.message)+'</div>';
   $("resultMeta").textContent="Data loading failed";
