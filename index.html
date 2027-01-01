@@ -332,6 +332,31 @@ html[data-theme="light"] .heroaside{background:linear-gradient(135deg,#f0faf8,#f
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+
+/* Mobile service and satellite tables become readable stacked records. */
+@media(max-width:620px){
+.tablewrap:not(.catalog-table) table,.catalog-table table{min-width:0;width:100%;}
+.tablewrap:not(.catalog-table) thead,.catalog-table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.tablewrap:not(.catalog-table) tbody,.catalog-table tbody{display:block;width:100%;}
+.tablewrap:not(.catalog-table) tr,.catalog-table tr{display:block;margin:9px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0c1b2b;}
+.tablewrap:not(.catalog-table) td,.catalog-table td{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:9px 10px;white-space:normal;text-align:right;overflow-wrap:anywhere;}
+.tablewrap:not(.catalog-table) td:before,.catalog-table td:before{flex:0 0 34%;color:var(--muted);font-size:10px;font-weight:750;content:"";}
+.tablewrap:not(.catalog-table) td:nth-child(1):before{content:"سرویس"}
+.tablewrap:not(.catalog-table) td:nth-child(2):before{content:"نوع"}
+.tablewrap:not(.catalog-table) td:nth-child(3):before{content:"ارائه‌دهنده"}
+.tablewrap:not(.catalog-table) td:nth-child(4):before{content:"قالب"}
+.tablewrap:not(.catalog-table) td:nth-child(5):before{content:"کُدک"}
+.tablewrap:not(.catalog-table) td:nth-child(6):before{content:"رمزگذاری"}
+.catalog-table td:nth-child(1):before{content:"ماهواره"}
+.catalog-table td:nth-child(2):before{content:"موقعیت"}
+.catalog-table td:nth-child(3):before{content:"باندها"}
+.catalog-table td:nth-child(4):before{content:"ترانسپوندرها"}
+.catalog-table td:nth-child(5):before{content:"سرویس‌ها"}
+.catalog-table td:nth-child(6):before{content:"جزئیات"}
+.tablewrap:not(.catalog-table) td:first-child,.catalog-table td:first-child{padding-top:12px;font-weight:750;color:var(--text)}
+.tablewrap:not(.catalog-table) td:last-child,.catalog-table td:last-child{border-bottom:0;padding-bottom:12px;}
+.catalog-table tr{margin:8px 0;}
+}
 </style>
 </head>
 <body>
@@ -510,18 +535,20 @@ const ALLOWED_FIELDS={satellite:["name","position"],transponder:["tp","system","
 const SEARCH_ALLOWED=new Set(["name","position","tp","system","modulation","frequency","symbol_rate","polarization","band","fec","provider_name","compression","format","encryption","type"]);
 const SEARCH_EXCLUDED=new Set(["beam","sid","url","audio","audio_language","audio_languages","pid","vpid","apid","pcr","raw_cells","row_data","cn","cn_audio_raw","country","category","package","source_regions","page_status","page_error","page_note","source_provenance","source_files","contributor","extra","onid_tid"]);
 function allowedField(level,key){return (ALLOWED_FIELDS[level]||[]).includes(key.split(".")[0])&&!SEARCH_EXCLUDED.has(key.split(".")[0]);}
-function buildRegistry(){
+function yieldToBrowser(){return new Promise(resolve=>{if("requestIdleCallback" in window)window.requestIdleCallback(()=>resolve(),{timeout:120});else setTimeout(resolve,0);});}
+function scheduleIdleTask(task){const run=()=>{try{task();}catch(error){console.warn("Deferred SatExVi panel failed",error);}};if("requestIdleCallback" in window)window.requestIdleCallback(run,{timeout:1400});else setTimeout(run,0);}
+async function buildRegistry(){
  const defs=Object.entries(ALLOWED_FIELDS).flatMap(([level,keys])=>keys.map(key=>[level,key]));
  const seen=new Set(defs.map(x=>x.join(".")));
  const add=(level,obj)=>Object.keys(obj||{}).filter(k=>allowedField(level,k)).forEach(k=>{const id=level+"."+k;if(!seen.has(id)){seen.add(id);defs.push([level,k]);}const nested=obj[k];if(nested&&typeof nested==="object"&&!Array.isArray(nested))Object.keys(nested).filter(sub=>allowedField(level,k+"."+sub)).forEach(sub=>{const nk=k+"."+sub,ni=level+"."+nk;if(!seen.has(ni)){seen.add(ni);defs.push([level,nk]);}});});
- catalog.forEach(s=>{add("satellite",s);(s.transponders||[]).forEach(t=>{add("transponder",t);(t.channels||[]).forEach(c=>add("service",c));});});
+ for(let i=0;i<catalog.length;i++){const s=catalog[i];add("satellite",s);(s.transponders||[]).forEach(t=>{add("transponder",t);(t.channels||[]).forEach(c=>add("service",c));});if(i%6===5)await yieldToBrowser();}
  const rank={satellite:0,transponder:1,service:2};
  registry=defs.map(([level,key])=>({id:level+"."+key,level,key,label:human(key),values:[]}));
  const valueSets=new Map(registry.map(f=>[f.id,new Set()]));
  const fieldsByLevel={satellite:[],transponder:[],service:[]};
  registry.forEach(f=>fieldsByLevel[f.level].push(f));
  const collect=(obj,fields)=>fields.forEach(f=>{const v=scalar(getKey(obj,f.key));if(v)valueSets.get(f.id).add(v);});
- catalog.forEach(s=>{collect(s,fieldsByLevel.satellite);(s.transponders||[]).forEach(t=>{collect(t,fieldsByLevel.transponder);(t.channels||[]).forEach(c=>collect(c,fieldsByLevel.service));});});
+ for(let i=0;i<catalog.length;i++){const s=catalog[i];collect(s,fieldsByLevel.satellite);(s.transponders||[]).forEach(t=>{collect(t,fieldsByLevel.transponder);(t.channels||[]).forEach(c=>collect(c,fieldsByLevel.service));});if(i%6===5)await yieldToBrowser();}
  registry.forEach(f=>f.values=[...valueSets.get(f.id)].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})));
  registry.sort((a,b)=>rank[a.level]-rank[b.level]||a.label.localeCompare(b.label));
  $("fieldKey").innerHTML=registry.map(f=>'<option value="'+esc(f.id)+'">'+esc(f.level.toUpperCase()+" · "+f.label+" ("+f.values.length+")")+'</option>').join("");
@@ -760,15 +787,15 @@ async function init(){
   if(!Array.isArray(d)||!d.length)throw new Error("Dataset is empty or invalid");
   catalog=d.filter(s=>s&&Array.isArray(s.transponders));
   setLoadingState(68,"در حال آماده‌سازی جستجو، فیلترها و آمار…");
-  buildDimensionFilters();stats();renderAnalytics(catalog);
+  buildDimensionFilters();stats();
   setLoadingState(82,"در حال بررسی گزارش‌های کیفیت و تغییرات…");
   try{const qr=await fetch("./data/quality.json",{cache:"no-store"});if(qr.ok){const qd=await qr.json();if(qd&&qd.schema_version===1&&qd.summary&&qd.counts)qualityReport=qd;}}catch(_){}
   try{const cr=await fetch("./data/service_changes.json",{cache:"no-store"});if(!cr.ok)throw new Error("latest change report HTTP "+cr.status);const cd=await cr.json();let hd=null;try{const hr=await fetch("./data/change_history.json",{cache:"no-store"});if(hr.ok)hd=await hr.json();}catch(_){}renderServiceChanges(cd,hd);}catch(_){renderServiceChanges(null,null);}
-  updateQualityPanel();buildRegistry();
+  await buildRegistry();
   selectedFields=registry.filter(f=>["satellite.name","satellite.position","transponder.band","transponder.tp","transponder.system","transponder.modulation","transponder.frequency","transponder.symbol_rate","transponder.polarization","transponder.fec","transponder.provider_name","service.name","service.provider_name","service.compression","service.format","service.encryption"].includes(f.id)).map(f=>f.id);
   renderOutputFields();updatePresetList();updateSearchProfileList();bind();bindChangeHistory();
   $("loadedAt").textContent="Dataset loaded "+new Date().toLocaleString()+" · ";render();
-  finishLoadingUI();
+  finishLoadingUI();scheduleIdleTask(()=>renderAnalytics(catalog));scheduleIdleTask(updateQualityPanel);
  }catch(e){
   $("catalog").innerHTML='<div class="empty error"><strong>Catalog could not be loaded</strong>'+esc(e.message)+'</div>';
   $("resultMeta").textContent="Data loading failed";
