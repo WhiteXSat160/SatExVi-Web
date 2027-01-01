@@ -243,8 +243,6 @@ main.wrap{display:flex;flex-direction:column;gap:0}
 #stats{order:1}
 #toolbar{order:2;scroll-margin-top:76px}
 .resultsbar{order:3}
-.comparebar{order:4}
-#comparePanel{order:5}
 #catalog{order:6}
 #pagination{order:7}
 #analytics{order:8}
@@ -330,7 +328,6 @@ html[data-theme="light"] .heroaside{background:linear-gradient(135deg,#f0faf8,#f
  .expand{padding:8px 9px;font-size:11px;white-space:nowrap}
  .satright{gap:5px}
  .tpgroup summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:10px}
- .tpgroup .comparecheck{grid-column:1;grid-row:1;margin:0;min-height:28px}
  .tpgroup .tpcount{grid-column:2;grid-row:1;width:auto;text-align:right;white-space:nowrap}
  .tpgroup .tpname{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%}
  .tpgroup .tpname .freq{grid-column:1/-1;font-size:15px}
@@ -346,7 +343,6 @@ html[data-theme="light"] .heroaside{background:linear-gradient(135deg,#f0faf8,#f
  .changefilters .changeSearch{grid-column:1/-1}
  .changeexport{flex-wrap:wrap}
  .changefieldselect{gap:9px}
- .comparebar{align-items:flex-start}
  .compareactions{width:100%}
  .compareactions>*{flex:1}
  footer{font-size:10px;padding:16px 0 25px}
@@ -1138,7 +1134,6 @@ const faLabels={
  "Cards":"کارت‌ها","Table":"جدول","Export TXT":"خروجی TXT","Sort":"مرتب‌سازی",
  "Most services":"بیشترین سرویس","Most transponders":"بیشترین ترانسپوندر",
  
- "↓ Compare TXT":"↓ مقایسه TXT","↓ Compare CSV":"↓ مقایسه CSV",
  "← Previous":"→ قبلی","Next →":"بعدی ←",
  "Satellite":"ماهواره","Position":"موقعیت مداری","Bands":"باندها","TPs":"ترانسپوندرها",
  "Details":"جزئیات","Open details":"نمایش جزئیات","Explore ↓":"مشاهده جزئیات ↓",
